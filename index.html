@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<!--
+  夜场脱口秀
+  开场：强制观看 15 秒后出现 Skip，点击后进入主页
+  更换开场视频：覆盖 videos/opening.mp4
+  更换主页视频：覆盖 videos/show-1.mp4 … show-6.mp4，或改下面 SHOWS 里的 src
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#090807" />
+  <meta name="description" content="夜场脱口秀：开场先看一段，再进今晚的场次。" />
+  <title>夜场脱口秀 · NIGHT MIC</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23140E08'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23F0B429'/%3E%3Crect x='14.4' y='17' width='3.2' height='8' rx='1.4' fill='%23F0B429'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Outfit", "Segoe UI", "PingFang SC", "Microsoft YaHei", "sans-serif"],
+            serif: ["Fraunces", "Palatino Linotype", "Songti SC", "SimSun", "serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #090807;
+      color: #F6F1E8;
+      font-family: Outfit, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      overflow-x: clip;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      left: 50%;
+      top: -10rem;
+      width: min(48rem, 120vw);
+      height: 36rem;
+      transform: translateX(-50%);
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(240, 180, 41, .34) 0%, rgba(120, 48, 18, .16) 42%, transparent 72%);
+    }
+    header, main, footer { position: relative; z-index: 1; }
+    h1, h2, .serif { font-family: Fraunces, "Palatino Linotype", "Songti SC", serif; font-weight: 560; letter-spacing: -0.03em; }
+    ::selection { background: #F0B429; color: #1A1206; }
+    :focus { outline: none; }
+    :focus-visible { outline: 2px solid #F0B429; outline-offset: 3px; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+    .btn-press { transition: transform .15s ease, background-color .15s ease; }
+    .btn-press:active { transform: scale(.98); }
+    #site { opacity: 0; pointer-events: none; }
+    body.is-home #site { opacity: 1; pointer-events: auto; transition: opacity .35s ease; }
+    body.is-locked { overflow: hidden; }
+
+    #preRoll {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .28s ease;
+    }
+    #preRoll.is-open { opacity: 1; pointer-events: auto; }
+    #openVideo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+    #skipBtn[hidden] { display: none !important; }
+
+    .hero-stage { position: relative; isolation: isolate; overflow: hidden; }
+    .hero-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: min(92vh, 46rem);
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(9,8,7,.28) 0%, rgba(9,8,7,.72) 52%, #090807 100%),
+        url("./images/opening.jpg") center 28% / cover no-repeat;
+    }
+    .hero-stage > * { position: relative; z-index: 1; }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      border: 0;
+      border-radius: 999px;
+      padding: .55rem 1rem;
+      background: #161310;
+      color: #F6F1E8;
+      font: inherit;
+      font-size: .875rem;
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+      cursor: pointer;
+    }
+    .filter-btn.is-on { background: #F0B429; color: #1A1206; box-shadow: none; }
+
+    #grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+    .poster { position: relative; min-height: 280px; overflow: hidden; border-radius: 24px; background: #161310; }
+    .poster-hit { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: start; cursor: pointer; }
+    .poster-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .poster-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,8,7,.94) 0%, rgba(9,8,7,.28) 48%, rgba(9,8,7,.16) 100%); }
+    .chip { position: absolute; top: .8rem; z-index: 1; display: inline-flex; align-items: center; border-radius: 999px; padding: .25rem .65rem; font-size: 12px; font-weight: 700; }
+    .chip-time { inset-inline-start: .8rem; background: #F0B429; color: #1A1206; }
+    .chip-heat { inset-inline-end: .8rem; background: rgba(9,8,7,.72); color: #fff; }
+    .poster-copy { position: absolute; z-index: 1; inset-inline: 0; bottom: 0; padding: 1rem 1.05rem 1.05rem; }
+    .poster-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .35rem; font-size: 1.25rem; line-height: 1.25; }
+    .poster-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .3rem; color: rgba(255,255,255,.82); font-size: .9rem; line-height: 1.45; }
+    .watch-row { display: inline-flex; align-items: center; gap: .5rem; margin-top: .8rem; font-size: .9rem; font-weight: 700; }
+    .play-dot { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 999px; background: #F0B429; color: #1A1206; }
+    @media (min-width: 640px) {
+      #grid { grid-template-columns: 1fr 1fr; }
+      #grid .span-wide { grid-column: span 2; }
+    }
+    @media (min-width: 1024px) {
+      #grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      #grid .span-7 { grid-column: span 7; min-height: 420px; }
+      #grid .span-5 { grid-column: span 5; min-height: 420px; }
+      #grid .span-6 { grid-column: span 6; min-height: 320px; }
+      #grid .span-4 { grid-column: span 4; min-height: 300px; }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .poster-img { transition: transform .7s ease; }
+      .group:hover .poster-img { transform: scale(1.045); }
+      .group:hover .play-dot { transform: scale(1.06); background: #FFD36A; }
+    }
+
+    .lane-card {
+      position: relative;
+      display: block;
+      min-height: 230px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 28px;
+      background: #140F0C;
+      color: #fff;
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+    }
+    .lane-photo { position: absolute; inset: 0; }
+    .lane-photo img, .lane-photo video { width: 100%; height: 100%; object-fit: cover; }
+    .lane-body {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 230px;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: .3rem;
+      padding: 1.15rem 1.2rem 1.2rem;
+      background: linear-gradient(to top, rgba(9,8,7,.94) 0%, rgba(9,8,7,.28) 58%, rgba(9,8,7,.08) 100%);
+    }
+
+    #langList, #mobilePanel {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+    }
+    #langList.is-open, #mobilePanel.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+    }
+
+    #player { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+    #player.is-open { opacity: 1; pointer-events: auto; }
+    .player-panel { opacity: 0; transform: translateY(10px) scale(.985); transition: opacity .2s ease, transform .2s ease; }
+    #player.is-open .player-panel { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      body.is-home #site, #preRoll, #player, .player-panel, .poster-img, .btn-press { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="is-locked">
+  <div id="preRoll" class="is-open" role="dialog" aria-modal="true" aria-labelledby="openKicker">
+    <video id="openVideo" playsinline webkit-playsinline muted autoplay preload="auto" poster="./images/opening.jpg"></video>
+    <div class="absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 px-4 pt-4 text-white">
+      <div>
+        <p id="openKicker" class="inline-flex rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em]">Opening</p>
+        <p id="openHint" class="mt-2 max-w-xs text-sm text-white/85">请先看完开场，15 秒后可跳过</p>
+      </div>
+      <button id="openSound" type="button" class="btn-press grid h-10 w-10 place-items-center rounded-full bg-black/45 text-white ring-1 ring-white/35" aria-label="打开声音">
+        <svg id="soundOff" class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm13.6 3 2.2-2.2-1.4-1.4L16.2 10.6 14 8.4l-1.4 1.4 2.2 2.2-2.2 2.2 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4z"/></svg>
+        <svg id="soundOn" class="hidden h-4 w-4" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a3.5 3.5 0 0 0-2-3.15v6.3a3.5 3.5 0 0 0 2-3.15z"/></svg>
+      </button>
+    </div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 to-transparent px-4 pb-5 pt-16 text-white">
+      <div class="mb-3 h-1 overflow-hidden rounded-full bg-white/20" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="openBarWrap">
+        <div id="openBar" class="h-full origin-left bg-[#F0B429]" style="transform:scaleX(0)"></div>
+      </div>
+      <div class="flex items-end justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.16em] text-[#F0B429]">NIGHT MIC</p>
+          <p id="openRemain" class="mt-1 text-sm tabular-nums text-white/85" aria-live="polite">还需观看 15 秒</p>
+        </div>
+        <button id="skipBtn" type="button" class="btn-press pointer-events-auto hidden rounded-md bg-white px-4 py-2 text-sm font-bold tracking-wide text-black" hidden>Skip</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="site">
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-black/70 backdrop-blur-md">
+      <div class="h-1 bg-black"><div class="h-full w-16 bg-[#F0B429]"></div></div>
+      <div class="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-5">
+        <a href="#main" class="flex min-w-0 items-center gap-2.5">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#F0B429] text-[#1A1206]" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="h-4 w-4"><path fill="currentColor" d="M12 3a4 4 0 0 0-4 4v3a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4zm-1 13.9V21h2v-4.1A6 6 0 0 0 18 11h-2a4 4 0 0 1-8 0H6a6 6 0 0 0 5 5.9z"/></svg>
+          </span>
+          <span class="min-w-0 leading-tight">
+            <span class="block truncate text-sm font-semibold tracking-tight">夜场脱口秀</span>
+            <span class="hidden text-[10px] font-semibold tracking-[0.16em] text-[#A39888] sm:block">NIGHT MIC</span>
+          </span>
+        </a>
+        <nav class="ms-4 hidden items-center gap-6 text-sm font-medium text-[#D8D0C4] lg:flex" aria-label="主菜单">
+          <a class="hover:text-[#F0B429]" href="#picks">今晚场次</a>
+          <a class="hover:text-[#F0B429]" href="#rooms">房间</a>
+          <a class="hover:text-[#F0B429]" href="#guide">怎么看</a>
+        </nav>
+        <div class="ms-auto flex items-center gap-2">
+          <div id="langWrap" class="relative">
+            <button id="langBtn" type="button" class="inline-flex items-center gap-2 rounded-full bg-[#14110E] px-2.5 py-1.5 text-sm font-medium ring-1 ring-white/15" aria-haspopup="listbox" aria-expanded="false">
+              <span id="langCurrent">简体中文</span>
+              <svg viewBox="0 0 20 20" class="h-4 w-4 text-[#A39888]" aria-hidden="true"><path fill="currentColor" d="M5.4 7.5 10 12l4.6-4.5-1.2-1.2L10 9.6 6.6 6.3 5.4 7.5z"/></svg>
+            </button>
+            <ul id="langList" role="listbox" class="absolute end-0 z-50 mt-2 w-44 overflow-hidden rounded-2xl border border-white/10 bg-[#14110E] p-1.5 shadow-xl"></ul>
+          </div>
+          <a href="#picks" class="btn-press hidden rounded-full bg-[#F0B429] px-4 py-2 text-sm font-semibold text-[#1A1206] sm:inline-flex">看今晚</a>
+          <button id="menuBtn" type="button" class="grid h-10 w-10 place-items-center rounded-full ring-1 ring-white/15 lg:hidden" aria-expanded="false" aria-controls="mobilePanel" aria-label="打开菜单">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><path fill="currentColor" d="M4 7h16v1.6H4V7zm0 4.7h16v1.6H4v-1.6zm0 4.7h16V18H4v-1.6z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobilePanel" class="absolute inset-x-0 top-full border-b border-white/10 bg-[#14110E] px-4 py-3 shadow-lg lg:hidden">
+        <div class="grid gap-1">
+          <a class="rounded-xl px-3 py-3 text-base font-medium hover:bg-[#1C1814]" href="#picks">今晚场次</a>
+          <a class="rounded-xl px-3 py-3 text-base font-medium hover:bg-[#1C1814]" href="#rooms">房间</a>
+          <a class="rounded-xl px-3 py-3 text-base font-medium hover:bg-[#1C1814]" href="#guide">怎么看</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero-stage">
+        <div class="mx-auto max-w-3xl px-5 pb-6 pt-14 text-center sm:pt-20">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#F0B429]">Tonight's room</p>
+          <h1 class="mx-auto mt-4 max-w-xl text-[3rem] leading-[0.96] text-white sm:text-7xl">一盏灯，<br />一整晚。</h1>
+          <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#D2C8BA] sm:text-lg">开场已经过了。下面是今晚的脱口秀场次，点一张海报就能看。</p>
+          <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="#picks" class="btn-press inline-flex h-12 min-w-44 items-center justify-center rounded-full bg-[#F0B429] px-6 text-base font-semibold text-[#1A1206] hover:bg-[#FFD36A]">看今晚场次</a>
+            <a href="#rooms" class="inline-flex h-12 min-w-36 items-center justify-center rounded-full bg-[#161310] px-6 text-base font-semibold ring-1 ring-white/20 hover:bg-[#1E1915]">先逛房间</a>
+          </div>
+        </div>
+        <div class="mx-auto max-w-3xl px-4 pb-10">
+          <div class="rounded-[28px] border border-[#F0B429]/70 bg-[#14110E] p-5 text-start sm:p-7">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#F0B429]">今晚主打</p>
+            <p id="heroTitle" class="serif mt-2 text-3xl leading-tight text-white sm:text-4xl">最后一排</p>
+            <p id="heroDesc" class="mt-3 max-w-xl text-sm leading-relaxed text-[#C9C0B4] sm:text-base">灯一亮，最后一排的人先笑出声。</p>
+            <button id="heroPlay" type="button" class="group relative mt-5 block aspect-video w-full overflow-hidden rounded-2xl bg-[#1C1814] text-start">
+              <video id="heroVideo" class="poster-img" muted loop playsinline preload="metadata" poster="./images/opening.jpg"></video>
+              <span class="poster-shade" aria-hidden="true"></span>
+              <span class="chip chip-time">主打</span>
+              <span id="heroTime" class="chip chip-heat">00:16</span>
+              <span class="watch-row absolute bottom-4 start-4 z-[1] text-white"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-4 w-4"><path fill="currentColor" d="M8 5.2v13.6L19.2 12 8 5.2z"/></svg></span><span>看这一场</span></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="picks" class="mx-auto max-w-6xl px-4 py-12 sm:px-5 lg:py-16">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold tracking-[0.16em] text-[#F0B429]">01</p>
+          <h2 class="mt-2 text-4xl tracking-tight text-white sm:text-5xl">今晚场次</h2>
+          <p class="mt-3 text-base leading-relaxed text-[#C9C0B4]">挑一个房间，点开海报就能看这一场。</p>
+        </div>
+        <div id="filters" class="no-scrollbar mt-6 flex gap-2 overflow-x-auto" role="toolbar" aria-label="场次筛选"></div>
+        <p id="resultCount" class="mt-4 text-sm text-[#A39888]" aria-live="polite"></p>
+        <div id="grid" class="mt-4"></div>
+      </section>
+
+      <section id="rooms" class="border-y border-white/10 bg-[#110E0C]">
+        <div class="mx-auto max-w-6xl px-4 py-12 sm:px-5 lg:py-16">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold tracking-[0.16em] text-[#F0B429]">02</p>
+            <h2 class="mt-2 text-4xl tracking-tight text-white sm:text-5xl">四个房间</h2>
+            <p class="mt-3 text-base leading-relaxed text-[#C9C0B4]">按今晚想听的口气进场。</p>
+          </div>
+          <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="roomsGrid"></div>
+        </div>
+      </section>
+
+      <section id="guide" class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-5 lg:grid-cols-12 lg:py-16">
+        <div class="lg:col-span-4">
+          <p class="text-xs font-semibold tracking-[0.16em] text-[#F0B429]">03</p>
+          <h2 class="mt-2 text-4xl tracking-tight text-white sm:text-5xl">怎么看</h2>
+        </div>
+        <ol class="grid gap-3 sm:grid-cols-3 lg:col-span-8">
+          <li class="rounded-3xl bg-[#14110E] p-4 ring-1 ring-white/10">
+            <p class="text-sm font-semibold text-[#F0B429]">01</p>
+            <p class="mt-2 font-semibold">先看开场</p>
+            <p class="mt-2 text-sm leading-relaxed text-[#C9C0B4]">进站先播开场。满 15 秒后出现 Skip，点了才进主页。</p>
+          </li>
+          <li class="rounded-3xl bg-[#14110E] p-4 ring-1 ring-white/10">
+            <p class="text-sm font-semibold text-[#F0B429]">02</p>
+            <p class="mt-2 font-semibold">再挑场次</p>
+            <p class="mt-2 text-sm leading-relaxed text-[#C9C0B4]">主页按房间筛选。点海报会打开这一场的播放器。</p>
+          </li>
+          <li class="rounded-3xl bg-[#14110E] p-4 ring-1 ring-white/10">
+            <p class="text-sm font-semibold text-[#F0B429]">03</p>
+            <p class="mt-2 font-semibold">视频可替换</p>
+            <p class="mt-2 text-sm leading-relaxed text-[#C9C0B4]">开场和主页视频都放在 videos 文件夹，换文件就能上新。</p>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 bg-[#110E0C]">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <p class="text-sm font-semibold tracking-tight">夜场脱口秀 · NIGHT MIC</p>
+        <p class="text-sm text-[#A39888]">开场看完，再进今晚的场。</p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="player" class="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-6" aria-hidden="true">
+    <button type="button" class="absolute inset-0 bg-black/75" data-close-player aria-label="关闭播放器"></button>
+    <div class="player-panel relative w-full max-w-3xl overflow-hidden rounded-[28px] border border-[#F0B429]/70 bg-[#14110E] shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+      <video id="playerVideo" class="aspect-video w-full bg-black" controls playsinline></video>
+      <div class="flex items-start justify-between gap-4 p-5">
+        <div>
+          <p id="playerKicker" class="text-xs font-semibold tracking-[0.16em] text-[#F0B429]"></p>
+          <h2 id="playerTitle" class="serif mt-1 text-3xl text-white"></h2>
+          <p id="playerDesc" class="mt-2 text-sm leading-relaxed text-[#C9C0B4]"></p>
+        </div>
+        <button type="button" class="btn-press shrink-0 rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-white/15" data-close-player>关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SITE = {
+      skipAfterSeconds: 15,
+      openingSrc: "./videos/opening.mp4",
+      openingPoster: "./images/opening.jpg"
+    };
+
+    const SHOWS = [
+      { id: "s1", cat: "solo", title: "最后一排", desc: "灯一亮，最后一排的人先笑出声。", duration: "00:16", src: "./videos/opening.mp4", poster: "./images/opening.jpg", span: "span-wide span-7" },
+      { id: "s2", cat: "club", title: "蓝灯下面", desc: "话筒递过来的时候，房间忽然安静。", duration: "00:11", src: "./videos/show-1.mp4", poster: "./images/show-1.jpg", span: "span-5" },
+      { id: "s3", cat: "crowd", title: "第三排起立", desc: "有人笑完才发现自己站起来了。", duration: "00:19", src: "./videos/show-3.mp4", poster: "./images/show-3.jpg", span: "span-4" },
+      { id: "s4", cat: "late", title: "散场以后", desc: "灯还没全亮，掌声先把过道填满。", duration: "00:24", src: "./videos/show-4.mp4", poster: "./images/show-4.jpg", span: "span-4" },
+      { id: "s5", cat: "club", title: "红灯专场", desc: "这一场不赶时间，一句接一句。", duration: "00:09", src: "./videos/show-5.mp4", poster: "./images/show-5.jpg", span: "span-4" },
+      { id: "s6", cat: "solo", title: "侧台候场", desc: "下一场还没开始，先听见自己的呼吸。", duration: "00:11", src: "./videos/show-6.mp4", poster: "./images/show-6.jpg", span: "span-wide span-6" }
+    ];
+
+    const CATS = [
+      { id: "all", label: "全部场次" },
+      { id: "solo", label: "单口" },
+      { id: "club", label: "俱乐部" },
+      { id: "crowd", label: "观众席" },
+      { id: "late", label: "散场" }
+    ];
+
+    const ROOMS = [
+      { cat: "solo", title: "单口", desc: "一个人，一支麦。", poster: "./images/opening.jpg", src: "./videos/opening.mp4" },
+      { cat: "club", title: "俱乐部", desc: "小房间，近距离。", poster: "./images/show-1.jpg", src: "./videos/show-1.mp4" },
+      { cat: "crowd", title: "观众席", desc: "笑点从后排传过来。", poster: "./images/show-3.jpg", src: "./videos/show-3.mp4" },
+      { cat: "late", title: "散场", desc: "灯亮了，话还没说完。", poster: "./images/show-4.jpg", src: "./videos/show-4.mp4" }
+    ];
+
+    const LANGS = [
+      { id: "zh-CN", name: "简体中文" },
+      { id: "zh-TW", name: "繁體中文" },
+      { id: "en", name: "English" }
+    ];
+
+    const I18N = {
+      "zh-CN": {
+        openHint: "请先看完开场，15 秒后可跳过",
+        remain: "还需观看 {s} 秒",
+        skipReady: "可以跳过，进入主页",
+        soundOn: "打开声音",
+        soundOff: "关闭声音"
+      },
+      "zh-TW": {
+        openHint: "請先看完開場，15 秒後可跳過",
+        remain: "還需觀看 {s} 秒",
+        skipReady: "可以跳過，進入主頁",
+        soundOn: "打開聲音",
+        soundOff: "關閉聲音"
+      },
+      en: {
+        openHint: "Watch the opening. Skip appears after 15 seconds.",
+        remain: "Watch {s} more seconds",
+        skipReady: "You can skip to the homepage",
+        soundOn: "Turn sound on",
+        soundOff: "Turn sound off"
+      }
+    };
+
+    const state = {
+      lang: "zh-CN",
+      filter: "all",
+      opening: null
+    };
+
+    function $(id) { return document.getElementById(id); }
+    function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N["zh-CN"][key] || key; }
+    function fill(key, map) {
+      let text = t(key);
+      Object.keys(map).forEach(function (token) {
+        text = text.split("{" + token + "}").join(String(map[token]));
+      });
+      return text;
+    }
+
+    function lockScroll() {
+      document.body.classList.add("is-locked");
+    }
+    function unlockScroll() {
+      document.body.classList.remove("is-locked");
+    }
+
+    function setSoundUi(muted) {
+      $("soundOff").classList.toggle("hidden", !muted);
+      $("soundOn").classList.toggle("hidden", muted);
+      $("openSound").setAttribute("aria-label", muted ? t("soundOn") : t("soundOff"));
+    }
+
+    function paintOpening() {
+      const opening = state.opening;
+      if (!opening) return;
+      const left = Math.max(0, SITE.skipAfterSeconds - opening.watched);
+      const progress = Math.min(1, opening.watched / SITE.skipAfterSeconds);
+      $("openBar").style.transform = "scaleX(" + progress.toFixed(4) + ")";
+      $("openBarWrap").setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+      if (opening.unlocked) {
+        $("openRemain").textContent = t("skipReady");
+        $("skipBtn").hidden = false;
+        $("skipBtn").classList.remove("hidden");
+      } else {
+        $("openRemain").textContent = fill("remain", { s: Math.ceil(left) });
+        $("skipBtn").hidden = true;
+        $("skipBtn").classList.add("hidden");
+      }
+    }
+
+    function unlockSkip() {
+      if (!state.opening || state.opening.unlocked) return;
+      state.opening.unlocked = true;
+      paintOpening();
+      $("skipBtn").focus();
+    }
+
+    function tickOpening() {
+      const opening = state.opening;
+      const video = $("openVideo");
+      if (!opening || opening.done) return;
+      const now = performance.now();
+      const delta = Math.min(0.35, (now - opening.lastTick) / 1000);
+      opening.lastTick = now;
+      if (!video.paused && !video.ended && video.readyState >= 2) {
+        opening.watched += delta;
+      } else if (opening.fallback) {
+        opening.watched += delta;
+      }
+      if (opening.watched >= SITE.skipAfterSeconds) unlockSkip();
+      else paintOpening();
+      opening.timer = requestAnimationFrame(tickOpening);
+    }
+
+    function enterHome() {
+      const opening = state.opening;
+      if (!opening || !opening.unlocked || opening.done) return;
+      opening.done = true;
+      if (opening.timer) cancelAnimationFrame(opening.timer);
+      const video = $("openVideo");
+      video.pause();
+      const layer = $("preRoll");
+      layer.classList.remove("is-open");
+      document.body.classList.add("is-home");
+      unlockScroll();
+      setTimeout(function () {
+        layer.hidden = true;
+        const hero = $("heroVideo");
+        const play = hero.play();
+        if (play && play.catch) play.catch(function () {});
+        document.querySelectorAll("video.clip").forEach(function (clip) {
+          const pending = clip.play();
+          if (pending && pending.catch) pending.catch(function () {});
+        });
+      }, 280);
+    }
+
+    function startOpening() {
+      const video = $("openVideo");
+      video.src = SITE.openingSrc;
+      video.poster = SITE.openingPoster;
+      video.muted = true;
+      video.loop = true;
+      video.controls = false;
+      video.setAttribute("playsinline", "");
+      video.setAttribute("controlslist", "nodownload nofullscreen noremoteplayback");
+      state.opening = {
+        watched: 0,
+        lastTick: performance.now(),
+        unlocked: false,
+        done: false,
+        fallback: false,
+        timer: 0
+      };
+      lockScroll();
+      $("openHint").textContent = t("openHint");
+      setSoundUi(true);
+      paintOpening();
+      const play = video.play();
+      if (play && play.catch) {
+        play.catch(function () {
+          state.opening.fallback = true;
+        });
+      }
+      video.addEventListener("error", function () {
+        if (state.opening) state.opening.fallback = true;
+      });
+      tickOpening();
+    }
+
+    function renderFilters() {
+      $("filters").innerHTML = CATS.map(function (cat) {
+        const on = cat.id === state.filter;
+        return '<button type="button" class="filter-btn' + (on ? " is-on" : "") + '" data-filter="' + cat.id + '" aria-pressed="' + on + '">' + cat.label + "</button>";
+      }).join("");
+    }
+
+    function visibleShows() {
+      return SHOWS.filter(function (show) {
+        return state.filter === "all" || show.cat === state.filter;
+      });
+    }
+
+    function renderGrid() {
+      const list = visibleShows();
+      $("resultCount").textContent = list.length + " 场";
+      $("grid").innerHTML = list.map(function (show) {
+        return '<article class="poster ' + show.span + '"><button type="button" class="poster-hit group" data-show="' + show.id + '" aria-label="播放 ' + show.title + '"><video class="poster-img clip" muted loop playsinline preload="metadata" poster="' + show.poster + '" src="' + show.src + '"></video><span class="poster-shade" aria-hidden="true"></span><span class="chip chip-time">' + (CATS.filter(function (cat) { return cat.id === show.cat; })[0] || {}).label + '</span><span class="chip chip-heat">' + show.duration + '</span><span class="poster-copy"><span class="poster-title serif">' + show.title + '</span><span class="poster-desc">' + show.desc + '</span><span class="watch-row"><span class="play-dot"><svg viewBox="0 0 24 24" class="h-4 w-4"><path fill="currentColor" d="M8 5.2v13.6L19.2 12 8 5.2z"/></svg></span><span>看这一场</span></span></span></button></article>';
+      }).join("");
+      if (document.body.classList.contains("is-home")) {
+        document.querySelectorAll("video.clip").forEach(function (clip) {
+          const pending = clip.play();
+          if (pending && pending.catch) pending.catch(function () {});
+        });
+      }
+    }
+
+    function renderRooms() {
+      $("roomsGrid").innerHTML = ROOMS.map(function (room) {
+        return '<button type="button" class="lane-card" data-room="' + room.cat + '"><span class="lane-photo"><video class="clip" muted loop playsinline preload="metadata" poster="' + room.poster + '" src="' + room.src + '"></video></span><span class="lane-body"><span class="text-xs font-semibold tracking-[0.14em] text-[#F0B429]">ROOM</span><span class="serif text-2xl">' + room.title + '</span><span class="text-sm text-white/80">' + room.desc + "</span></span></button>";
+      }).join("");
+    }
+
+    function openPlayer(show) {
+      const player = $("player");
+      const video = $("playerVideo");
+      $("playerKicker").textContent = (CATS.filter(function (cat) { return cat.id === show.cat; })[0] || {}).label || "";
+      $("playerTitle").textContent = show.title;
+      $("playerDesc").textContent = show.desc;
+      video.src = show.src;
+      video.poster = show.poster;
+      player.classList.add("is-open");
+      player.setAttribute("aria-hidden", "false");
+      lockScroll();
+      const play = video.play();
+      if (play && play.catch) play.catch(function () {});
+    }
+
+    function closePlayer() {
+      const player = $("player");
+      const video = $("playerVideo");
+      video.pause();
+      player.classList.remove("is-open");
+      player.setAttribute("aria-hidden", "true");
+      if (!state.opening || state.opening.done) unlockScroll();
+    }
+
+    function renderLang() {
+      const current = LANGS.filter(function (item) { return item.id === state.lang; })[0] || LANGS[0];
+      $("langCurrent").textContent = current.name;
+      $("langList").innerHTML = LANGS.map(function (item) {
+        return '<li><button type="button" class="flex w-full rounded-xl px-3 py-2 text-start text-sm hover:bg-[#1C1814]" data-lang="' + item.id + '">' + item.name + "</button></li>";
+      }).join("");
+    }
+
+    function bind() {
+      const video = $("openVideo");
+      $("skipBtn").addEventListener("click", enterHome);
+      $("openSound").addEventListener("click", function () {
+        video.muted = !video.muted;
+        setSoundUi(video.muted);
+        const play = video.play();
+        if (play && play.catch) play.catch(function () {});
+      });
+      video.addEventListener("pause", function () {
+        if (state.opening && !state.opening.done && !state.opening.unlocked) {
+          const play = video.play();
+          if (play && play.catch) play.catch(function () {});
+        }
+      });
+      video.addEventListener("timeupdate", function () {
+        if (state.opening && !state.opening.unlocked) {
+          state.opening.lockTime = video.currentTime;
+        }
+      });
+      video.addEventListener("seeking", function () {
+        if (state.opening && !state.opening.unlocked && typeof state.opening.lockTime === "number") {
+          if (Math.abs(video.currentTime - state.opening.lockTime) > 0.35) {
+            video.currentTime = state.opening.lockTime;
+          }
+        }
+      });
+      document.addEventListener("keydown", function (event) {
+        if (state.opening && !state.opening.done) {
+          if (event.key === "Escape" || event.key === " " || event.key === "k" || event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+          }
+        } else if (event.key === "Escape" && $("player").classList.contains("is-open")) {
+          closePlayer();
+        }
+      });
+      $("heroPlay").addEventListener("click", function () { openPlayer(SHOWS[0]); });
+      $("heroVideo").src = SHOWS[0].src;
+      $("filters").addEventListener("click", function (event) {
+        const btn = event.target.closest("[data-filter]");
+        if (!btn) return;
+        state.filter = btn.getAttribute("data-filter");
+        renderFilters();
+        renderGrid();
+      });
+      $("grid").addEventListener("click", function (event) {
+        const btn = event.target.closest("[data-show]");
+        if (!btn) return;
+        const show = SHOWS.filter(function (item) { return item.id === btn.getAttribute("data-show"); })[0];
+        if (show) openPlayer(show);
+      });
+      $("roomsGrid").addEventListener("click", function (event) {
+        const btn = event.target.closest("[data-room]");
+        if (!btn) return;
+        state.filter = btn.getAttribute("data-room");
+        renderFilters();
+        renderGrid();
+        $("picks").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      $("player").addEventListener("click", function (event) {
+        if (event.target.closest("[data-close-player]")) closePlayer();
+      });
+      $("langBtn").addEventListener("click", function () {
+        const open = $("langList").classList.toggle("is-open");
+        $("langBtn").setAttribute("aria-expanded", String(open));
+      });
+      $("langList").addEventListener("click", function (event) {
+        const btn = event.target.closest("[data-lang]");
+        if (!btn) return;
+        state.lang = btn.getAttribute("data-lang");
+        document.documentElement.lang = state.lang;
+        renderLang();
+        $("openHint").textContent = t("openHint");
+        setSoundUi($("openVideo").muted);
+        paintOpening();
+        $("langList").classList.remove("is-open");
+        $("langBtn").setAttribute("aria-expanded", "false");
+      });
+      $("menuBtn").addEventListener("click", function () {
+        const open = $("mobilePanel").classList.toggle("is-open");
+        $("menuBtn").setAttribute("aria-expanded", String(open));
+      });
+      $("mobilePanel").addEventListener("click", function (event) {
+        if (event.target.closest("a")) {
+          $("mobilePanel").classList.remove("is-open");
+          $("menuBtn").setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("click", function (event) {
+        if (!event.target.closest("#langWrap")) {
+          $("langList").classList.remove("is-open");
+          $("langBtn").setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    renderLang();
+    renderFilters();
+    renderRooms();
+    renderGrid();
+    bind();
+    startOpening();
+  </script>
+</body>
+</html>
