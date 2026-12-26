@@ -1,31 +1,25 @@
 <!DOCTYPE html>
-<!--
-  夜场脱口秀
-  开场：强制观看 15 秒后出现 Skip，点击后进入主页
-  更换开场视频：覆盖 videos/opening.mp4
-  更换主页视频：覆盖 videos/show-1.mp4、show-3.mp4 … show-6.mp4，或改 SHOWS 里的 src
--->
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#120806" />
-  <meta name="description" content="夜场脱口秀：先听一句中英双语笑话，再点进今晚的场次。" />
-  <title>夜场脱口秀 · NIGHT MIC</title>
+  <meta name="description" content="Night Mic: hear one bilingual joke, then open tonight's funny videos." />
+  <title>Night Mic · NIGHT MIC</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23140E08'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23F0B429'/%3E%3Crect x='14.4' y='17' width='3.2' height='8' rx='1.4' fill='%23F0B429'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans:wght@400;600;800&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ["Noto Sans SC", "Segoe UI", "PingFang SC", "Microsoft YaHei", "sans-serif"],
+            sans: ["Noto Sans", "Noto Sans SC", "Segoe UI", "sans-serif"],
             display: ["Bebas Neue", "Noto Sans SC", "sans-serif"],
-            serif: ["Noto Serif SC", "Songti SC", "serif"]
+            serif: ["Noto Serif SC", "Noto Sans", "serif"]
           }
         }
       }
@@ -38,7 +32,7 @@
       margin: 0;
       background: #120806;
       color: #FFF6EA;
-      font-family: "Noto Sans SC", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-family: "Noto Sans", "Noto Sans SC", "Segoe UI", sans-serif;
       overflow-x: clip;
     }
     body::before {
@@ -52,7 +46,7 @@
         radial-gradient(ellipse at 80% 20%, rgba(240, 180, 41, .16), transparent 36%);
     }
     header, main, footer { position: relative; z-index: 1; }
-    h1, h2, .serif { font-family: "Noto Serif SC", "Songti SC", serif; font-weight: 700; letter-spacing: -0.03em; }
+    h1, h2, .serif { font-family: "Noto Serif SC", "Noto Sans", serif; font-weight: 700; letter-spacing: -0.03em; }
     .display { font-family: "Bebas Neue", "Noto Sans SC", sans-serif; letter-spacing: .04em; }
     ::selection { background: #F0B429; color: #1A1206; }
     :focus { outline: none; }
@@ -65,6 +59,8 @@
     #site { opacity: 0; pointer-events: none; }
     body.is-home #site { opacity: 1; pointer-events: auto; transition: opacity .35s ease; }
     body.is-locked { overflow: hidden; }
+    [data-view] { display: none; }
+    [data-view].is-active { display: block; }
 
     #preRoll {
       position: fixed;
@@ -103,19 +99,22 @@
     }
     .sound-cta {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: .65rem;
+      gap: .1rem;
       min-height: 3rem;
-      padding: .7rem 1.1rem;
+      padding: .55rem 1rem;
       border: 0;
       border-radius: 999px;
       background: #F0B429;
       color: #1A1206;
       font: inherit;
       font-weight: 800;
+      line-height: 1.15;
       box-shadow: 0 10px 30px rgba(240,180,41,.35);
       cursor: pointer;
     }
+    .sound-cta small { font-size: .72rem; font-weight: 700; opacity: .85; }
     .sound-cta.is-on { background: rgba(0,0,0,.55); color: #fff; box-shadow: none; outline: 1px solid rgba(255,255,255,.35); }
 
     .hero-stage { position: relative; isolation: isolate; overflow: hidden; }
@@ -136,23 +135,29 @@
       box-shadow: 0 24px 60px rgba(0,0,0,.35);
     }
 
-    .filter-btn {
+    .filter-btn, .nav-btn {
       flex: 0 0 auto;
       border: 0;
       border-radius: 999px;
       padding: .55rem 1rem;
-      background: #1B100C;
-      color: #FFF6EA;
+      background: transparent;
+      color: #F3E2D2;
       font: inherit;
       font-size: .875rem;
       font-weight: 700;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
       cursor: pointer;
     }
-    .filter-btn.is-on { background: #F0B429; color: #1A1206; box-shadow: none; }
+    .filter-btn {
+      background: #1B100C;
+      color: #FFF6EA;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+    }
+    .filter-btn.is-on, .nav-btn.is-on { background: #F0B429; color: #1A1206; box-shadow: none; }
+    .nav-btn:hover { color: #F0B429; }
+    .nav-btn.is-on:hover { color: #1A1206; }
 
-    #grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
-    .poster { position: relative; min-height: 300px; overflow: hidden; border-radius: 28px; background: #1B100C; }
+    #grid, #tonightGrid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+    .poster { position: relative; min-height: 280px; overflow: hidden; border-radius: 24px; background: #1B100C; }
     .poster-hit { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: start; cursor: pointer; }
     .poster-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .poster-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,6,4,.96) 0%, rgba(12,6,4,.35) 46%, rgba(12,6,4,.08) 100%); }
@@ -161,21 +166,17 @@
     .chip-heat { inset-inline-end: .8rem; background: rgba(12,6,4,.72); color: #fff; }
     .poster-copy { position: absolute; z-index: 1; inset-inline: 0; bottom: 0; padding: 1rem 1.05rem 1.1rem; }
     .poster-kicker { display: block; color: #F0B429; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    .poster-title { display: block; margin-top: .3rem; font-size: 1.45rem; line-height: 1.2; }
-    .poster-en { display: block; margin-top: .2rem; color: #FFD36A; font-family: "Bebas Neue", sans-serif; font-size: 1.15rem; letter-spacing: .06em; }
-    .poster-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .35rem; color: rgba(255,255,255,.84); font-size: .92rem; line-height: 1.45; }
-    .watch-row { display: inline-flex; align-items: center; gap: .5rem; margin-top: .8rem; font-size: .92rem; font-weight: 800; }
+    .poster-title { display: block; margin-top: .3rem; font-size: 1.35rem; line-height: 1.2; }
+    .poster-en { display: block; margin-top: .2rem; color: #FFD36A; font-family: "Noto Sans SC", "Noto Sans", sans-serif; font-size: .95rem; }
+    .poster-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .35rem; color: rgba(255,255,255,.84); font-size: .9rem; line-height: 1.45; }
+    .watch-row { display: inline-flex; align-items: center; gap: .5rem; margin-top: .8rem; font-size: .9rem; font-weight: 800; }
     .play-dot { display: grid; width: 2.15rem; height: 2.15rem; place-items: center; border-radius: 999px; background: #FF5C2E; color: #fff; }
     @media (min-width: 640px) {
-      #grid { grid-template-columns: 1fr 1fr; }
-      #grid .span-wide { grid-column: span 2; }
+      #grid, #tonightGrid { grid-template-columns: 1fr 1fr; }
     }
     @media (min-width: 1024px) {
-      #grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-      #grid .span-7 { grid-column: span 7; min-height: 460px; }
-      #grid .span-5 { grid-column: span 5; min-height: 460px; }
-      #grid .span-6 { grid-column: span 6; min-height: 340px; }
-      #grid .span-4 { grid-column: span 4; min-height: 320px; }
+      #grid, #tonightGrid { grid-template-columns: 1fr 1fr 1fr; }
+      .poster { min-height: 320px; }
     }
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       .poster-img { transition: transform .7s ease; }
@@ -186,7 +187,7 @@
     .lane-card {
       position: relative;
       display: block;
-      min-height: 250px;
+      min-height: 240px;
       overflow: hidden;
       border: 0;
       border-radius: 28px;
@@ -197,12 +198,12 @@
       cursor: pointer;
     }
     .lane-photo { position: absolute; inset: 0; }
-    .lane-photo img, .lane-photo video { width: 100%; height: 100%; object-fit: cover; }
+    .lane-photo img { width: 100%; height: 100%; object-fit: cover; }
     .lane-body {
       position: relative;
       z-index: 1;
       display: flex;
-      min-height: 250px;
+      min-height: 240px;
       flex-direction: column;
       justify-content: flex-end;
       gap: .25rem;
@@ -223,14 +224,16 @@
       pointer-events: auto;
       transform: none;
     }
+    #langList { max-height: min(70vh, 28rem); overflow: auto; }
 
     #player { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
     #player.is-open { opacity: 1; pointer-events: auto; }
     .player-panel { opacity: 0; transform: translateY(10px) scale(.985); transition: opacity .2s ease, transform .2s ease; }
     #player.is-open .player-panel { opacity: 1; transform: none; }
-    #preRoll .caption-box { display: none; }
     .caption-box { margin-top: .85rem; padding: .8rem .9rem; border-radius: 16px; background: rgba(0,0,0,.35); }
-    .caption-en { margin-top: .35rem; color: #FFD36A; font-family: "Bebas Neue", "Noto Sans SC", sans-serif; letter-spacing: .04em; font-size: 1.15rem; line-height: 1.25; }
+    .caption-en { margin-top: .35rem; color: #FFD36A; font-size: 1rem; line-height: 1.35; }
+    .lineup-row { display: grid; gap: .35rem; border-radius: 18px; background: #1B100C; padding: .9rem 1rem; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+    @media (min-width: 768px) { .lineup-row { grid-template-columns: 5.5rem 1fr auto; align-items: center; } }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -239,19 +242,27 @@
   </style>
 </head>
 <body class="is-locked">
-  <div id="preRoll" class="is-open" role="dialog" aria-modal="true" aria-labelledby="openKicker">
-    <video id="openVideo" playsinline webkit-playsinline muted autoplay preload="auto" poster="./images/opening.jpg"></video>
+  <div id="preRoll" class="is-open" role="dialog" aria-modal="true" aria-labelledby="openTitle">
+    <video id="openVideo" playsinline webkit-playsinline muted autoplay preload="auto" poster="./images/opening.jpg?v=8" src="./videos/opening.mp4?v=8"></video>
     <div class="open-shade" aria-hidden="true"></div>
     <div class="absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 px-4 pt-4 text-white sm:px-6 sm:pt-6">
       <div class="max-w-xl">
-        <p id="openKicker" class="display text-2xl text-[#F0B429] sm:text-3xl">NIGHT MIC</p>
+        <p class="display text-2xl text-[#F0B429] sm:text-3xl">NIGHT MIC</p>
         <h1 id="openTitle" class="serif mt-1 text-4xl leading-none sm:text-6xl">先听这一句</h1>
-        <p id="openTitleEn" class="display mt-2 text-2xl text-[#FFD36A] sm:text-3xl">HEAR THIS LINE FIRST</p>
-        <p id="openHint" class="mt-3 max-w-md text-sm text-white/85 sm:text-base">点下面的按钮打开声音。看满 15 秒后出现 Skip。</p>
+        <p class="display mt-2 text-2xl text-[#FFD36A] sm:text-3xl">HEAR THIS LINE FIRST</p>
+        <p class="mt-3 max-w-md text-sm text-white/85 sm:text-base">点下面的按钮打开声音。看满 15 秒后出现 Skip。</p>
+        <p class="mt-1 max-w-md text-sm text-white/75 sm:text-base">Tap the button for sound. Skip appears after 15 seconds.</p>
       </div>
-      <button id="openSound" type="button" class="sound-cta btn-press shrink-0" aria-label="打开声音">
-        <span id="soundLabel">点击开声</span>
-      </button>
+      <div class="flex shrink-0 flex-col items-end gap-2">
+        <button id="openSound" type="button" class="sound-cta btn-press shrink-0" aria-label="点击开声 / Tap for sound">
+          <span id="soundLabel">点击开声</span>
+          <small id="soundLabelEn">Tap for sound</small>
+        </button>
+        <button id="openPlay" type="button" class="sound-cta btn-press hidden" hidden aria-label="点击播放 / Tap to play">
+          <span>点击播放</span>
+          <small>Tap to play</small>
+        </button>
+      </div>
     </div>
     <div id="openControls" class="text-white sm:px-6">
       <div class="mb-3 h-1.5 overflow-hidden rounded-full bg-white/20" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="openBarWrap">
@@ -260,9 +271,9 @@
       <div class="flex items-end justify-between gap-3">
         <div>
           <p class="text-[11px] font-semibold tracking-[0.16em] text-[#F0B429]">NIGHT MIC · 中文 / ENGLISH</p>
-          <p id="openRemain" class="mt-1 text-sm tabular-nums text-white/90" aria-live="polite">还需观看 15 秒</p>
+          <p id="openRemain" class="mt-1 text-sm tabular-nums text-white/90" aria-live="polite">还需观看 15 秒 · Watch 15 more seconds</p>
         </div>
-        <button id="skipBtn" type="button" class="btn-press pointer-events-auto hidden rounded-full bg-white px-5 py-2.5 text-sm font-bold tracking-wide text-black" hidden>Skip</button>
+        <button id="skipBtn" type="button" class="btn-press pointer-events-auto hidden rounded-full bg-white px-5 py-2.5 text-sm font-bold tracking-wide text-black" hidden>跳过 · Skip</button>
       </div>
     </div>
   </div>
@@ -271,125 +282,142 @@
     <header class="sticky top-0 z-40 border-b border-white/10 bg-[#120806]/80 backdrop-blur-md">
       <div class="h-1 bg-[#FF5C2E]"><div class="h-full w-24 bg-[#F0B429]"></div></div>
       <div class="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-5">
-        <a href="#main" class="flex min-w-0 items-center gap-2.5">
+        <button type="button" class="flex min-w-0 items-center gap-2.5" data-view-btn="home">
           <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#F0B429] text-[#1A1206]" aria-hidden="true">
             <svg viewBox="0 0 24 24" class="h-4 w-4"><path fill="currentColor" d="M12 3a4 4 0 0 0-4 4v3a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4zm-1 13.9V21h2v-4.1A6 6 0 0 0 18 11h-2a4 4 0 0 1-8 0H6a6 6 0 0 0 5 5.9z"/></svg>
           </span>
-          <span class="min-w-0 leading-tight">
-            <span class="block truncate text-sm font-semibold tracking-tight" data-i18n="brand">夜场脱口秀</span>
+          <span class="min-w-0 leading-tight text-start">
+            <span class="block truncate text-sm font-semibold tracking-tight" data-i18n="brand">Night Mic</span>
             <span class="hidden text-[10px] font-semibold tracking-[0.16em] text-[#F0B429] sm:block">NIGHT MIC</span>
           </span>
-        </a>
-        <nav class="ms-4 hidden items-center gap-6 text-sm font-medium text-[#F3E2D2] lg:flex" aria-label="主菜单">
-          <a class="hover:text-[#F0B429]" href="#picks" data-i18n="navShows">今晚场次</a>
-          <a class="hover:text-[#F0B429]" href="#rooms" data-i18n="navRooms">房间</a>
-          <a class="hover:text-[#F0B429]" href="#guide" data-i18n="navGuide">怎么看</a>
+        </button>
+        <nav class="ms-3 hidden items-center gap-1 lg:flex" aria-label="Main menu">
+          <button type="button" class="nav-btn" data-view-btn="home" data-i18n="navHome">Home</button>
+          <button type="button" class="nav-btn" data-view-btn="tonight" data-i18n="navShows">Tonight</button>
+          <button type="button" class="nav-btn" data-view-btn="rooms" data-i18n="navRooms">Rooms</button>
+          <button type="button" class="nav-btn" data-view-btn="guide" data-i18n="navGuide">How to watch</button>
         </nav>
         <div class="ms-auto flex items-center gap-2">
           <div id="langWrap" class="relative">
             <button id="langBtn" type="button" class="inline-flex items-center gap-2 rounded-full bg-[#1B100C] px-2.5 py-1.5 text-sm font-medium ring-1 ring-white/15" aria-haspopup="listbox" aria-expanded="false">
-              <span id="langCurrent">简体中文</span>
+              <span id="langCurrent">English</span>
               <svg viewBox="0 0 20 20" class="h-4 w-4 text-[#F0B429]" aria-hidden="true"><path fill="currentColor" d="M5.4 7.5 10 12l4.6-4.5-1.2-1.2L10 9.6 6.6 6.3 5.4 7.5z"/></svg>
             </button>
-            <ul id="langList" role="listbox" class="absolute end-0 z-50 mt-2 w-44 overflow-hidden rounded-2xl border border-white/10 bg-[#1B100C] p-1.5 shadow-xl"></ul>
+            <ul id="langList" role="listbox" class="absolute end-0 z-50 mt-2 w-48 overflow-hidden rounded-2xl border border-white/10 bg-[#1B100C] p-1.5 shadow-xl"></ul>
           </div>
-          <a href="#picks" class="btn-press hidden rounded-full bg-[#F0B429] px-4 py-2 text-sm font-semibold text-[#1A1206] sm:inline-flex" data-i18n="navCta">看今晚</a>
-          <button id="menuBtn" type="button" class="grid h-10 w-10 place-items-center rounded-full ring-1 ring-white/15 lg:hidden" aria-expanded="false" aria-controls="mobilePanel" aria-label="打开菜单">
+          <button type="button" class="btn-press hidden rounded-full bg-[#F0B429] px-4 py-2 text-sm font-semibold text-[#1A1206] sm:inline-flex" data-view-btn="tonight" data-i18n="navCta">See tonight</button>
+          <button id="menuBtn" type="button" class="grid h-10 w-10 place-items-center rounded-full ring-1 ring-white/15 lg:hidden" aria-expanded="false" aria-controls="mobilePanel" aria-label="Open menu">
             <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><path fill="currentColor" d="M4 7h16v1.6H4V7zm0 4.7h16v1.6H4v-1.6zm0 4.7h16V18H4v-1.6z"/></svg>
           </button>
         </div>
       </div>
       <div id="mobilePanel" class="absolute inset-x-0 top-full border-b border-white/10 bg-[#1B100C] px-4 py-3 shadow-lg lg:hidden">
         <div class="grid gap-1">
-          <a class="rounded-xl px-3 py-3 text-base font-medium hover:bg-[#2A1812]" href="#picks" data-i18n="navShows">今晚场次</a>
-          <a class="rounded-xl px-3 py-3 text-base font-medium hover:bg-[#2A1812]" href="#rooms" data-i18n="navRooms">房间</a>
-          <a class="rounded-xl px-3 py-3 text-base font-medium hover:bg-[#2A1812]" href="#guide" data-i18n="navGuide">怎么看</a>
+          <button type="button" class="rounded-xl px-3 py-3 text-start text-base font-medium hover:bg-[#2A1812]" data-view-btn="home" data-i18n="navHome">Home</button>
+          <button type="button" class="rounded-xl px-3 py-3 text-start text-base font-medium hover:bg-[#2A1812]" data-view-btn="tonight" data-i18n="navShows">Tonight</button>
+          <button type="button" class="rounded-xl px-3 py-3 text-start text-base font-medium hover:bg-[#2A1812]" data-view-btn="rooms" data-i18n="navRooms">Rooms</button>
+          <button type="button" class="rounded-xl px-3 py-3 text-start text-base font-medium hover:bg-[#2A1812]" data-view-btn="guide" data-i18n="navGuide">How to watch</button>
         </div>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero-stage">
-        <div class="mx-auto max-w-4xl px-5 pb-6 pt-12 text-center sm:pt-16">
-          <p class="display text-2xl text-[#F0B429] sm:text-3xl">TONIGHT ONLY · 中英双语</p>
-          <h1 class="mx-auto mt-3 max-w-3xl text-[2.7rem] leading-[0.95] text-white sm:text-7xl" data-i18n="heroTitle">别划走，笑点马上到。</h1>
-          <p class="display mx-auto mt-3 text-3xl text-[#FFD36A] sm:text-5xl" data-i18n="heroTitleEn">DON'T SCROLL. THE JOKE IS NEXT.</p>
-          <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#F0E2D4] sm:text-lg" data-i18n="heroSub">每场都有中文和 English。点开就能听，声音已经做好。</p>
-          <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="#picks" class="btn-press inline-flex h-12 min-w-48 items-center justify-center rounded-full bg-[#FF5C2E] px-6 text-base font-bold text-white hover:bg-[#FF7A52]" data-i18n="heroCta">点开今晚场次</a>
-            <a href="#rooms" class="inline-flex h-12 min-w-36 items-center justify-center rounded-full bg-[#1B100C] px-6 text-base font-semibold ring-1 ring-white/20 hover:bg-[#2A1812]" data-i18n="heroRooms">先看房间</a>
+      <section data-view="home" class="is-active">
+        <div class="hero-stage">
+          <div class="mx-auto max-w-4xl px-5 pb-6 pt-12 text-center sm:pt-16">
+            <p class="display text-2xl text-[#F0B429] sm:text-3xl">TONIGHT ONLY · 36 LANGUAGES</p>
+            <h1 class="mx-auto mt-3 max-w-3xl text-[2.7rem] leading-[0.95] text-white sm:text-7xl" data-i18n="heroTitle">Don't scroll. The joke is next.</h1>
+            <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#F0E2D4] sm:text-lg" data-i18n="heroSub">Every video has English and Chinese subtitles. Open a card and the sound comes on.</p>
+            <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <button type="button" class="btn-press inline-flex h-12 min-w-48 items-center justify-center rounded-full bg-[#FF5C2E] px-6 text-base font-bold text-white hover:bg-[#FF7A52]" data-view-btn="tonight" data-i18n="heroCta">Open tonight's sets</button>
+              <button type="button" class="inline-flex h-12 min-w-36 items-center justify-center rounded-full bg-[#1B100C] px-6 text-base font-semibold ring-1 ring-white/20 hover:bg-[#2A1812]" data-view-btn="rooms" data-i18n="heroRooms">See the rooms</button>
+            </div>
+          </div>
+          <div class="mx-auto max-w-4xl px-4 pb-10">
+            <div class="ticket rounded-[28px] p-5 text-start sm:p-7">
+              <p class="display text-xl text-[#F0B429]" data-i18n="featured">FEATURED TONIGHT</p>
+              <p id="heroTitle" class="serif mt-2 text-3xl leading-tight text-white sm:text-5xl">Immigrant Moms Are Tough</p>
+              <p id="heroTitleZh" class="mt-1 text-lg text-[#FFD36A]">移民妈妈不好惹</p>
+              <p id="heroDesc" class="mt-3 max-w-2xl text-sm leading-relaxed text-[#F0E2D4] sm:text-base">Maz Jobrani tells the Costco showdown. Chinese and English stay on screen.</p>
+              <button id="heroPlay" type="button" class="group relative mt-5 block aspect-video w-full overflow-hidden rounded-2xl bg-[#1C1814] text-start">
+                <video id="heroVideo" class="poster-img" muted loop playsinline preload="none" poster="./images/opening.jpg?v=8"></video>
+                <span class="poster-shade" aria-hidden="true"></span>
+                <span class="chip chip-time" data-i18n="featuredChip">Featured</span>
+                <span id="heroTime" class="chip chip-heat">03:05</span>
+                <span class="watch-row absolute bottom-4 start-4 z-[1] text-white"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-4 w-4"><path fill="currentColor" d="M8 5.2v13.6L19.2 12 8 5.2z"/></svg></span><span data-i18n="watchWithSound">Watch with sound</span></span>
+              </button>
+            </div>
           </div>
         </div>
-        <div class="mx-auto max-w-4xl px-4 pb-10">
-          <div class="ticket rounded-[28px] p-5 text-start sm:p-7">
-            <p class="display text-xl text-[#F0B429]" data-i18n="featured">今晚主打 · FEATURED</p>
-            <p id="heroTitle" class="serif mt-2 text-3xl leading-tight text-white sm:text-5xl">移民妈妈不好惹</p>
-            <p id="heroTitleEn" class="display mt-1 text-2xl text-[#FFD36A] sm:text-3xl">IMMIGRANT MOMS ARE TOUGH</p>
-            <p id="heroDesc" class="mt-3 max-w-2xl text-sm leading-relaxed text-[#F0E2D4] sm:text-base">Maz Jobrani 讲 Costco 里那一架。画面上有中文和 English。</p>
-            <button id="heroPlay" type="button" class="group relative mt-5 block aspect-video w-full overflow-hidden rounded-2xl bg-[#1C1814] text-start">
-              <video id="heroVideo" class="poster-img" muted loop playsinline preload="metadata" poster="./images/opening.jpg"></video>
-              <span class="poster-shade" aria-hidden="true"></span>
-              <span class="chip chip-time" data-i18n="featuredChip">主打</span>
-              <span id="heroTime" class="chip chip-heat">03:05</span>
-              <span class="watch-row absolute bottom-4 start-4 z-[1] text-white"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-4 w-4"><path fill="currentColor" d="M8 5.2v13.6L19.2 12 8 5.2z"/></svg></span><span data-i18n="watchWithSound">开声看这一场</span></span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section id="picks" class="mx-auto max-w-6xl px-4 py-12 sm:px-5 lg:py-16">
-        <div class="max-w-2xl">
-          <p class="display text-2xl text-[#F0B429]">01 · LINEUP</p>
-          <h2 class="mt-1 text-4xl tracking-tight text-white sm:text-5xl" data-i18n="showsTitle">今晚场次</h2>
-          <p class="mt-3 text-base leading-relaxed text-[#E7D3C2]" data-i18n="showsLead">每张海报都写了中文和 English。点进去有声音。</p>
-        </div>
-        <div id="filters" class="no-scrollbar mt-6 flex gap-2 overflow-x-auto" role="toolbar" data-i18n-aria="filterLabel" aria-label="场次筛选"></div>
-        <p id="resultCount" class="mt-4 text-sm text-[#CDB7A6]" aria-live="polite"></p>
-        <div id="grid" class="mt-4"></div>
-      </section>
-
-      <section id="rooms" class="border-y border-white/10 bg-[#1A0C08]">
-        <div class="mx-auto max-w-6xl px-4 py-12 sm:px-5 lg:py-16">
+        <div class="mx-auto max-w-6xl px-4 py-12 sm:px-5">
           <div class="max-w-2xl">
-            <p class="display text-2xl text-[#F0B429]">02 · ROOMS</p>
-            <h2 class="mt-1 text-4xl tracking-tight text-white sm:text-5xl" data-i18n="roomsTitle">四个房间</h2>
-            <p class="mt-3 text-base leading-relaxed text-[#E7D3C2]" data-i18n="roomsLead">按今晚想听的口气进场。</p>
+            <p class="display text-2xl text-[#F0B429]">36 FUNNY VIDEOS</p>
+            <h2 class="mt-1 text-4xl tracking-tight text-white sm:text-5xl" data-i18n="homeTitle">Funny videos</h2>
+            <p class="mt-3 text-base leading-relaxed text-[#E7D3C2]" data-i18n="homeLead">Stand-up, laugh clips, and kitchen concerts. Each one is captioned in English and Chinese.</p>
           </div>
-          <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="roomsGrid"></div>
+          <div id="filters" class="no-scrollbar mt-6 flex gap-2 overflow-x-auto" role="toolbar" aria-label="Filter videos"></div>
+          <p id="resultCount" class="mt-4 text-sm text-[#CDB7A6]" aria-live="polite"></p>
+          <div id="grid" class="mt-4"></div>
         </div>
       </section>
 
-      <section id="guide" class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-5 lg:grid-cols-12 lg:py-16">
-        <div class="lg:col-span-4">
-          <p class="display text-2xl text-[#F0B429]">03 · HOW</p>
-          <h2 class="mt-1 text-4xl tracking-tight text-white sm:text-5xl" data-i18n="guideTitle">怎么看</h2>
+      <section data-view="tonight" class="mx-auto max-w-6xl px-4 py-12 sm:px-5">
+        <p class="display text-2xl text-[#F0B429]">01 · TONIGHT</p>
+        <h2 class="mt-1 text-4xl tracking-tight text-white sm:text-5xl" data-i18n="showsTitle">Tonight's sets</h2>
+        <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#E7D3C2]" data-i18n="showsLead">A separate lineup for tonight. Doors at 20:00. Every slot has a room, a time, and both languages.</p>
+        <div class="mt-6 grid gap-3 sm:grid-cols-3">
+          <article class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10"><p class="text-sm font-semibold text-[#F0B429]" data-i18n="doorTitle">Doors</p><p class="mt-2 text-2xl font-semibold">20:00</p><p class="mt-2 text-sm text-[#E7D3C2]" data-i18n="doorBody">The room opens with the featured stand-up set.</p></article>
+          <article class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10"><p class="text-sm font-semibold text-[#F0B429]" data-i18n="lateTitle">Late laugh</p><p class="mt-2 text-2xl font-semibold">22:30</p><p class="mt-2 text-sm text-[#E7D3C2]" data-i18n="lateBody">Short laugh clips take over after the long sets.</p></article>
+          <article class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10"><p class="text-sm font-semibold text-[#F0B429]" data-i18n="closeTitle">Last call</p><p class="mt-2 text-2xl font-semibold">23:40</p><p class="mt-2 text-sm text-[#E7D3C2]" data-i18n="closeBody">The mirror concerts close the night.</p></article>
         </div>
-        <ol class="grid gap-3 sm:grid-cols-3 lg:col-span-8">
-          <li class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10">
-            <p class="text-sm font-semibold text-[#F0B429]">01</p>
-            <p class="mt-2 font-semibold" data-i18n="guide1Title">先开声音</p>
-            <p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="guide1Body">进站先播开场。点“点击开声”就能听到中英双语。满 15 秒后出现 Skip。</p>
-          </li>
-          <li class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10">
-            <p class="text-sm font-semibold text-[#F0B429]">02</p>
-            <p class="mt-2 font-semibold" data-i18n="guide2Title">再挑场次</p>
-            <p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="guide2Body">主页按房间筛选。点海报会打开播放器，并直接出声。</p>
-          </li>
-          <li class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10">
-            <p class="text-sm font-semibold text-[#F0B429]">03</p>
-            <p class="mt-2 font-semibold" data-i18n="guide3Title">切换语言</p>
-            <p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="guide3Body">右上角可切换简体中文、繁體中文和 English。英文字会一起出现。</p>
-          </li>
+        <div id="lineup" class="mt-8 grid gap-2"></div>
+        <div id="tonightGrid" class="mt-8"></div>
+      </section>
+
+      <section data-view="rooms" class="border-y border-white/10 bg-[#1A0C08]">
+        <div class="mx-auto max-w-6xl px-4 py-12 sm:px-5">
+          <p class="display text-2xl text-[#F0B429]">02 · ROOMS</p>
+          <h2 class="mt-1 text-4xl tracking-tight text-white sm:text-5xl" data-i18n="roomsTitle">Eight rooms</h2>
+          <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#E7D3C2]" data-i18n="roomsLead">Rooms are their own page. Pick a room and it opens the matching videos.</p>
+          <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="roomsGrid"></div>
+          <div class="mt-8 grid gap-4 lg:grid-cols-2">
+            <article class="rounded-3xl bg-[#1B100C] p-5 ring-1 ring-white/10">
+              <h3 class="text-xl font-semibold" data-i18n="roomNoteTitle">How a room works</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="roomNoteBody">Each room keeps its own mood: one mic, a small club, a loud crowd, or a late kitchen concert. Open a room to jump back to the matching videos.</p>
+            </article>
+            <article class="rounded-3xl bg-[#1B100C] p-5 ring-1 ring-white/10">
+              <h3 class="text-xl font-semibold" data-i18n="roomSoundTitle">Sound in every room</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="roomSoundBody">Stand-up sets keep their original voices. Short laugh clips use a Mixkit music bed, because those source clips arrived silent. Subtitles stay in English and Chinese.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section data-view="guide" class="mx-auto max-w-6xl px-4 py-12 sm:px-5">
+        <p class="display text-2xl text-[#F0B429]">03 · HOW</p>
+        <h2 class="mt-1 text-4xl tracking-tight text-white sm:text-5xl" data-i18n="guideTitle">How to watch</h2>
+        <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#E7D3C2]" data-i18n="guideLead">This page is separate from the lineup and the rooms. Follow the steps, then go back to the videos.</p>
+        <ol class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <li class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10"><p class="text-sm font-semibold text-[#F0B429]">01</p><p class="mt-2 font-semibold" data-i18n="guide1Title">Watch the opening</p><p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="guide1Body">The first clip plays before the site. Skip stays hidden until 15 seconds of real playback.</p></li>
+          <li class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10"><p class="text-sm font-semibold text-[#F0B429]">02</p><p class="mt-2 font-semibold" data-i18n="guide2Title">Turn sound on</p><p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="guide2Body">The opening starts muted so it can autoplay. The sound button always shows Chinese and English.</p></li>
+          <li class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10"><p class="text-sm font-semibold text-[#F0B429]">03</p><p class="mt-2 font-semibold" data-i18n="guide3Title">Pick a video</p><p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="guide3Body">Home holds the full funny-video wall. A poster opens the player with sound on.</p></li>
+          <li class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10"><p class="text-sm font-semibold text-[#F0B429]">04</p><p class="mt-2 font-semibold" data-i18n="guide4Title">Read both lines</p><p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="guide4Body">Every video carries English and Chinese subtitles, burned into the picture.</p></li>
+          <li class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10"><p class="text-sm font-semibold text-[#F0B429]">05</p><p class="mt-2 font-semibold" data-i18n="guide5Title">Use the four pages</p><p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="guide5Body">Home, Tonight, Rooms, and How to watch are separate. The menu switches pages instead of stacking them.</p></li>
+          <li class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10"><p class="text-sm font-semibold text-[#F0B429]">06</p><p class="mt-2 font-semibold" data-i18n="guide6Title">Change language</p><p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="guide6Body">The top-right menu has 36 languages. The site opens in English. Video subtitles stay English and Chinese.</p></li>
         </ol>
+        <div class="mt-8 grid gap-4 lg:grid-cols-2">
+          <article class="rounded-3xl bg-[#1B100C] p-5 ring-1 ring-white/10"><h3 class="text-xl font-semibold" data-i18n="faq1Title">Why is Skip hidden?</h3><p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="faq1Body">The opening has to be watched. The timer counts only while the video is actually playing.</p></article>
+          <article class="rounded-3xl bg-[#1B100C] p-5 ring-1 ring-white/10"><h3 class="text-xl font-semibold" data-i18n="faq2Title">Why do some clips have music?</h3><p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="faq2Body">The short laugh clips were silent at the source. A Mixkit free-license track was added so every card can play with sound.</p></article>
+        </div>
       </section>
     </main>
 
     <footer class="border-t border-white/10 bg-[#1A0C08]">
       <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-        <p class="text-sm font-semibold tracking-tight">夜场脱口秀 · NIGHT MIC</p>
+        <p class="text-sm font-semibold tracking-tight">Night Mic · NIGHT MIC</p>
         <div class="max-w-xl text-sm leading-relaxed text-[#CDB7A6]">
-          <p data-i18n="footer">先听一句，再进今晚的场。</p>
-          <p class="mt-2" data-i18n="credit">视频来自 Maz Jobrani 与 Walter Latham Comedy，许可 CC BY 3.0。本站加了中英字幕并转成网页格式。</p>
+          <p data-i18n="footer">Hear one line, then enter tonight.</p>
+          <p class="mt-2" data-i18n="credit">Stand-up clips by Maz Jobrani and Walter Latham Comedy, CC BY 3.0. Short laugh clips and music from Mixkit, Mixkit Free License. English and Chinese subtitles were added. Music was added to the silent laugh clips.</p>
           <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
             <a class="underline decoration-white/30 hover:text-[#F0B429]" href="https://commons.wikimedia.org/wiki/File:%22Immigrant_Moms_are_Tough%22_-_Maz_Jobrani_-_Standup_comedy_at_The_Comedy_%26_Magic_Club.webm" target="_blank" rel="noreferrer">Maz Jobrani</a>
             <a class="underline decoration-white/30 hover:text-[#F0B429]" href="https://commons.wikimedia.org/wiki/File:Bernie_Mac_-_%22Seattle_Is_Depressing%22_-_Kings_of_Comedy.webm" target="_blank" rel="noreferrer">Bernie Mac · Seattle</a>
@@ -398,6 +426,7 @@
             <a class="underline decoration-white/30 hover:text-[#F0B429]" href="https://commons.wikimedia.org/wiki/File:Jason_Andors_-_%22Oh_No_He_Didn%27t%22_-_P_Diddy_Bad_Boys_of_Comedy.webm" target="_blank" rel="noreferrer">Jason Andors</a>
             <a class="underline decoration-white/30 hover:text-[#F0B429]" href="https://commons.wikimedia.org/wiki/File:Reggie_Reg_-_Denzel_Washington_Impersonation_Be_On_Fleek_-_P_Diddy_Presents_The_Bad_Boys_of_Comedy.webm" target="_blank" rel="noreferrer">Reggie Reg</a>
             <a class="underline decoration-white/30 hover:text-[#F0B429]" href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>
+            <a class="underline decoration-white/30 hover:text-[#F0B429]" href="https://mixkit.co/license/#videoFree" target="_blank" rel="noreferrer">Mixkit</a>
           </p>
         </div>
       </div>
@@ -405,126 +434,174 @@
   </div>
 
   <div id="player" class="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-6" aria-hidden="true">
-    <button type="button" class="absolute inset-0 bg-black/75" data-close-player data-i18n-aria="closePlayer" aria-label="关闭播放器"></button>
+    <button type="button" class="absolute inset-0 bg-black/75" data-close-player aria-label="Close player"></button>
     <div class="player-panel relative w-full max-w-3xl overflow-hidden rounded-[28px] border border-[#F0B429]/70 bg-[#1B100C] shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
       <video id="playerVideo" class="aspect-video w-full bg-black object-contain" controls playsinline></video>
       <div class="flex items-start justify-between gap-4 p-5">
         <div class="min-w-0">
           <p id="playerKicker" class="text-xs font-semibold tracking-[0.16em] text-[#F0B429]"></p>
           <h2 id="playerTitle" class="serif mt-1 text-3xl text-white"></h2>
-          <p id="playerTitleEn" class="display mt-1 text-2xl text-[#FFD36A]"></p>
+          <p id="playerTitleZh" class="mt-1 text-lg text-[#FFD36A]"></p>
           <p id="playerDesc" class="mt-2 text-sm leading-relaxed text-[#E7D3C2]"></p>
           <div class="caption-box">
             <p id="playerLineZh" class="text-sm leading-relaxed text-white"></p>
             <p id="playerLineEn" class="caption-en"></p>
           </div>
         </div>
-        <button type="button" class="btn-press shrink-0 rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-white/15" data-close-player data-i18n="close">关闭</button>
+        <button type="button" class="btn-press shrink-0 rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-white/15" data-close-player data-i18n="close">Close</button>
       </div>
     </div>
   </div>
 
   <script>
-    const SITE = {
-      skipAfterSeconds: 15,
-      openingSrc: "./videos/opening.mp4?v=6",
-      openingPoster: "./images/opening.jpg"
-    };
+    const SITE = { skipAfterSeconds: 15, openingSrc: "./videos/opening.mp4?v=8", openingPoster: "./images/opening.jpg?v=8" };
 
     const SHOWS = [
-      { id: "s1", cat: "solo", title: "移民妈妈不好惹", titleEn: "IMMIGRANT MOMS ARE TOUGH", desc: "Maz Jobrani 讲 Costco 里那一架。", descEn: "Maz Jobrani tells the Costco showdown.", lineZh: "我妈说：这就是我的国家。谁先骂，谁就是。", lineEn: "My mom said, this is my country. She who says it, is it.", duration: "03:05", src: "./videos/opening.mp4?v=6", poster: "./images/opening.jpg", span: "span-wide span-7" },
-      { id: "s2", cat: "club", title: "西雅图一直下雨", titleEn: "SEATTLE KEEPS RAINING", desc: "Bernie Mac 一落地就想哭，后来以为自己要进医院。", descEn: "Bernie Mac lands in the rain, then thinks he needs a hospital.", lineZh: "每次我一来西雅图，就在下雨。快送我去医院。", lineEn: "Every time I come to Seattle, it's raining. Take me to the hospital.", duration: "02:14", src: "./videos/show-1.mp4?v=6", poster: "./images/show-1.jpg", span: "span-5" },
-      { id: "s3", cat: "crowd", title: "帮我请个病假", titleEn: "CALL IN SICK FOR ME", desc: "Bernie Mac 让兄弟打电话，说哥哥中枪了。", descEn: "Bernie Mac has a friend call in and say his brother got shot.", lineZh: "告诉他们：我兄弟刚中枪了。当晚他却在俱乐部。", lineEn: "Tell them my brother just got shot. That night he is at the club.", duration: "03:37", src: "./videos/show-3.mp4?v=6", poster: "./images/show-3.jpg", span: "span-4" },
-      { id: "s4", cat: "late", title: "找不到男人的戏", titleEn: "WHY CAN'T I FIND A MAN", desc: "Drew Fraser 吐槽黑人舞台剧的名字，后面越讲越离谱。", descEn: "Drew Fraser roasts Black stage-play titles, then the bit gets worse.", lineZh: "我们有的是：《主啊，我为什么找不到男人？》", lineEn: "What we get? Lord, why can't I find a man?", duration: "05:16", src: "./videos/show-4.mp4?v=6", poster: "./images/show-4.jpg", span: "span-4" },
-      { id: "s5", cat: "club", title: "他们以为我是警察", titleEn: "THEY THINK I'M A COP", desc: "Jason Andors 靠装警察，才敢走夜路。", descEn: "Jason Andors walks home safe by acting like a cop.", lineZh: "他们不惹我。因为他们以为我是警察。", lineEn: "They don't mess with me. They think I'm a cop.", duration: "04:24", src: "./videos/show-5.mp4?v=6", poster: "./images/show-5.jpg", span: "span-4" },
-      { id: "s6", cat: "solo", title: "没有辣酱", titleEn: "NO HOT SAUCE", desc: "Reggie Reg 点错餐，把 Denzel 和 Morgan Freeman 都叫出来了。", descEn: "Reggie Reg's wrong order brings out Denzel and Morgan Freeman.", lineZh: "我没拿到辣酱，也没拿到微辣酱。", lineEn: "I didn't get hot sauce, and I didn't get mild sauce.", duration: "04:16", src: "./videos/show-6.mp4?v=6", poster: "./images/show-6.jpg", span: "span-wide span-6" }
+      { id: "s1", cat: "stand", title: "Immigrant Moms Are Tough", titleZh: "移民妈妈不好惹", desc: "Maz Jobrani tells the Costco showdown.", lineZh: "我妈说：这就是我的国家。谁先骂，谁就是。", lineEn: "My mom said, this is my country. She who says it, is it.", duration: "03:05", src: "./videos/opening.mp4?v=7", poster: "./images/opening.jpg" },
+      { id: "s2", cat: "stand", title: "Seattle Keeps Raining", titleZh: "西雅图一直下雨", desc: "Bernie Mac lands in the rain, then thinks he needs a hospital.", lineZh: "每次我一来西雅图，就在下雨。快送我去医院。", lineEn: "Every time I come to Seattle, it's raining. Take me to the hospital.", duration: "02:14", src: "./videos/show-1.mp4?v=7", poster: "./images/show-1.jpg" },
+      { id: "s3", cat: "stand", title: "Call In Sick For Me", titleZh: "帮我请个病假", desc: "Bernie Mac has a friend call in and say his brother got shot.", lineZh: "告诉他们：我兄弟刚中枪了。当晚他却在俱乐部。", lineEn: "Tell them my brother just got shot. That night he is at the club.", duration: "03:37", src: "./videos/show-3.mp4?v=7", poster: "./images/show-3.jpg" },
+      { id: "s4", cat: "stand", title: "Why Can't I Find A Man", titleZh: "找不到男人的戏", desc: "Drew Fraser roasts stage-play titles, then the bit gets worse.", lineZh: "我们有的是：《主啊，我为什么找不到男人？》", lineEn: "What we get? Lord, why can't I find a man?", duration: "05:16", src: "./videos/show-4.mp4?v=7", poster: "./images/show-4.jpg" },
+      { id: "s5", cat: "stand", title: "They Think I'm A Cop", titleZh: "他们以为我是警察", desc: "Jason Andors walks home safe by acting like a cop.", lineZh: "他们不惹我。因为他们以为我是警察。", lineEn: "They don't mess with me. They think I'm a cop.", duration: "04:24", src: "./videos/show-5.mp4?v=7", poster: "./images/show-5.jpg" },
+      { id: "s6", cat: "stand", title: "No Hot Sauce", titleZh: "没有辣酱", desc: "Reggie Reg's wrong order brings out a Denzel impression.", lineZh: "我没拿到辣酱，也没拿到微辣酱。", lineEn: "I didn't get hot sauce, and I didn't get mild sauce.", duration: "04:16", src: "./videos/show-6.mp4?v=7", poster: "./images/show-6.jpg" },
+      { id: "s7", cat: "laugh", title: "Cat In The Hat", titleZh: "帽子里的猫", desc: "A cat pops out of a hat and looks around.", lineZh: "帽子里探出一只猫，它自己都愣住了。", lineEn: "A cat pops out of a hat and looks surprised.", duration: "00:19", src: "./videos/show-7.mp4?v=7", poster: "./images/show-7.jpg" },
+      { id: "s8", cat: "night", title: "Party Hats On", titleZh: "派对帽戴上", desc: "A party crowd laughs in paper hats.", lineZh: "派对帽一戴上，全场一起大笑。", lineEn: "Party hats go on, and the whole room laughs.", duration: "00:17", src: "./videos/show-8.mp4?v=7", poster: "./images/show-8.jpg" },
+      { id: "s9", cat: "night", title: "Friends Can't Stop", titleZh: "朋友们停不下来", desc: "Friends laugh and move together.", lineZh: "朋友们挤在一起，笑到停不下来。", lineEn: "Friends pile together and cannot stop laughing.", duration: "00:27", src: "./videos/show-9.mp4?v=7", poster: "./images/show-9.jpg" },
+      { id: "s10", cat: "laugh", title: "Horror Movie Laugh", titleZh: "恐怖片笑场", desc: "Three friends react to a scary movie.", lineZh: "恐怖片放到一半，有人已经笑场了。", lineEn: "Halfway through the horror movie, someone starts laughing.", duration: "00:16", src: "./videos/show-10.mp4?v=7", poster: "./images/show-10.jpg" },
+      { id: "s11", cat: "stage", title: "Silent Mime", titleZh: "无声哑剧", desc: "A mime performs without a single word.", lineZh: "哑剧演员站在铁塔前，一句话都不说。", lineEn: "A mime stands by the tower and says nothing.", duration: "00:13", src: "./videos/show-11.mp4?v=7", poster: "./images/show-11.jpg" },
+      { id: "s12", cat: "laugh", title: "Office Laugh", titleZh: "办公室笑场", desc: "Two coworkers lose it mid-conversation.", lineZh: "两个同事对视一眼，突然笑出声。", lineEn: "Two coworkers lock eyes and suddenly laugh.", duration: "00:18", src: "./videos/show-12.mp4?v=7", poster: "./images/show-12.jpg" },
+      { id: "s13", cat: "laugh", title: "The Big Laugh", titleZh: "这一笑停不住", desc: "A smile turns into a full laugh.", lineZh: "她先是微笑，接着整个人笑开了。", lineEn: "She starts with a smile, then the laugh takes over.", duration: "00:11", src: "./videos/show-13.mp4?v=7", poster: "./images/show-13.jpg" },
+      { id: "s14", cat: "laugh", title: "Phone Joke", titleZh: "手机里的笑话", desc: "A man laughs out loud at his phone.", lineZh: "他看着手机，突然大笑出声。", lineEn: "He looks at the phone and bursts out laughing.", duration: "00:12", src: "./videos/show-14.mp4?v=7", poster: "./images/show-14.jpg" },
+      { id: "s15", cat: "night", title: "Pool Dance", titleZh: "泳池舞会", desc: "Friends dance in the pool.", lineZh: "泳池边的朋友跟着节奏跳起来。", lineEn: "Friends by the pool start dancing to the beat.", duration: "00:24", src: "./videos/show-15.mp4?v=7", poster: "./images/show-15.jpg" },
+      { id: "s16", cat: "laugh", title: "Bus Laugh", titleZh: "公交车上的笑", desc: "Friends laugh together on a bus.", lineZh: "公交车上，朋友们笑成一团。", lineEn: "On the bus, friends collapse into laughter.", duration: "00:13", src: "./videos/show-16.mp4?v=7", poster: "./images/show-16.jpg" },
+      { id: "s17", cat: "laugh", title: "Santa Laughs", titleZh: "圣诞老人笑了", desc: "Santa fixes his glasses and laughs.", lineZh: "圣诞老人扶了扶眼镜，然后笑了。", lineEn: "Santa fixes his glasses, then starts laughing.", duration: "00:13", src: "./videos/show-17.mp4?v=7", poster: "./images/show-17.jpg" },
+      { id: "s18", cat: "laugh", title: "Podcast Laugh", titleZh: "播客笑场", desc: "A host laughs into the microphone.", lineZh: "她对着麦克风，笑得停不下来。", lineEn: "She laughs into the microphone and cannot stop.", duration: "00:19", src: "./videos/show-18.mp4?v=7", poster: "./images/show-18.jpg" },
+      { id: "s19", cat: "laugh", title: "Movie Night", titleZh: "电影之夜", desc: "Friends laugh through movie night.", lineZh: "电影之夜，朋友们笑成一片。", lineEn: "Movie night, and the friends are laughing together.", duration: "00:07", src: "./videos/show-19.mp4?v=7", poster: "./images/show-19.jpg" },
+      { id: "s20", cat: "laugh", title: "Comedy Date", titleZh: "喜剧约会", desc: "A couple laughs through a comedy film.", lineZh: "情侣看着喜剧片，笑到靠在一起。", lineEn: "A couple watches a comedy and leans in laughing.", duration: "00:10", src: "./videos/show-20.mp4?v=7", poster: "./images/show-20.jpg" },
+      { id: "s21", cat: "laugh", title: "Theater Laugh", titleZh: "剧场里的笑", desc: "A woman laughs in a theater seat.", lineZh: "她坐在剧场里，开心地笑出声。", lineEn: "She sits in the theater and laughs with joy.", duration: "00:05", src: "./videos/show-21.mp4?v=7", poster: "./images/show-21.jpg" },
+      { id: "s22", cat: "laugh", title: "Loud Cinema Couple", titleZh: "电影院吵闹情侣", desc: "A couple cannot settle down in the cinema.", lineZh: "电影院里，这对情侣有点吵。", lineEn: "In the cinema, this couple is a little too loud.", duration: "00:11", src: "./videos/show-22.mp4?v=7", poster: "./images/show-22.jpg" },
+      { id: "s23", cat: "laugh", title: "Crying Office Emoji", titleZh: "办公室哭脸", desc: "Workplace drama, told with an emoji face.", lineZh: "办公室出事了，表情包先哭了。", lineEn: "Office drama hits, and the emoji cries first.", duration: "00:07", src: "./videos/show-23.mp4?v=7", poster: "./images/show-23.jpg" },
+      { id: "s24", cat: "laugh", title: "Desk Laugh", titleZh: "工位上的笑", desc: "An employee laughs in the office.", lineZh: "办公室里，他突然笑出声。", lineEn: "In the office, he suddenly laughs out loud.", duration: "00:08", src: "./videos/show-24.mp4?v=7", poster: "./images/show-24.jpg" },
+      { id: "s25", cat: "laugh", title: "Scolded, Still Emoji", titleZh: "被说了还要表情包", desc: "Office faces react to a scolding.", lineZh: "员工被说了，表情包先委屈上了。", lineEn: "The employee gets told off, and the emoji looks hurt first.", duration: "00:10", src: "./videos/show-25.mp4?v=7", poster: "./images/show-25.jpg" },
+      { id: "s26", cat: "laugh", title: "Work Chat Cry", titleZh: "工作群哭脸", desc: "A crying face answers the work chat.", lineZh: "工作群一响，哭脸表情先出来。", lineEn: "The work chat pings, and the crying face appears first.", duration: "00:14", src: "./videos/show-26.mp4?v=7", poster: "./images/show-26.jpg" },
+      { id: "s27", cat: "laugh", title: "Laughing Work Mask", titleZh: "上班笑脸面具", desc: "A serious worker wears a laughing emoji.", lineZh: "上班第一件事：把笑脸贴上。", lineEn: "First thing at work: put on the laughing face.", duration: "00:09", src: "./videos/show-27.mp4?v=7", poster: "./images/show-27.jpg" },
+      { id: "s28", cat: "laugh", title: "Win Celebration", titleZh: "赢了就庆祝", desc: "An employee celebrates a win.", lineZh: "项目做成了，他整个人弹起来庆祝。", lineEn: "The work lands, and he jumps up to celebrate.", duration: "00:14", src: "./videos/show-28.mp4?v=7", poster: "./images/show-28.jpg" },
+      { id: "s29", cat: "stage", title: "Shower Concert", titleZh: "浴室演唱会", desc: "She sings after the shower, still in a robe.", lineZh: "洗完澡，她对着空气开唱。", lineEn: "Fresh from the shower, she sings to nobody in particular.", duration: "00:09", src: "./videos/show-29.mp4?v=7", poster: "./images/show-29.jpg" },
+      { id: "s30", cat: "stage", title: "Broom Microphone", titleZh: "扫把麦克风", desc: "A broom becomes the microphone.", lineZh: "扫把被她当成了麦克风。", lineEn: "She turns the broom into a microphone.", duration: "00:10", src: "./videos/show-30.mp4?v=7", poster: "./images/show-30.jpg" },
+      { id: "s31", cat: "stage", title: "Ladle Mic", titleZh: "汤勺麦克风", desc: "A ladle turns the kitchen into a stage.", lineZh: "汤勺一举，厨房变成舞台。", lineEn: "The ladle goes up, and the kitchen becomes a stage.", duration: "00:10", src: "./videos/show-31.mp4?v=7", poster: "./images/show-31.jpg" },
+      { id: "s32", cat: "stage", title: "Pajama Concert", titleZh: "睡衣演唱会", desc: "Cleaning in pajamas turns into a song.", lineZh: "穿着睡衣打扫，他却开始唱歌。", lineEn: "Cleaning in pajamas, he starts to sing.", duration: "00:21", src: "./videos/show-32.mp4?v=7", poster: "./images/show-32.jpg" },
+      { id: "s33", cat: "stage", title: "Toothbrush Drums", titleZh: "牙刷鼓", desc: "Toothbrushes become a drum solo.", lineZh: "两支牙刷，被他打成了鼓。", lineEn: "Two toothbrushes become a drum kit.", duration: "00:08", src: "./videos/show-33.mp4?v=7", poster: "./images/show-33.jpg" },
+      { id: "s34", cat: "stage", title: "Toothbrush Mic", titleZh: "牙刷麦克风", desc: "He sings into a toothbrush.", lineZh: "牙刷当麦克风，他对着镜子开唱。", lineEn: "A toothbrush becomes the mic, and he sings to the mirror.", duration: "00:22", src: "./videos/show-34.mp4?v=7", poster: "./images/show-34.jpg" },
+      { id: "s35", cat: "stage", title: "Mirror Duet", titleZh: "镜子二重唱", desc: "He sings and dances to his reflection.", lineZh: "他对着镜子又唱又跳。", lineEn: "He sings and dances to his own reflection.", duration: "00:23", src: "./videos/show-35.mp4?v=7", poster: "./images/show-35.jpg" },
+      { id: "s36", cat: "stage", title: "Cleaning Dance", titleZh: "打扫也要跳舞", desc: "Chores turn into a dance.", lineZh: "她一边打扫，一边跳起来。", lineEn: "She cleans and starts dancing.", duration: "00:09", src: "./videos/show-36.mp4?v=7", poster: "./images/show-36.jpg" }
     ];
 
     const CATS = [
       { id: "all", key: "catAll" },
-      { id: "solo", key: "catSolo" },
-      { id: "club", key: "catClub" },
-      { id: "crowd", key: "catCrowd" },
-      { id: "late", key: "catLate" }
+      { id: "stand", key: "catStand" },
+      { id: "laugh", key: "catLaugh" },
+      { id: "stage", key: "catStage" },
+      { id: "night", key: "catNight" }
     ];
 
     const ROOMS = [
-      { cat: "solo", titleKey: "roomSolo", descKey: "roomSoloDesc", en: "SOLO MIC", poster: "./images/opening.jpg", src: "./videos/opening.mp4?v=6" },
-      { cat: "club", titleKey: "roomClub", descKey: "roomClubDesc", en: "SMALL CLUB", poster: "./images/show-1.jpg", src: "./videos/show-1.mp4?v=6" },
-      { cat: "crowd", titleKey: "roomCrowd", descKey: "roomCrowdDesc", en: "THE CROWD", poster: "./images/show-3.jpg", src: "./videos/show-3.mp4?v=6" },
-      { cat: "late", titleKey: "roomLate", descKey: "roomLateDesc", en: "AFTER HOURS", poster: "./images/show-4.jpg", src: "./videos/show-4.mp4?v=6" }
+      { cat: "stand", key: "roomStand", desc: "roomStandDesc", en: "SOLO MIC", poster: "./images/opening.jpg" },
+      { cat: "laugh", key: "roomLaugh", desc: "roomLaughDesc", en: "LAUGH TRACK", poster: "./images/show-14.jpg" },
+      { cat: "stage", key: "roomStage", desc: "roomStageDesc", en: "KITCHEN STAGE", poster: "./images/show-31.jpg" },
+      { cat: "night", key: "roomNight", desc: "roomNightDesc", en: "AFTER HOURS", poster: "./images/show-8.jpg" },
+      { cat: "stand", key: "roomClub", desc: "roomClubDesc", en: "SMALL CLUB", poster: "./images/show-1.jpg" },
+      { cat: "laugh", key: "roomOffice", desc: "roomOfficeDesc", en: "OFFICE LAUGHS", poster: "./images/show-24.jpg" },
+      { cat: "stage", key: "roomMirror", desc: "roomMirrorDesc", en: "MIRROR SHOW", poster: "./images/show-34.jpg" },
+      { cat: "night", key: "roomCrowd", desc: "roomCrowdDesc", en: "THE CROWD", poster: "./images/show-16.jpg" }
     ];
 
     const LANGS = [
-      { id: "zh-CN", name: "简体中文" },
-      { id: "zh-TW", name: "繁體中文" },
-      { id: "en", name: "English" }
+      { id: "en", name: "English" }, { id: "zh-CN", name: "简体中文" }, { id: "zh-TW", name: "繁體中文" },
+      { id: "es", name: "Español" }, { id: "fr", name: "Français" }, { id: "de", name: "Deutsch" },
+      { id: "ja", name: "日本語" }, { id: "ko", name: "한국어" }, { id: "pt", name: "Português" },
+      { id: "it", name: "Italiano" }, { id: "ru", name: "Русский" }, { id: "ar", name: "العربية" },
+      { id: "hi", name: "हिन्दी" }, { id: "id", name: "Indonesia" }, { id: "th", name: "ไทย" },
+      { id: "vi", name: "Tiếng Việt" }, { id: "tr", name: "Türkçe" }, { id: "nl", name: "Nederlands" },
+      { id: "pl", name: "Polski" }, { id: "sv", name: "Svenska" }, { id: "ms", name: "Melayu" },
+      { id: "fil", name: "Filipino" }, { id: "bn", name: "বাংলা" }, { id: "ur", name: "اردو" },
+      { id: "fa", name: "فارسی" }, { id: "he", name: "עברית" }, { id: "el", name: "Ελληνικά" },
+      { id: "cs", name: "Čeština" }, { id: "ro", name: "Română" }, { id: "hu", name: "Magyar" },
+      { id: "uk", name: "Українська" }, { id: "da", name: "Dansk" }, { id: "fi", name: "Suomi" },
+      { id: "nb", name: "Norsk" }, { id: "sw", name: "Kiswahili" }, { id: "ta", name: "தமிழ்" }
     ];
+    const RTL = { ar: 1, ur: 1, fa: 1, he: 1 };
 
-    const I18N = {
-      "zh-CN": {
-        brand: "夜场脱口秀", navShows: "今晚场次", navRooms: "房间", navGuide: "怎么看", navCta: "看今晚",
-        openTitle: "先听这一句", openHint: "点下面的按钮打开声音。看满 15 秒后出现 Skip。",
-        remain: "还需观看 {s} 秒", skipReady: "可以跳过，进入主页",
-        soundOn: "点击开声", soundOff: "关闭声音",
-        heroTitle: "别划走，笑点马上到。", heroTitleEn: "DON'T SCROLL. THE JOKE IS NEXT.",
-        heroSub: "每场都有中文和 English。点开就能听，声音已经做好。",
-        heroCta: "点开今晚场次", heroRooms: "先看房间", featured: "今晚主打 · FEATURED", featuredChip: "主打",
-        watchWithSound: "开声看这一场", showsTitle: "今晚场次", showsLead: "每张海报都写了中文和 English。点进去有声音。",
-        roomsTitle: "四个房间", roomsLead: "按今晚想听的口气进场。", guideTitle: "怎么看",
-        guide1Title: "先开声音", guide1Body: "进站先播开场。点“点击开声”就能听到中英双语。满 15 秒后出现 Skip。",
-        guide2Title: "再挑场次", guide2Body: "主页按房间筛选。点海报会打开播放器，并直接出声。",
-        guide3Title: "切换语言", guide3Body: "右上角可切换简体中文、繁體中文和 English。英文字会一起出现。",
-        footer: "先听一句，再进今晚的场。", credit: "视频来自 Maz Jobrani 与 Walter Latham Comedy，许可 CC BY 3.0。本站加了中英字幕并转成网页格式。", close: "关闭", closePlayer: "关闭播放器", filterLabel: "场次筛选", count: "{n} 场",
-        catAll: "全部场次", catSolo: "单口", catClub: "俱乐部", catCrowd: "观众席", catLate: "散场",
-        roomSolo: "单口", roomSoloDesc: "一个人，一支麦。", roomClub: "俱乐部", roomClubDesc: "小房间，近距离。",
-        roomCrowd: "观众席", roomCrowdDesc: "笑点从后排传过来。", roomLate: "散场", roomLateDesc: "灯亮了，话还没说完。",
-        playShow: "播放"
-      },
-      "zh-TW": {
-        brand: "夜場脫口秀", navShows: "今晚場次", navRooms: "房間", navGuide: "怎麼看", navCta: "看今晚",
-        openTitle: "先聽這一句", openHint: "點下面的按鈕打開聲音。看滿 15 秒後出現 Skip。",
-        remain: "還需觀看 {s} 秒", skipReady: "可以跳過，進入主頁",
-        soundOn: "點擊開聲", soundOff: "關閉聲音",
-        heroTitle: "別滑走，笑點馬上到。", heroTitleEn: "DON'T SCROLL. THE JOKE IS NEXT.",
-        heroSub: "每場都有中文和 English。點開就能聽，聲音已經做好。",
-        heroCta: "點開今晚場次", heroRooms: "先看房間", featured: "今晚主打 · FEATURED", featuredChip: "主打",
-        watchWithSound: "開聲看這一場", showsTitle: "今晚場次", showsLead: "每張海報都寫了中文和 English。點進去有聲音。",
-        roomsTitle: "四個房間", roomsLead: "按今晚想聽的口氣進場。", guideTitle: "怎麼看",
-        guide1Title: "先開聲音", guide1Body: "進站先播開場。點「點擊開聲」就能聽到中英雙語。滿 15 秒後出現 Skip。",
-        guide2Title: "再挑場次", guide2Body: "主頁按房間篩選。點海報會打開播放器，並直接出聲。",
-        guide3Title: "切換語言", guide3Body: "右上角可切換简体中文、繁體中文和 English。英文字會一起出現。",
-        footer: "先聽一句，再進今晚的場。", credit: "影片來自 Maz Jobrani 與 Walter Latham Comedy，授權 CC BY 3.0。本站加了中英字幕並轉成網頁格式。", close: "關閉", closePlayer: "關閉播放器", filterLabel: "場次篩選", count: "{n} 場",
-        catAll: "全部場次", catSolo: "單口", catClub: "俱樂部", catCrowd: "觀眾席", catLate: "散場",
-        roomSolo: "單口", roomSoloDesc: "一個人，一支麥。", roomClub: "俱樂部", roomClubDesc: "小房間，近距離。",
-        roomCrowd: "觀眾席", roomCrowdDesc: "笑點從後排傳過來。", roomLate: "散場", roomLateDesc: "燈亮了，話還沒說完。",
-        playShow: "播放"
-      },
-      en: {
-        brand: "Night Mic", navShows: "Tonight", navRooms: "Rooms", navGuide: "How to watch", navCta: "See tonight",
-        openTitle: "Hear this line first", openHint: "Tap the button to turn sound on. Skip appears after 15 seconds.",
-        remain: "Watch {s} more seconds", skipReady: "You can skip to the homepage",
-        soundOn: "Tap for sound", soundOff: "Mute",
-        heroTitle: "Don't scroll. The joke is next.", heroTitleEn: "中文也在，ENGLISH TOO.",
-        heroSub: "Every set has Chinese and English. Open a card and the sound is already on.",
-        heroCta: "Open tonight's sets", heroRooms: "See the rooms", featured: "FEATURED TONIGHT", featuredChip: "Featured",
-        watchWithSound: "Watch with sound", showsTitle: "Tonight's sets", showsLead: "Every poster shows Chinese and English. Open one to hear it.",
-        roomsTitle: "Four rooms", roomsLead: "Pick the room that matches tonight.", guideTitle: "How to watch",
-        guide1Title: "Turn sound on", guide1Body: "The opening plays first. Tap for sound to hear Chinese and English. Skip appears after 15 seconds.",
-        guide2Title: "Pick a set", guide2Body: "Filter by room. A poster opens the player with sound on.",
-        guide3Title: "Switch language", guide3Body: "Use the top-right menu for Chinese, Traditional Chinese, or English.",
-        footer: "Hear one line, then enter tonight.", credit: "Video by Maz Jobrani and Walter Latham Comedy, CC BY 3.0. Chinese and English subtitles and web encoding were added.", close: "Close", closePlayer: "Close player", filterLabel: "Filter sets", count: "{n} sets",
-        catAll: "All sets", catSolo: "Solo", catClub: "Club", catCrowd: "Crowd", catLate: "Late",
-        roomSolo: "Solo", roomSoloDesc: "One person. One mic.", roomClub: "Club", roomClubDesc: "A small room, up close.",
-        roomCrowd: "Crowd", roomCrowdDesc: "The laugh travels from the back.", roomLate: "Late", roomLateDesc: "Lights up, story unfinished.",
-        playShow: "Play"
-      }
+    const EN = {
+      brand: "Night Mic", navHome: "Home", navShows: "Tonight", navRooms: "Rooms", navGuide: "How to watch", navCta: "See tonight",
+      heroTitle: "Don't scroll. The joke is next.", heroSub: "Every video has English and Chinese subtitles. Open a card and the sound comes on.",
+      heroCta: "Open tonight's sets", heroRooms: "See the rooms", featured: "FEATURED TONIGHT", featuredChip: "Featured",
+      watchWithSound: "Watch with sound", homeTitle: "Funny videos", homeLead: "Stand-up, laugh clips, and kitchen concerts. Each one is captioned in English and Chinese.",
+      showsTitle: "Tonight's sets", showsLead: "A separate lineup for tonight. Doors at 20:00. Every slot has a room, a time, and both languages.",
+      doorTitle: "Doors", doorBody: "The room opens with the featured stand-up set.", lateTitle: "Late laugh", lateBody: "Short laugh clips take over after the long sets.",
+      closeTitle: "Last call", closeBody: "The mirror concerts close the night.",
+      roomsTitle: "Eight rooms", roomsLead: "Rooms are their own page. Pick a room and it opens the matching videos.",
+      roomNoteTitle: "How a room works", roomNoteBody: "Each room keeps its own mood: one mic, a small club, a loud crowd, or a late kitchen concert. Open a room to jump back to the matching videos.",
+      roomSoundTitle: "Sound in every room", roomSoundBody: "Stand-up sets keep their original voices. Short laugh clips use a Mixkit music bed, because those source clips arrived silent. Subtitles stay in English and Chinese.",
+      guideTitle: "How to watch", guideLead: "This page is separate from the lineup and the rooms. Follow the steps, then go back to the videos.",
+      guide1Title: "Watch the opening", guide1Body: "The first clip plays before the site. Skip stays hidden until 15 seconds of real playback.",
+      guide2Title: "Turn sound on", guide2Body: "The opening starts muted so it can autoplay. The sound button always shows Chinese and English.",
+      guide3Title: "Pick a video", guide3Body: "Home holds the full funny-video wall. A poster opens the player with sound on.",
+      guide4Title: "Read both lines", guide4Body: "Every video carries English and Chinese subtitles, burned into the picture.",
+      guide5Title: "Use the four pages", guide5Body: "Home, Tonight, Rooms, and How to watch are separate. The menu switches pages instead of stacking them.",
+      guide6Title: "Change language", guide6Body: "The top-right menu has 36 languages. The site opens in English. Video subtitles stay English and Chinese.",
+      faq1Title: "Why is Skip hidden?", faq1Body: "The opening has to be watched. The timer counts only while the video is actually playing.",
+      faq2Title: "Why do some clips have music?", faq2Body: "The short laugh clips were silent at the source. A Mixkit free-license track was added so every card can play with sound.",
+      footer: "Hear one line, then enter tonight.", credit: "Stand-up clips by Maz Jobrani and Walter Latham Comedy, CC BY 3.0. Short laugh clips and music from Mixkit, Mixkit Free License. English and Chinese subtitles were added. Music was added to the silent laugh clips.",
+      close: "Close", count: "{n} videos", playShow: "Play",
+      catAll: "All videos", catStand: "Stand-up", catLaugh: "Laughs", catStage: "Stage", catNight: "Late night",
+      roomStand: "Solo mic", roomStandDesc: "One person. One mic.", roomLaugh: "Laugh track", roomLaughDesc: "Short clips, big laughs.",
+      roomStage: "Kitchen stage", roomStageDesc: "Brooms, ladles, and toothbrushes.", roomNight: "After hours", roomNightDesc: "Party hats and late laughs.",
+      roomClub: "Small club", roomClubDesc: "Close seats, long stories.", roomOffice: "Office laughs", roomOfficeDesc: "Emoji faces and desk jokes.",
+      roomMirror: "Mirror show", roomMirrorDesc: "The audience is the reflection.", roomCrowd: "The crowd", roomCrowdDesc: "The laugh travels across the room."
     };
 
-    const state = { lang: "zh-CN", filter: "all", opening: null };
+    function pack(map) { return Object.assign({}, EN, map); }
+    const I18N = {
+      en: EN,
+      "zh-CN": pack({ brand: "夜场脱口秀", navHome: "首页", navShows: "今晚场次", navRooms: "房间", navGuide: "怎么看", navCta: "看今晚", heroTitle: "别划走，笑点马上到。", heroSub: "每条视频都有英语和华语字幕。点开卡片就会出声。", heroCta: "打开今晚场次", heroRooms: "先看房间", featured: "今晚主打", featuredChip: "主打", watchWithSound: "开声观看", homeTitle: "搞笑视频", homeLead: "脱口秀、笑场短片和厨房演唱会。每条都有英语和华语字幕。", showsTitle: "今晚场次", showsLead: "今晚场次单独成页。20:00 开门。每个时段都有房间、时间和双语标题。", doorTitle: "开门", doorBody: "先上今晚主打脱口秀。", lateTitle: "深夜笑场", lateBody: "长场结束后，短笑片接上。", closeTitle: "最后一场", closeBody: "镜子演唱会收尾。", roomsTitle: "八个房间", roomsLead: "房间单独成页。点一个房间，就会打开对应视频。", guideTitle: "怎么看", guideLead: "这一页和场次、房间分开。看完步骤，再回去点视频。", close: "关闭", count: "{n} 条视频", catAll: "全部", catStand: "脱口秀", catLaugh: "笑场", catStage: "舞台", catNight: "深夜", roomStand: "单口", roomLaugh: "笑场", roomStage: "厨房舞台", roomNight: "散场", roomClub: "小俱乐部", roomOffice: "办公室笑场", roomMirror: "镜子秀", roomCrowd: "观众席" }),
+      "zh-TW": pack({ brand: "夜場脫口秀", navHome: "首頁", navShows: "今晚場次", navRooms: "房間", navGuide: "怎麼看", navCta: "看今晚", heroTitle: "別滑走，笑點馬上到。", heroSub: "每條影片都有英語和華語字幕。點開卡片就會出聲。", heroCta: "打開今晚場次", heroRooms: "先看房間", featured: "今晚主打", featuredChip: "主打", watchWithSound: "開聲觀看", homeTitle: "搞笑影片", homeLead: "脫口秀、笑場短片和廚房演唱會。每條都有英語和華語字幕。", showsTitle: "今晚場次", showsLead: "今晚場次單獨成頁。20:00 開門。", roomsTitle: "八個房間", roomsLead: "房間單獨成頁。點一個房間，就會打開對應影片。", guideTitle: "怎麼看", close: "關閉", count: "{n} 條影片", catAll: "全部", catStand: "脫口秀", catLaugh: "笑場", catStage: "舞台", catNight: "深夜" }),
+      es: pack({ navHome: "Inicio", navShows: "Esta noche", navRooms: "Salas", navGuide: "Cómo ver", navCta: "Ver esta noche", heroTitle: "No pases de largo. El chiste viene.", heroCta: "Abrir la noche", heroRooms: "Ver salas", homeTitle: "Videos divertidos", showsTitle: "Funciones de esta noche", roomsTitle: "Ocho salas", guideTitle: "Cómo ver", close: "Cerrar", count: "{n} videos", watchWithSound: "Ver con sonido", catAll: "Todos", catStand: "Monólogos", catLaugh: "Risas", catStage: "Escenario", catNight: "Noche" }),
+      fr: pack({ navHome: "Accueil", navShows: "Ce soir", navRooms: "Salles", navGuide: "Comment regarder", navCta: "Voir ce soir", heroTitle: "Ne faites pas défiler. La blague arrive.", heroCta: "Ouvrir la soirée", heroRooms: "Voir les salles", homeTitle: "Vidéos drôles", showsTitle: "Programme du soir", roomsTitle: "Huit salles", guideTitle: "Comment regarder", close: "Fermer", count: "{n} vidéos", watchWithSound: "Regarder avec le son", catAll: "Tout", catStand: "Stand-up", catLaugh: "Rires", catStage: "Scène", catNight: "Nuit" }),
+      de: pack({ navHome: "Start", navShows: "Heute Abend", navRooms: "Räume", navGuide: "So schaust du", navCta: "Heute ansehen", heroTitle: "Nicht weiterscrollen. Der Witz kommt.", heroCta: "Abend öffnen", heroRooms: "Räume ansehen", homeTitle: "Lustige Videos", showsTitle: "Heutige Auftritte", roomsTitle: "Acht Räume", guideTitle: "So schaust du", close: "Schließen", count: "{n} Videos", watchWithSound: "Mit Ton ansehen", catAll: "Alle", catStand: "Stand-up", catLaugh: "Lacher", catStage: "Bühne", catNight: "Nacht" }),
+      ja: pack({ navHome: "ホーム", navShows: "今夜", navRooms: "ルーム", navGuide: "見方", navCta: "今夜を見る", heroTitle: "スクロールしないで。次が笑いどころ。", heroCta: "今夜の番組を開く", heroRooms: "ルームを見る", homeTitle: "おもしろ動画", showsTitle: "今夜の公演", roomsTitle: "8つのルーム", guideTitle: "見方", close: "閉じる", count: "{n} 本", watchWithSound: "音声ありで見る", catAll: "すべて", catStand: "スタンドアップ", catLaugh: "笑い", catStage: "ステージ", catNight: "夜" }),
+      ko: pack({ navHome: "홈", navShows: "오늘 밤", navRooms: "룸", navGuide: "보는 법", navCta: "오늘 밤 보기", heroTitle: "넘기지 마세요. 다음이 웃음 포인트.", heroCta: "오늘 공연 열기", heroRooms: "룸 보기", homeTitle: "웃긴 영상", showsTitle: "오늘 밤 공연", roomsTitle: "여덟 개의 룸", guideTitle: "보는 법", close: "닫기", count: "영상 {n}개", watchWithSound: "소리와 함께 보기", catAll: "전체", catStand: "스탠드업", catLaugh: "웃음", catStage: "무대", catNight: "밤" }),
+      pt: pack({ navHome: "Início", navShows: "Hoje à noite", navRooms: "Salas", navGuide: "Como assistir", navCta: "Ver hoje", heroTitle: "Não role. A piada vem agora.", heroCta: "Abrir a noite", heroRooms: "Ver salas", homeTitle: "Vídeos engraçados", showsTitle: "Sessões de hoje", roomsTitle: "Oito salas", guideTitle: "Como assistir", close: "Fechar", count: "{n} vídeos", watchWithSound: "Assistir com som", catAll: "Todos", catStand: "Stand-up", catLaugh: "Risadas", catStage: "Palco", catNight: "Noite" }),
+      it: pack({ navHome: "Home", navShows: "Stasera", navRooms: "Sale", navGuide: "Come guardare", navCta: "Vedi stasera", heroTitle: "Non scorrere. La battuta arriva.", heroCta: "Apri la serata", heroRooms: "Vedi le sale", homeTitle: "Video divertenti", showsTitle: "Spettacoli di stasera", roomsTitle: "Otto sale", guideTitle: "Come guardare", close: "Chiudi", count: "{n} video", watchWithSound: "Guarda con audio", catAll: "Tutti", catStand: "Stand-up", catLaugh: "Risate", catStage: "Palco", catNight: "Notte" }),
+      ru: pack({ navHome: "Главная", navShows: "Сегодня", navRooms: "Залы", navGuide: "Как смотреть", navCta: "Смотреть вечер", heroTitle: "Не листайте. Шутка уже рядом.", heroCta: "Открыть вечер", heroRooms: "Смотреть залы", homeTitle: "Смешные видео", showsTitle: "Вечерняя программа", roomsTitle: "Восемь залов", guideTitle: "Как смотреть", close: "Закрыть", count: "{n} видео", watchWithSound: "Смотреть со звуком", catAll: "Все", catStand: "Стендап", catLaugh: "Смех", catStage: "Сцена", catNight: "Ночь" }),
+      ar: pack({ navHome: "الرئيسية", navShows: "الليلة", navRooms: "القاعات", navGuide: "طريقة المشاهدة", navCta: "شاهد الليلة", heroTitle: "لا تمرر. النكتة التالية.", heroCta: "افتح سهرة الليلة", heroRooms: "شاهد القاعات", homeTitle: "فيديوهات مضحكة", showsTitle: "عروض الليلة", roomsTitle: "ثماني قاعات", guideTitle: "طريقة المشاهدة", close: "إغلاق", count: "{n} فيديو", watchWithSound: "شاهد مع الصوت", catAll: "الكل", catStand: "ستاند أب", catLaugh: "ضحك", catStage: "مسرح", catNight: "ليل" }),
+      hi: pack({ navHome: "होम", navShows: "आज रात", navRooms: "कमरे", navGuide: "कैसे देखें", navCta: "आज रात देखें", heroTitle: "स्क्रॉल मत करो। जोक अगला है।", heroCta: "आज की सूची खोलें", heroRooms: "कमरे देखें", homeTitle: "मज़ेदार वीडियो", showsTitle: "आज रात के शो", roomsTitle: "आठ कमरे", guideTitle: "कैसे देखें", close: "बंद करें", count: "{n} वीडियो", watchWithSound: "आवाज़ के साथ देखें", catAll: "सभी", catStand: "स्टैंड-अप", catLaugh: "हँसी", catStage: "मंच", catNight: "रात" }),
+      id: pack({ navHome: "Beranda", navShows: "Malam ini", navRooms: "Ruang", navGuide: "Cara menonton", navCta: "Lihat malam ini", heroTitle: "Jangan gulir. Leluconnya berikutnya.", heroCta: "Buka acara malam", heroRooms: "Lihat ruang", homeTitle: "Video lucu", showsTitle: "Acara malam ini", roomsTitle: "Delapan ruang", guideTitle: "Cara menonton", close: "Tutup", count: "{n} video", watchWithSound: "Tonton dengan suara", catAll: "Semua", catStand: "Stand-up", catLaugh: "Tawa", catStage: "Panggung", catNight: "Malam" }),
+      th: pack({ navHome: "หน้าแรก", navShows: "คืนนี้", navRooms: "ห้อง", navGuide: "วิธีดู", navCta: "ดูคืนนี้", heroTitle: "อย่าเพิ่งเลื่อน มุกอยู่ถัดไป", heroCta: "เปิดรายการคืนนี้", heroRooms: "ดูห้อง", homeTitle: "วิดีโอตลก", showsTitle: "รอบคืนนี้", roomsTitle: "แปดห้อง", guideTitle: "วิธีดู", close: "ปิด", count: "{n} คลิป", watchWithSound: "ดูพร้อมเสียง", catAll: "ทั้งหมด", catStand: "สแตนด์อัพ", catLaugh: "เสียงหัวเราะ", catStage: "เวที", catNight: "ดึก" }),
+      vi: pack({ navHome: "Trang chủ", navShows: "Tối nay", navRooms: "Phòng", navGuide: "Cách xem", navCta: "Xem tối nay", heroTitle: "Đừng lướt. Câu đùa ở ngay sau.", heroCta: "Mở suất tối nay", heroRooms: "Xem phòng", homeTitle: "Video vui", showsTitle: "Suất tối nay", roomsTitle: "Tám phòng", guideTitle: "Cách xem", close: "Đóng", count: "{n} video", watchWithSound: "Xem có tiếng", catAll: "Tất cả", catStand: "Hài độc thoại", catLaugh: "Tiếng cười", catStage: "Sân khấu", catNight: "Khuya" }),
+      tr: pack({ navHome: "Ana sayfa", navShows: "Bu gece", navRooms: "Odalar", navGuide: "Nasıl izlenir", navCta: "Bu geceyi gör", heroTitle: "Kaydırma. Şaka sırada.", heroCta: "Geceyi aç", heroRooms: "Odaları gör", homeTitle: "Komik videolar", showsTitle: "Bu gecenin gösterileri", roomsTitle: "Sekiz oda", guideTitle: "Nasıl izlenir", close: "Kapat", count: "{n} video", watchWithSound: "Sesle izle", catAll: "Tümü", catStand: "Stand-up", catLaugh: "Kahkaha", catStage: "Sahne", catNight: "Gece" }),
+      nl: pack({ navHome: "Home", navShows: "Vanavond", navRooms: "Zalen", navGuide: "Hoe kijken", navCta: "Bekijk vanavond", heroTitle: "Niet doorscrollen. De grap komt.", heroCta: "Open de avond", heroRooms: "Bekijk zalen", homeTitle: "Grappige video's", showsTitle: "Voorstellingen vanavond", roomsTitle: "Acht zalen", guideTitle: "Hoe kijken", close: "Sluiten", count: "{n} video's", watchWithSound: "Kijk met geluid", catAll: "Alles", catStand: "Stand-up", catLaugh: "Lachen", catStage: "Podium", catNight: "Nacht" }),
+      pl: pack({ navHome: "Start", navShows: "Dziś wieczorem", navRooms: "Sale", navGuide: "Jak oglądać", navCta: "Zobacz wieczór", heroTitle: "Nie przewijaj. Żart jest następny.", heroCta: "Otwórz wieczór", heroRooms: "Zobacz sale", homeTitle: "Śmieszne filmy", showsTitle: "Dzisiejsze występy", roomsTitle: "Osiem sal", guideTitle: "Jak oglądać", close: "Zamknij", count: "{n} filmów", watchWithSound: "Oglądaj z dźwiękiem", catAll: "Wszystkie", catStand: "Stand-up", catLaugh: "Śmiech", catStage: "Scena", catNight: "Noc" }),
+      sv: pack({ navHome: "Hem", navShows: "Ikväll", navRooms: "Rum", navGuide: "Så tittar du", navCta: "Se ikväll", heroTitle: "Scrolla inte. Skämtet kommer.", heroCta: "Öppna kvällen", heroRooms: "Se rummen", homeTitle: "Roliga videor", showsTitle: "Kvällens nummer", roomsTitle: "Åtta rum", guideTitle: "Så tittar du", close: "Stäng", count: "{n} videor", watchWithSound: "Titta med ljud", catAll: "Alla", catStand: "Stand-up", catLaugh: "Skratt", catStage: "Scen", catNight: "Natt" }),
+      ms: pack({ navHome: "Laman utama", navShows: "Malam ini", navRooms: "Bilik", navGuide: "Cara tonton", navCta: "Lihat malam ini", heroTitle: "Jangan skrol. Lawak seterusnya.", heroCta: "Buka rancangan malam", heroRooms: "Lihat bilik", homeTitle: "Video lucu", showsTitle: "Persembahan malam ini", roomsTitle: "Lapan bilik", guideTitle: "Cara tonton", close: "Tutup", count: "{n} video", watchWithSound: "Tonton dengan bunyi", catAll: "Semua", catStand: "Stand-up", catLaugh: "Ketawa", catStage: "Pentas", catNight: "Malam" }),
+      fil: pack({ navHome: "Home", navShows: "Ngayong gabi", navRooms: "Mga silid", navGuide: "Paano manood", navCta: "Panoorin ngayong gabi", heroTitle: "Huwag mag-scroll. Susunod na ang biro.", heroCta: "Buksan ang palabas", heroRooms: "Tingnan ang silid", homeTitle: "Mga nakakatawang video", showsTitle: "Palabas ngayong gabi", roomsTitle: "Walong silid", guideTitle: "Paano manood", close: "Isara", count: "{n} video", watchWithSound: "Panoorin nang may tunog", catAll: "Lahat", catStand: "Stand-up", catLaugh: "Tawa", catStage: "Entablado", catNight: "Gabi" }),
+      bn: pack({ navHome: "হোম", navShows: "আজ রাত", navRooms: "রুম", navGuide: "কীভাবে দেখবেন", navCta: "আজ রাত দেখুন", heroTitle: "স্ক্রল করবেন না। পরেরটাই জোকস।", heroCta: "আজকের তালিকা খুলুন", heroRooms: "রুম দেখুন", homeTitle: "মজার ভিডিও", showsTitle: "আজ রাতের শো", roomsTitle: "আটটি রুম", guideTitle: "কীভাবে দেখবেন", close: "বন্ধ", count: "{n} ভিডিও", watchWithSound: "শব্দসহ দেখুন", catAll: "সব", catStand: "স্ট্যান্ড-আপ", catLaugh: "হাসি", catStage: "মঞ্চ", catNight: "রাত" }),
+      ur: pack({ navHome: "ہوم", navShows: "آج رات", navRooms: "کمرے", navGuide: "کیسے دیکھیں", navCta: "آج رات دیکھیں", heroTitle: "اسکرول نہ کریں۔ اگلا لطیفہ ہے۔", heroCta: "آج رات کھولیں", heroRooms: "کمرے دیکھیں", homeTitle: "مزاحیہ ویڈیوز", showsTitle: "آج رات کے شو", roomsTitle: "آٹھ کمرے", guideTitle: "کیسے دیکھیں", close: "بند کریں", count: "{n} ویڈیوز", watchWithSound: "آواز کے ساتھ دیکھیں", catAll: "سب", catStand: "اسٹینڈ اپ", catLaugh: "ہنسی", catStage: "اسٹیج", catNight: "رات" }),
+      fa: pack({ navHome: "خانه", navShows: "امشب", navRooms: "اتاق‌ها", navGuide: "چطور ببینیم", navCta: "امشب را ببین", heroTitle: "رد نشو. شوخی بعدی است.", heroCta: "برنامه امشب را باز کن", heroRooms: "اتاق‌ها را ببین", homeTitle: "ویدیوهای خنده‌دار", showsTitle: "اجراهای امشب", roomsTitle: "هشت اتاق", guideTitle: "چطور ببینیم", close: "بستن", count: "{n} ویدیو", watchWithSound: "با صدا ببین", catAll: "همه", catStand: "استندآپ", catLaugh: "خنده", catStage: "صحنه", catNight: "شب" }),
+      he: pack({ navHome: "בית", navShows: "הערב", navRooms: "חדרים", navGuide: "איך צופים", navCta: "לראות הערב", heroTitle: "אל תגלול. הבדיחה הבאה.", heroCta: "פתח את הערב", heroRooms: "ראה חדרים", homeTitle: "סרטונים מצחיקים", showsTitle: "הופעות הערב", roomsTitle: "שמונה חדרים", guideTitle: "איך צופים", close: "סגור", count: "{n} סרטונים", watchWithSound: "צפה עם סאונד", catAll: "הכל", catStand: "סטנדאפ", catLaugh: "צחוק", catStage: "במה", catNight: "לילה" }),
+      el: pack({ navHome: "Αρχική", navShows: "Απόψε", navRooms: "Αίθουσες", navGuide: "Πώς να δεις", navCta: "Δες απόψε", heroTitle: "Μην κάνεις scroll. Το αστείο έρχεται.", heroCta: "Άνοιξε τη βραδιά", heroRooms: "Δες αίθουσες", homeTitle: "Αστεία βίντεο", showsTitle: "Αποψινές παραστάσεις", roomsTitle: "Οκτώ αίθουσες", guideTitle: "Πώς να δεις", close: "Κλείσιμο", count: "{n} βίντεο", watchWithSound: "Δες με ήχο", catAll: "Όλα", catStand: "Stand-up", catLaugh: "Γέλιο", catStage: "Σκηνή", catNight: "Νύχτα" }),
+      cs: pack({ navHome: "Domů", navShows: "Dnes večer", navRooms: "Místnosti", navGuide: "Jak sledovat", navCta: "Zobrazit večer", heroTitle: "Neposouvej. Vtip je další.", heroCta: "Otevřít večer", heroRooms: "Zobrazit místnosti", homeTitle: "Vtipná videa", showsTitle: "Dnešní vystoupení", roomsTitle: "Osm místností", guideTitle: "Jak sledovat", close: "Zavřít", count: "{n} videí", watchWithSound: "Sledovat se zvukem", catAll: "Vše", catStand: "Stand-up", catLaugh: "Smích", catStage: "Jeviště", catNight: "Noc" }),
+      ro: pack({ navHome: "Acasă", navShows: "Diseară", navRooms: "Camere", navGuide: "Cum privești", navCta: "Vezi diseară", heroTitle: "Nu derula. Gluma urmează.", heroCta: "Deschide seara", heroRooms: "Vezi camerele", homeTitle: "Videoclipuri amuzante", showsTitle: "Spectacolele de diseară", roomsTitle: "Opt camere", guideTitle: "Cum privești", close: "Închide", count: "{n} videoclipuri", watchWithSound: "Privește cu sunet", catAll: "Toate", catStand: "Stand-up", catLaugh: "Râsete", catStage: "Scenă", catNight: "Noapte" }),
+      hu: pack({ navHome: "Kezdőlap", navShows: "Ma este", navRooms: "Termek", navGuide: "Hogyan nézd", navCta: "Ma este", heroTitle: "Ne görgess. A poén jön.", heroCta: "Est megnyitása", heroRooms: "Termek", homeTitle: "Vicces videók", showsTitle: "Mai előadások", roomsTitle: "Nyolc terem", guideTitle: "Hogyan nézd", close: "Bezárás", count: "{n} videó", watchWithSound: "Nézd hanggal", catAll: "Mind", catStand: "Stand-up", catLaugh: "Nevetés", catStage: "Színpad", catNight: "Éjszaka" }),
+      uk: pack({ navHome: "Головна", navShows: "Сьогодні", navRooms: "Зали", navGuide: "Як дивитися", navCta: "Дивитися вечір", heroTitle: "Не гортайте. Жарт уже поруч.", heroCta: "Відкрити вечір", heroRooms: "Дивитися зали", homeTitle: "Смішні відео", showsTitle: "Вечірня програма", roomsTitle: "Вісім залів", guideTitle: "Як дивитися", close: "Закрити", count: "{n} відео", watchWithSound: "Дивитися зі звуком", catAll: "Усі", catStand: "Стендап", catLaugh: "Сміх", catStage: "Сцена", catNight: "Ніч" }),
+      da: pack({ navHome: "Hjem", navShows: "I aften", navRooms: "Rum", navGuide: "Sådan ser du", navCta: "Se i aften", heroTitle: "Scroll ikke. Vittigheden kommer.", heroCta: "Åbn aftenen", heroRooms: "Se rummene", homeTitle: "Sjove videoer", showsTitle: "Aftenens shows", roomsTitle: "Otte rum", guideTitle: "Sådan ser du", close: "Luk", count: "{n} videoer", watchWithSound: "Se med lyd", catAll: "Alle", catStand: "Stand-up", catLaugh: "Grin", catStage: "Scene", catNight: "Nat" }),
+      fi: pack({ navHome: "Koti", navShows: "Tänä iltana", navRooms: "Huoneet", navGuide: "Näin katsot", navCta: "Katso tänä iltana", heroTitle: "Älä vieritä. Vitsi tulee seuraavaksi.", heroCta: "Avaa ilta", heroRooms: "Katso huoneet", homeTitle: "Hauskat videot", showsTitle: "Illan esitykset", roomsTitle: "Kahdeksan huonetta", guideTitle: "Näin katsot", close: "Sulje", count: "{n} videota", watchWithSound: "Katso äänen kanssa", catAll: "Kaikki", catStand: "Stand-up", catLaugh: "Nauru", catStage: "Lava", catNight: "Yö" }),
+      nb: pack({ navHome: "Hjem", navShows: "I kveld", navRooms: "Rom", navGuide: "Slik ser du", navCta: "Se i kveld", heroTitle: "Ikke scroll. Vitsen kommer.", heroCta: "Åpne kvelden", heroRooms: "Se rommene", homeTitle: "Morsomme videoer", showsTitle: "Kveldens show", roomsTitle: "Åtte rom", guideTitle: "Slik ser du", close: "Lukk", count: "{n} videoer", watchWithSound: "Se med lyd", catAll: "Alle", catStand: "Stand-up", catLaugh: "Latter", catStage: "Scene", catNight: "Natt" }),
+      sw: pack({ navHome: "Nyumbani", navShows: "Usiku huu", navRooms: "Vyumba", navGuide: "Jinsi ya kutazama", navCta: "Tazama usiku huu", heroTitle: "Usisogeze. Utani unaofuata.", heroCta: "Fungua onyesho", heroRooms: "Tazama vyumba", homeTitle: "Video za kuchekesha", showsTitle: "Maonyesho ya usiku", roomsTitle: "Vyumba vinane", guideTitle: "Jinsi ya kutazama", close: "Funga", count: "Video {n}", watchWithSound: "Tazama kwa sauti", catAll: "Zote", catStand: "Stand-up", catLaugh: "Kicheko", catStage: "Jukwaa", catNight: "Usiku" }),
+      ta: pack({ navHome: "முகப்பு", navShows: "இன்றிரவு", navRooms: "அறைகள்", navGuide: "எப்படி பார்ப்பது", navCta: "இன்றிரவு பார்", heroTitle: "ஸ்க்ரோல் செய்யாதீர்கள். அடுத்தது நகைச்சுவை.", heroCta: "இன்றைய நிகழ்ச்சியைத் திற", heroRooms: "அறைகளைப் பார்", homeTitle: "வேடிக்கை வீடியோக்கள்", showsTitle: "இன்றிரவு நிகழ்ச்சிகள்", roomsTitle: "எட்டு அறைகள்", guideTitle: "எப்படி பார்ப்பது", close: "மூடு", count: "{n} வீடியோ", watchWithSound: "ஒலியுடன் பார்", catAll: "அனைத்தும்", catStand: "ஸ்டாண்ட்-அப்", catLaugh: "சிரிப்பு", catStage: "மேடை", catNight: "இரவு" })
+    };
 
+    const state = { lang: "en", filter: "all", view: "home", opening: null };
     function $(id) { return document.getElementById(id); }
-    function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N["zh-CN"][key] || key; }
+    function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || EN[key] || key; }
     function fill(key, map) {
       let text = t(key);
       Object.keys(map).forEach(function (token) { text = text.split("{" + token + "}").join(String(map[token])); });
@@ -534,30 +611,21 @@
       const cat = CATS.filter(function (item) { return item.id === id; })[0];
       return cat ? t(cat.key) : "";
     }
-    function showTitle(show) { return state.lang === "en" ? show.titleEn : show.title; }
-    function showDesc(show) { return state.lang === "en" ? show.descEn : show.desc; }
-
     function lockScroll() { document.body.classList.add("is-locked"); }
     function unlockScroll() { document.body.classList.remove("is-locked"); }
 
     function applyStatic() {
-      document.querySelectorAll("[data-i18n]").forEach(function (node) {
-        node.textContent = t(node.getAttribute("data-i18n"));
-      });
-      document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
-        node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria")));
-      });
-      $("openTitle").textContent = t("openTitle");
-      $("openHint").textContent = t("openHint");
+      document.querySelectorAll("[data-i18n]").forEach(function (node) { node.textContent = t(node.getAttribute("data-i18n")); });
       document.title = t("brand") + " · NIGHT MIC";
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = RTL[state.lang] ? "rtl" : "ltr";
     }
-
     function setSoundUi(muted) {
-      $("soundLabel").textContent = muted ? t("soundOn") : t("soundOff");
-      $("openSound").setAttribute("aria-label", muted ? t("soundOn") : t("soundOff"));
+      $("soundLabel").textContent = muted ? "点击开声" : "关闭声音";
+      $("soundLabelEn").textContent = muted ? "Tap for sound" : "Mute";
+      $("openSound").setAttribute("aria-label", muted ? "点击开声 / Tap for sound" : "关闭声音 / Mute");
       $("openSound").classList.toggle("is-on", !muted);
     }
-
     function paintOpening() {
       const opening = state.opening;
       if (!opening) return;
@@ -566,16 +634,16 @@
       $("openBar").style.transform = "scaleX(" + progress.toFixed(4) + ")";
       $("openBarWrap").setAttribute("aria-valuenow", String(Math.round(progress * 100)));
       if (opening.unlocked) {
-        $("openRemain").textContent = t("skipReady");
+        $("openRemain").textContent = "可以跳过，进入主页 · You can skip to the homepage";
         $("skipBtn").hidden = false;
         $("skipBtn").classList.remove("hidden");
       } else {
-        $("openRemain").textContent = fill("remain", { s: Math.ceil(left) });
+        const secs = Math.ceil(left);
+        $("openRemain").textContent = "还需观看 " + secs + " 秒 · Watch " + secs + " more seconds";
         $("skipBtn").hidden = true;
         $("skipBtn").classList.add("hidden");
       }
     }
-
     function unlockSkip() {
       if (!state.opening || state.opening.unlocked) return;
       state.opening.unlocked = true;
@@ -583,7 +651,6 @@
       placeOpenControls();
       $("skipBtn").focus();
     }
-
     function tickOpening() {
       const opening = state.opening;
       const video = $("openVideo");
@@ -597,30 +664,35 @@
       else paintOpening();
       opening.timer = requestAnimationFrame(tickOpening);
     }
-
+    function setView(name) {
+      state.view = name;
+      document.querySelectorAll("[data-view]").forEach(function (node) {
+        node.classList.toggle("is-active", node.getAttribute("data-view") === name);
+      });
+      document.querySelectorAll("[data-view-btn]").forEach(function (node) {
+        node.classList.toggle("is-on", node.getAttribute("data-view-btn") === name);
+      });
+      window.scrollTo(0, 0);
+      if (name === "home") {
+        const hero = $("heroVideo");
+        if (!hero.getAttribute("src")) hero.src = SHOWS[0].src;
+        const play = hero.play();
+        if (play && play.catch) play.catch(function () {});
+      }
+    }
     function enterHome() {
       const opening = state.opening;
       if (!opening || !opening.unlocked || opening.done) return;
       opening.done = true;
       if (opening.timer) cancelAnimationFrame(opening.timer);
-      const video = $("openVideo");
-      video.pause();
+      $("openVideo").pause();
       const layer = $("preRoll");
       layer.classList.remove("is-open");
       document.body.classList.add("is-home");
       unlockScroll();
-      setTimeout(function () {
-        layer.hidden = true;
-        const hero = $("heroVideo");
-        const play = hero.play();
-        if (play && play.catch) play.catch(function () {});
-        document.querySelectorAll("video.clip").forEach(function (clip) {
-          const pending = clip.play();
-          if (pending && pending.catch) pending.catch(function () {});
-        });
-      }, 280);
+      setView("home");
+      setTimeout(function () { layer.hidden = true; }, 280);
     }
-
     function placeOpenControls() {
       const video = $("openVideo");
       const controls = $("openControls");
@@ -634,14 +706,25 @@
       const pictureBottom = rect.top + (rect.height - dispH) / 2 + dispH;
       const below = window.innerHeight - pictureBottom;
       const needed = controls.offsetHeight + 10;
-      if (below >= needed) {
-        controls.style.bottom = Math.max(8, below - needed) + "px";
-      } else {
+      if (below >= needed) controls.style.bottom = Math.max(8, below - needed) + "px";
+      else {
         const subBand = Math.max(72, dispH * 0.18);
         controls.style.bottom = Math.max(8, window.innerHeight - pictureBottom + subBand) + "px";
       }
     }
-
+    function showPlayButton(show) {
+      const button = $("openPlay");
+      button.hidden = !show;
+      button.classList.toggle("hidden", !show);
+    }
+    function playOpening() {
+      const video = $("openVideo");
+      video.muted = true;
+      const play = video.play();
+      if (play && play.then) {
+        play.then(function () { showPlayButton(false); }).catch(function () { showPlayButton(true); });
+      } else if (video.paused) showPlayButton(true);
+    }
     function startOpening() {
       const video = $("openVideo");
       video.src = SITE.openingSrc;
@@ -653,62 +736,63 @@
       state.opening = { watched: 0, lastTick: performance.now(), unlocked: false, done: false, fallback: false, timer: 0 };
       lockScroll();
       setSoundUi(true);
+      showPlayButton(false);
       paintOpening();
       placeOpenControls();
-      if (video.readyState >= 1) placeOpenControls();
       video.addEventListener("loadedmetadata", placeOpenControls);
+      video.addEventListener("playing", function () { showPlayButton(false); });
       window.addEventListener("resize", placeOpenControls);
-      const play = video.play();
-      if (play && play.catch) play.catch(function () { state.opening.fallback = true; });
-      video.addEventListener("error", function () { if (state.opening) state.opening.fallback = true; });
+      playOpening();
+      video.addEventListener("error", function () { showPlayButton(true); });
+      setTimeout(function () {
+        if (state.opening && !state.opening.done && video.paused) showPlayButton(true);
+      }, 1200);
       tickOpening();
     }
-
+    function visibleShows() {
+      return SHOWS.filter(function (show) { return state.filter === "all" || show.cat === state.filter; });
+    }
+    function cardHtml(show) {
+      return '<article class="poster"><button type="button" class="poster-hit group" data-show="' + show.id + '" aria-label="' + t("playShow") + " " + show.title + '"><img class="poster-img" src="' + show.poster + '" alt=""><span class="poster-shade" aria-hidden="true"></span><span class="chip chip-time">' + catLabel(show.cat) + '</span><span class="chip chip-heat">' + show.duration + '</span><span class="poster-copy"><span class="poster-kicker">' + show.title + '</span><span class="poster-title serif">' + show.title + '</span><span class="poster-en">' + show.titleZh + '</span><span class="poster-desc">' + show.desc + '</span><span class="watch-row"><span class="play-dot"><svg viewBox="0 0 24 24" class="h-4 w-4"><path fill="currentColor" d="M8 5.2v13.6L19.2 12 8 5.2z"/></svg></span><span>' + t("watchWithSound") + "</span></span></span></button></article>";
+    }
     function renderFilters() {
       $("filters").innerHTML = CATS.map(function (cat) {
         const on = cat.id === state.filter;
         return '<button type="button" class="filter-btn' + (on ? " is-on" : "") + '" data-filter="' + cat.id + '" aria-pressed="' + on + '">' + t(cat.key) + "</button>";
       }).join("");
     }
-
-    function visibleShows() {
-      return SHOWS.filter(function (show) { return state.filter === "all" || show.cat === state.filter; });
-    }
-
     function renderGrid() {
       const list = visibleShows();
       $("resultCount").textContent = fill("count", { n: list.length });
-      $("grid").innerHTML = list.map(function (show) {
-        return '<article class="poster ' + show.span + '"><button type="button" class="poster-hit group" data-show="' + show.id + '" aria-label="' + t("playShow") + " " + showTitle(show) + '"><video class="poster-img clip" muted loop playsinline preload="metadata" poster="' + show.poster + '" src="' + show.src + '"></video><span class="poster-shade" aria-hidden="true"></span><span class="chip chip-time">' + catLabel(show.cat) + '</span><span class="chip chip-heat">' + show.duration + '</span><span class="poster-copy"><span class="poster-kicker">' + show.titleEn + '</span><span class="poster-title serif">' + showTitle(show) + '</span><span class="poster-en">' + (state.lang === "en" ? show.title : show.titleEn) + '</span><span class="poster-desc">' + showDesc(show) + '</span><span class="watch-row"><span class="play-dot"><svg viewBox="0 0 24 24" class="h-4 w-4"><path fill="currentColor" d="M8 5.2v13.6L19.2 12 8 5.2z"/></svg></span><span>' + t("watchWithSound") + "</span></span></span></button></article>";
-      }).join("");
-      if (document.body.classList.contains("is-home")) {
-        document.querySelectorAll("video.clip").forEach(function (clip) {
-          const pending = clip.play();
-          if (pending && pending.catch) pending.catch(function () {});
-        });
-      }
+      $("grid").innerHTML = list.map(cardHtml).join("");
+      $("tonightGrid").innerHTML = SHOWS.map(cardHtml).join("");
     }
-
+    function renderLineup() {
+      $("lineup").innerHTML = SHOWS.map(function (show, index) {
+        const minutes = 20 * 60 + index * 6;
+        const hh = String(Math.floor(minutes / 60)).padStart(2, "0");
+        const mm = String(minutes % 60).padStart(2, "0");
+        return '<button type="button" class="lineup-row text-start" data-show="' + show.id + '"><span class="font-semibold text-[#F0B429]">' + hh + ":" + mm + '</span><span><span class="block font-semibold">' + show.title + '</span><span class="block text-sm text-[#FFD36A]">' + show.titleZh + '</span></span><span class="text-sm text-[#E7D3C2]">' + catLabel(show.cat) + " · " + show.duration + "</span></button>";
+      }).join("");
+    }
     function renderRooms() {
       $("roomsGrid").innerHTML = ROOMS.map(function (room) {
-        return '<button type="button" class="lane-card" data-room="' + room.cat + '"><span class="lane-photo"><video class="clip" muted loop playsinline preload="metadata" poster="' + room.poster + '" src="' + room.src + '"></video></span><span class="lane-body"><span class="display text-xl tracking-[0.12em] text-[#F0B429]">' + room.en + '</span><span class="serif text-2xl">' + t(room.titleKey) + '</span><span class="text-sm text-white/80">' + t(room.descKey) + "</span></span></button>";
+        return '<button type="button" class="lane-card" data-room="' + room.cat + '"><span class="lane-photo"><img src="' + room.poster + '" alt=""></span><span class="lane-body"><span class="display text-xl tracking-[0.12em] text-[#F0B429]">' + room.en + '</span><span class="serif text-2xl">' + t(room.key) + '</span><span class="text-sm text-white/80">' + t(room.desc) + "</span></span></button>";
       }).join("");
     }
-
     function paintHero() {
       const show = SHOWS[0];
-      $("heroTitle").textContent = showTitle(show);
-      $("heroTitleEn").textContent = state.lang === "en" ? show.title : show.titleEn;
-      $("heroDesc").textContent = showDesc(show);
+      $("heroTitle").textContent = show.title;
+      $("heroTitleZh").textContent = show.titleZh;
+      $("heroDesc").textContent = show.desc;
     }
-
     function openPlayer(show) {
       const player = $("player");
       const video = $("playerVideo");
       $("playerKicker").textContent = catLabel(show.cat);
-      $("playerTitle").textContent = showTitle(show);
-      $("playerTitleEn").textContent = state.lang === "en" ? show.title : show.titleEn;
-      $("playerDesc").textContent = showDesc(show);
+      $("playerTitle").textContent = show.title;
+      $("playerTitleZh").textContent = show.titleZh;
+      $("playerDesc").textContent = show.desc;
       $("playerLineZh").textContent = show.lineZh;
       $("playerLineEn").textContent = show.lineEn;
       video.src = show.src;
@@ -721,16 +805,13 @@
       const play = video.play();
       if (play && play.catch) play.catch(function () {});
     }
-
     function closePlayer() {
-      const player = $("player");
       const video = $("playerVideo");
       video.pause();
-      player.classList.remove("is-open");
-      player.setAttribute("aria-hidden", "true");
+      $("player").classList.remove("is-open");
+      $("player").setAttribute("aria-hidden", "true");
       if (!state.opening || state.opening.done) unlockScroll();
     }
-
     function renderLang() {
       const current = LANGS.filter(function (item) { return item.id === state.lang; })[0] || LANGS[0];
       $("langCurrent").textContent = current.name;
@@ -738,28 +819,27 @@
         return '<li><button type="button" class="flex w-full rounded-xl px-3 py-2 text-start text-sm hover:bg-[#2A1812]" data-lang="' + item.id + '">' + item.name + "</button></li>";
       }).join("");
     }
-
     function refreshLanguage() {
-      document.documentElement.lang = state.lang;
       applyStatic();
       renderLang();
       renderFilters();
       renderRooms();
       renderGrid();
+      renderLineup();
       paintHero();
-      setSoundUi($("openVideo").muted);
-      paintOpening();
     }
-
     function bind() {
       const video = $("openVideo");
       $("skipBtn").addEventListener("click", enterHome);
+      $("openPlay").addEventListener("click", function () {
+        playOpening();
+      });
       $("openSound").addEventListener("click", function () {
         video.muted = !video.muted;
         if (!video.muted) video.volume = 1;
         setSoundUi(video.muted);
         const play = video.play();
-        if (play && play.catch) play.catch(function () {});
+        if (play && play.catch) play.catch(function () { showPlayButton(true); });
       });
       video.addEventListener("pause", function () {
         if (state.opening && !state.opening.done && !state.opening.unlocked) {
@@ -781,67 +861,54 @@
         } else if (event.key === "Escape" && $("player").classList.contains("is-open")) closePlayer();
       });
       $("heroPlay").addEventListener("click", function () { openPlayer(SHOWS[0]); });
-      $("heroVideo").src = SHOWS[0].src;
-      $("filters").addEventListener("click", function (event) {
-        const btn = event.target.closest("[data-filter]");
-        if (!btn) return;
-        state.filter = btn.getAttribute("data-filter");
-        renderFilters();
-        renderGrid();
-      });
-      $("grid").addEventListener("click", function (event) {
-        const btn = event.target.closest("[data-show]");
-        if (!btn) return;
-        const show = SHOWS.filter(function (item) { return item.id === btn.getAttribute("data-show"); })[0];
-        if (show) openPlayer(show);
-      });
-      $("roomsGrid").addEventListener("click", function (event) {
-        const btn = event.target.closest("[data-room]");
-        if (!btn) return;
-        state.filter = btn.getAttribute("data-room");
-        renderFilters();
-        renderGrid();
-        $("picks").scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-      $("player").addEventListener("click", function (event) {
+      document.addEventListener("click", function (event) {
+        const viewBtn = event.target.closest("[data-view-btn]");
+        if (viewBtn && document.body.classList.contains("is-home")) {
+          setView(viewBtn.getAttribute("data-view-btn"));
+          $("mobilePanel").classList.remove("is-open");
+          $("menuBtn").setAttribute("aria-expanded", "false");
+        }
+        const filterBtn = event.target.closest("[data-filter]");
+        if (filterBtn) {
+          state.filter = filterBtn.getAttribute("data-filter");
+          renderFilters();
+          renderGrid();
+        }
+        const showBtn = event.target.closest("[data-show]");
+        if (showBtn) {
+          const show = SHOWS.filter(function (item) { return item.id === showBtn.getAttribute("data-show"); })[0];
+          if (show) openPlayer(show);
+        }
+        const roomBtn = event.target.closest("[data-room]");
+        if (roomBtn) {
+          state.filter = roomBtn.getAttribute("data-room");
+          renderFilters();
+          renderGrid();
+          setView("home");
+        }
         if (event.target.closest("[data-close-player]")) closePlayer();
+        const langBtn = event.target.closest("[data-lang]");
+        if (langBtn) {
+          state.lang = langBtn.getAttribute("data-lang");
+          $("langList").classList.remove("is-open");
+          $("langBtn").setAttribute("aria-expanded", "false");
+          refreshLanguage();
+        } else if (!event.target.closest("#langWrap")) {
+          $("langList").classList.remove("is-open");
+          $("langBtn").setAttribute("aria-expanded", "false");
+        }
       });
-      $("langBtn").addEventListener("click", function () {
+      $("langBtn").addEventListener("click", function (event) {
+        event.stopPropagation();
         const open = $("langList").classList.toggle("is-open");
         $("langBtn").setAttribute("aria-expanded", String(open));
-      });
-      $("langList").addEventListener("click", function (event) {
-        const btn = event.target.closest("[data-lang]");
-        if (!btn) return;
-        state.lang = btn.getAttribute("data-lang");
-        $("langList").classList.remove("is-open");
-        $("langBtn").setAttribute("aria-expanded", "false");
-        refreshLanguage();
       });
       $("menuBtn").addEventListener("click", function () {
         const open = $("mobilePanel").classList.toggle("is-open");
         $("menuBtn").setAttribute("aria-expanded", String(open));
       });
-      $("mobilePanel").addEventListener("click", function (event) {
-        if (event.target.closest("a")) {
-          $("mobilePanel").classList.remove("is-open");
-          $("menuBtn").setAttribute("aria-expanded", "false");
-        }
-      });
-      document.addEventListener("click", function (event) {
-        if (!event.target.closest("#langWrap")) {
-          $("langList").classList.remove("is-open");
-          $("langBtn").setAttribute("aria-expanded", "false");
-        }
-      });
     }
-
-    applyStatic();
-    renderLang();
-    renderFilters();
-    renderRooms();
-    renderGrid();
-    paintHero();
+    refreshLanguage();
     bind();
     startOpening();
   </script>
