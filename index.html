@@ -80,7 +80,31 @@
       object-fit: contain;
       background: #000;
     }
-    #skipBtn[hidden], #enterBtn[hidden] { display: none !important; }
+    #skipBtn[hidden], #enterBtn[hidden], #pickEnter[hidden] { display: none !important; }
+    #pickRoll {
+      position: fixed;
+      inset: 0;
+      z-index: 88;
+      display: none;
+      overflow: auto;
+      background: #120806;
+      color: #FFF6EA;
+    }
+    #pickRoll.is-open { display: block; }
+    .pick-card {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      border: 0;
+      border-radius: 24px;
+      background: #1B100C;
+      color: inherit;
+      text-align: start;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+      cursor: pointer;
+    }
+    .pick-card.is-picked { box-shadow: inset 0 0 0 2px #F0B429; }
+    .pick-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
     .open-shade {
       position: absolute;
       inset: 0;
@@ -256,7 +280,7 @@
 </head>
 <body class="is-locked">
   <div id="preRoll" class="is-open" role="dialog" aria-modal="true" aria-labelledby="openTitle">
-    <video id="openVideo" playsinline webkit-playsinline muted autoplay preload="auto" poster="./images/opening.jpg?v=14" src="./videos/opening.mp4?v=14"></video>
+    <video id="openVideo" playsinline webkit-playsinline muted autoplay preload="auto" poster="./images/opening.jpg?v=15" src="./videos/opening.mp4?v=15"></video>
     <div class="open-shade" aria-hidden="true"></div>
     <div class="absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 px-4 pt-4 text-white sm:px-6 sm:pt-6">
       <div class="max-w-xl">
@@ -289,6 +313,17 @@
           <button id="enterBtn" type="button" class="btn-press pointer-events-auto hidden rounded-full bg-[#F0B429] px-4 py-2.5 text-sm font-bold tracking-wide text-[#1A1206]" hidden>进入 · Enter</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div id="pickRoll" hidden>
+    <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <p class="display text-2xl text-[#F0B429]">NIGHT MIC</p>
+      <h2 class="serif mt-2 text-4xl text-white sm:text-5xl" data-i18n="pickTitle">先点几场脱口秀</h2>
+      <p class="mt-2 text-lg text-[#FFD36A]" data-i18n="pickTitleEn">PICK THE STAND-UP SETS</p>
+      <p id="pickRemain" class="mt-4 text-base text-[#E7D3C2]" aria-live="polite">再点 2 场才能进入主页 · Click 2 more sets to enter</p>
+      <div id="pickGrid" class="mt-6 grid gap-4 sm:grid-cols-2"></div>
+      <button id="pickEnter" type="button" class="btn-press mt-8 hidden rounded-full bg-[#F0B429] px-6 py-3 text-base font-bold text-[#1A1206]" hidden>进入主页 · Enter homepage</button>
     </div>
   </div>
 
@@ -367,7 +402,7 @@
         </div>
         <div class="mx-auto max-w-6xl px-4 py-12 sm:px-5">
           <div class="max-w-2xl">
-            <p class="display text-2xl text-[#F0B429]">14 STAND-UP SETS</p>
+            <p class="display text-2xl text-[#F0B429]">11 STAND-UP SETS</p>
             <h2 class="mt-1 text-4xl tracking-tight text-white sm:text-5xl" data-i18n="homeTitle">Stand-up sets</h2>
             <p class="mt-3 text-base leading-relaxed text-[#E7D3C2]" data-i18n="homeLead">Every card is a stand-up set. Each one is captioned in English and Chinese.</p>
           </div>
@@ -399,7 +434,7 @@
           <div class="mt-8 grid gap-4 lg:grid-cols-2">
             <article class="rounded-3xl bg-[#1B100C] p-5 ring-1 ring-white/10">
               <h3 class="text-xl font-semibold" data-i18n="roomNoteTitle">How a room works</h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="roomNoteBody">Each room is stand-up: one mic, Bernie Mac, or the club sets. Open a room to jump back to the matching videos.</p>
+              <p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="roomNoteBody">Each room is stand-up: one mic or the club sets. Open a room to jump back to the matching videos.</p>
             </article>
             <article class="rounded-3xl bg-[#1B100C] p-5 ring-1 ring-white/10">
               <h3 class="text-xl font-semibold" data-i18n="roomSoundTitle">Sound in every room</h3>
@@ -421,7 +456,7 @@
         <h2 class="mt-1 text-4xl tracking-tight text-white sm:text-5xl" data-i18n="guideTitle">How to watch</h2>
         <p class="mt-3 max-w-2xl text-base leading-relaxed text-[#E7D3C2]" data-i18n="guideLead">This page is separate from the lineup and the rooms. Follow the steps, then go back to the videos.</p>
         <ol class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <li class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10"><p class="text-sm font-semibold text-[#F0B429]">01</p><p class="mt-2 font-semibold" data-i18n="guide1Title">Watch the opening</p><p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="guide1Body">The first clip plays before the site. Skip and Enter stay hidden until 10 seconds of real playback.</p></li>
+          <li class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10"><p class="text-sm font-semibold text-[#F0B429]">01</p><p class="mt-2 font-semibold" data-i18n="guide1Title">Watch the opening</p><p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="guide1Body">The first clip plays before the site. Skip stays hidden until 10 seconds of real playback. After Skip, click two stand-up sets, then enter the homepage.</p></li>
           <li class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10"><p class="text-sm font-semibold text-[#F0B429]">02</p><p class="mt-2 font-semibold" data-i18n="guide2Title">Turn sound on</p><p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="guide2Body">The opening starts muted so it can autoplay. The sound button always shows Chinese and English.</p></li>
           <li class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10"><p class="text-sm font-semibold text-[#F0B429]">03</p><p class="mt-2 font-semibold" data-i18n="guide3Title">Pick a set</p><p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="guide3Body">Home holds the stand-up wall. A poster opens the player with sound on.</p></li>
           <li class="rounded-3xl bg-[#1B100C] p-4 ring-1 ring-white/10"><p class="text-sm font-semibold text-[#F0B429]">04</p><p class="mt-2 font-semibold" data-i18n="guide4Title">Read both lines</p><p class="mt-2 text-sm leading-relaxed text-[#E7D3C2]" data-i18n="guide4Body">Every video carries English and Chinese subtitles, burned into the picture.</p></li>
@@ -440,12 +475,9 @@
         <p class="text-sm font-semibold tracking-tight">Night Mic · NIGHT MIC</p>
         <div class="max-w-xl text-sm leading-relaxed text-[#CDB7A6]">
           <p data-i18n="footer">Hear one line, then enter tonight.</p>
-          <p class="mt-2" data-i18n="credit">Stand-up clips by Maz Jobrani and Walter Latham Comedy, CC BY 3.0. The opening is Bernie Mac, Seattle Is Depressing, trimmed to start on the rain joke. English and Chinese subtitles were added, and the club sets were re-encoded for faster playback.</p>
+          <p class="mt-2" data-i18n="credit">Stand-up clips by Maz Jobrani and Walter Latham Comedy, CC BY 3.0. The opening is Shawn Morgan, Clap For Yourself, trimmed from the first joke. English and Chinese subtitles were added, and the club sets were re-encoded for faster playback.</p>
           <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
             <a class="underline decoration-white/30 hover:text-[#F0B429]" href="https://commons.wikimedia.org/wiki/File:%22Immigrant_Moms_are_Tough%22_-_Maz_Jobrani_-_Standup_comedy_at_The_Comedy_%26_Magic_Club.webm" target="_blank" rel="noreferrer">Maz Jobrani</a>
-            <a class="underline decoration-white/30 hover:text-[#F0B429]" href="https://commons.wikimedia.org/wiki/File:Bernie_Mac_-_%22Seattle_Is_Depressing%22_-_Kings_of_Comedy.webm" target="_blank" rel="noreferrer">Bernie Mac · Seattle</a>
-            <a class="underline decoration-white/30 hover:text-[#F0B429]" href="https://commons.wikimedia.org/wiki/File:Bernie_Mac_-_%22When_You_Tell_Your_Boy_To_Call_In_Sick_For_You%22.webm" target="_blank" rel="noreferrer">Bernie Mac · Call in sick</a>
-            <a class="underline decoration-white/30 hover:text-[#F0B429]" href="https://commons.wikimedia.org/wiki/File:Bernie_Mac_-_Women_Got_All_The_Power_%22That_Shit_Cray%22.webm" target="_blank" rel="noreferrer">Bernie Mac · Women</a>
             <a class="underline decoration-white/30 hover:text-[#F0B429]" href="https://commons.wikimedia.org/wiki/File:Drew_Fraser_-_P_Diddy%27s_Bad_Boys_of_Comedy.webm" target="_blank" rel="noreferrer">Drew Fraser</a>
             <a class="underline decoration-white/30 hover:text-[#F0B429]" href="https://commons.wikimedia.org/wiki/File:Jason_Andors_-_%22Oh_No_He_Didn%27t%22_-_P_Diddy_Bad_Boys_of_Comedy.webm" target="_blank" rel="noreferrer">Jason Andors</a>
             <a class="underline decoration-white/30 hover:text-[#F0B429]" href="https://commons.wikimedia.org/wiki/File:Reggie_Reg_-_Denzel_Washington_Impersonation_Be_On_Fleek_-_P_Diddy_Presents_The_Bad_Boys_of_Comedy.webm" target="_blank" rel="noreferrer">Reggie Reg</a>
@@ -463,7 +495,7 @@
     </footer>
   </div>
 
-  <div id="player" class="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-6" aria-hidden="true">
+  <div id="player" class="fixed inset-0 z-[96] flex items-end justify-center p-3 sm:items-center sm:p-6" aria-hidden="true">
     <button type="button" class="absolute inset-0 bg-black/75" data-close-player aria-label="Close player"></button>
     <div class="player-panel relative w-full max-w-3xl overflow-hidden rounded-[28px] border border-[#F0B429]/70 bg-[#1B100C] shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
       <video id="playerVideo" class="aspect-video w-full bg-black object-contain" controls playsinline preload="metadata"></video>
@@ -484,16 +516,13 @@
   </div>
 
   <script>
-    const SITE = { skipAfterSeconds: 10, openingSrc: "./videos/opening.mp4?v=14", openingPoster: "./images/opening.jpg?v=14" };
+    const SITE = { skipAfterSeconds: 10, pickNeed: 2, openingSrc: "./videos/opening.mp4?v=15", openingPoster: "./images/opening.jpg?v=15" };
 
     const SHOWS = [
       { id: "s1", cat: "solo", title: "Immigrant Moms Are Tough", titleZh: "移民妈妈不好惹", desc: "Maz Jobrani tells the Costco showdown.", lineZh: "我妈说：这就是我的国家。谁先骂，谁就是。", lineEn: "My mom said, this is my country. She who says it, is it.", duration: "03:05", src: "./videos/show-maz.mp4?v=9", poster: "./images/show-maz.jpg" },
-      { id: "s2", cat: "bernie", title: "Seattle Keeps Raining", titleZh: "西雅图一直下雨", desc: "Bernie Mac lands in the rain, then thinks he needs a hospital.", lineZh: "每次我一来西雅图，就在下雨。快送我去医院。", lineEn: "Every time I come to Seattle, it's raining. Take me to the hospital.", duration: "02:14", src: "./videos/show-1.mp4?v=7", poster: "./images/show-1.jpg" },
-      { id: "s3", cat: "bernie", title: "Call In Sick For Me", titleZh: "帮我请个病假", desc: "Bernie Mac has a friend call in and say his brother got shot.", lineZh: "告诉他们：我兄弟刚中枪了。当晚他却在俱乐部。", lineEn: "Tell them my brother just got shot. That night he is at the club.", duration: "03:37", src: "./videos/show-3.mp4?v=7", poster: "./images/show-3.jpg" },
       { id: "s4", cat: "club", title: "Why Can't I Find A Man", titleZh: "找不到男人的戏", desc: "Drew Fraser roasts stage-play titles, then the bit gets worse.", lineZh: "我们有的是：《主啊，我为什么找不到男人？》", lineEn: "What we get? Lord, why can't I find a man?", duration: "05:16", src: "./videos/show-4.mp4?v=13", poster: "./images/show-4.jpg" },
       { id: "s5", cat: "club", title: "They Think I'm A Cop", titleZh: "他们以为我是警察", desc: "Jason Andors walks home safe by acting like a cop.", lineZh: "他们不惹我。因为他们以为我是警察。", lineEn: "They don't mess with me. They think I'm a cop.", duration: "04:24", src: "./videos/show-5.mp4?v=13", poster: "./images/show-5.jpg" },
       { id: "s6", cat: "club", title: "No Hot Sauce", titleZh: "没有辣酱", desc: "Reggie Reg's wrong order brings out a Denzel impression.", lineZh: "我没拿到辣酱，也没拿到微辣酱。", lineEn: "I didn't get hot sauce, and I didn't get mild sauce.", duration: "04:16", src: "./videos/show-6.mp4?v=13", poster: "./images/show-6.jpg" },
-      { id: "s7", cat: "bernie", title: "Women Got All The Power", titleZh: "女人说了算", desc: "Bernie Mac comes home late, then the clock tells on him.", lineZh: "她听见门响，看了看钟，又躺下了。", lineEn: "She heard the door, looked at the clock, and lay back down.", duration: "06:01", src: "./videos/show-7.mp4?v=13", poster: "./images/show-7.jpg" },
       { id: "s8", cat: "club", title: "Female Bodybuilder", titleZh: "女健美运动员", desc: "Mike Bonner dates a woman who throws the weights around.", lineZh: "结婚前我也有幻想。我想跟女健美运动员约会。", lineEn: "Before I got married, I had fantasies. I wanted to date a female bodybuilder.", duration: "06:23", src: "./videos/show-8.mp4?v=13", poster: "./images/show-8.jpg" },
       { id: "s9", cat: "club", title: "Summer Rules", titleZh: "夏天的规矩", desc: "Miles has summer rules for cheap slides and slapping sandals.", lineZh: "夏天到了。我有几条规矩要讲。", lineEn: "Summer is here, and I have a few rules.", duration: "05:53", src: "./videos/show-9.mp4?v=13", poster: "./images/show-9.jpg" },
       { id: "s10", cat: "club", title: "Don't Say Just Anything", titleZh: "别乱讲话", desc: "Prescott tells a club story that gets worse after the smile.", lineZh: "大家好。我跟黑人朋友说过，别乱讲话。", lineEn: "How is everybody? I told my people not to say just anything.", duration: "03:25", src: "./videos/show-10.mp4?v=13", poster: "./images/show-10.jpg" },
@@ -506,23 +535,22 @@
     const CATS = [
       { id: "all", key: "catAll" },
       { id: "solo", key: "catSolo" },
-      { id: "bernie", key: "catBernie" },
       { id: "club", key: "catClub" }
     ];
 
     const ROOMS = [
       { cat: "solo", key: "roomStand", desc: "roomStandDesc", en: "SOLO MIC", poster: "./images/show-maz.jpg" },
-      { cat: "bernie", key: "roomLaugh", desc: "roomLaughDesc", en: "BERNIE MAC", poster: "./images/show-1.jpg" },
+      { cat: "club", key: "roomLaugh", desc: "roomLaughDesc", en: "CLAP BACK", poster: "./images/show-14.jpg" },
       { cat: "club", key: "roomStage", desc: "roomStageDesc", en: "CLUB SETS", poster: "./images/show-4.jpg" },
       { cat: "club", key: "roomNight", desc: "roomNightDesc", en: "LATE SETS", poster: "./images/show-5.jpg" },
-      { cat: "bernie", key: "roomClub", desc: "roomClubDesc", en: "SMALL CLUB", poster: "./images/show-3.jpg" },
-      { cat: "club", key: "roomOffice", desc: "roomOfficeDesc", en: "BAD BOYS", poster: "./images/show-8.jpg" },
+      { cat: "club", key: "roomClub", desc: "roomClubDesc", en: "SMALL CLUB", poster: "./images/show-8.jpg" },
+      { cat: "club", key: "roomOffice", desc: "roomOfficeDesc", en: "BAD BOYS", poster: "./images/show-11.jpg" },
       { cat: "solo", key: "roomMirror", desc: "roomMirrorDesc", en: "ONE MIC", poster: "./images/opening.jpg" },
       { cat: "club", key: "roomCrowd", desc: "roomCrowdDesc", en: "THE CROWD", poster: "./images/show-13.jpg" }
     ];
 
     const COMICS = [
-      { rank: 1, name: "Bernie Mac", nameZh: "伯尼·麦克", showId: "s2", poster: "./images/show-1.jpg" },
+      { rank: 1, name: "Shawn Morgan", nameZh: "肖恩·摩根", showId: "s14", poster: "./images/show-14.jpg" },
       { rank: 2, name: "Maz Jobrani", nameZh: "马兹·乔布拉尼", showId: "s1", poster: "./images/show-maz.jpg" },
       { rank: 3, name: "Drew Fraser", nameZh: "德鲁·弗雷泽", showId: "s4", poster: "./images/show-4.jpg" },
       { rank: 4, name: "Jason Andors", nameZh: "杰森·安多斯", showId: "s5", poster: "./images/show-5.jpg" },
@@ -533,15 +561,22 @@
       { rank: 9, name: "Ray Lipowski", nameZh: "雷·利波夫斯基", showId: "s11", poster: "./images/show-11.jpg" },
       { rank: 10, name: "Smokey Suarez", nameZh: "斯莫基·苏亚雷斯", showId: "s12", poster: "./images/show-12.jpg" },
       { rank: 11, name: "Steve Brown", nameZh: "史蒂夫·布朗", showId: "s13", poster: "./images/show-13.jpg" },
-      { rank: 12, name: "Shawn Morgan", nameZh: "肖恩·摩根", showId: "s14", poster: "./images/show-14.jpg" },
-      { rank: 13, name: "Richard Pryor", nameZh: "理查德·普赖尔", showId: "", poster: "" },
-      { rank: 14, name: "George Carlin", nameZh: "乔治·卡林", showId: "", poster: "" },
-      { rank: 15, name: "Eddie Murphy", nameZh: "艾迪·墨菲", showId: "", poster: "" },
-      { rank: 16, name: "Chris Rock", nameZh: "克里斯·洛克", showId: "", poster: "" },
-      { rank: 17, name: "Dave Chappelle", nameZh: "戴夫·查普尔", showId: "", poster: "" },
-      { rank: 18, name: "Jerry Seinfeld", nameZh: "杰里·宋飞", showId: "", poster: "" },
-      { rank: 19, name: "Ali Wong", nameZh: "黄阿丽", showId: "", poster: "" },
-      { rank: 20, name: "John Mulaney", nameZh: "约翰·穆拉尼", showId: "", poster: "" }
+      { rank: 12, name: "Richard Pryor", nameZh: "理查德·普赖尔", showId: "", poster: "" },
+      { rank: 13, name: "George Carlin", nameZh: "乔治·卡林", showId: "", poster: "" },
+      { rank: 14, name: "Eddie Murphy", nameZh: "艾迪·墨菲", showId: "", poster: "" },
+      { rank: 15, name: "Chris Rock", nameZh: "克里斯·洛克", showId: "", poster: "" },
+      { rank: 16, name: "Dave Chappelle", nameZh: "戴夫·查普尔", showId: "", poster: "" },
+      { rank: 17, name: "Jerry Seinfeld", nameZh: "杰里·宋飞", showId: "", poster: "" },
+      { rank: 18, name: "Ali Wong", nameZh: "黄阿丽", showId: "", poster: "" },
+      { rank: 19, name: "John Mulaney", nameZh: "约翰·穆拉尼", showId: "", poster: "" },
+      { rank: 20, name: "Kevin Hart", nameZh: "凯文·哈特", showId: "", poster: "" }
+    ];
+
+    const PICKS = [
+      { id: "s1", name: "Maz Jobrani", nameZh: "马兹·乔布拉尼" },
+      { id: "s4", name: "Drew Fraser", nameZh: "德鲁·弗雷泽" },
+      { id: "s8", name: "Mike Bonner", nameZh: "迈克·邦纳" },
+      { id: "s13", name: "Steve Brown", nameZh: "史蒂夫·布朗" }
     ];
 
     const LANGS = [
@@ -569,10 +604,11 @@
       doorTitle: "Doors", doorBody: "The room opens with the featured stand-up set.", lateTitle: "Club sets", lateBody: "The club sets keep going after the opening comics.",
       closeTitle: "Last call", closeBody: "The last stand-up set closes the night.",
       roomsTitle: "Eight rooms", roomsLead: "Rooms are their own page. Pick a room and it opens the matching stand-up sets.",
-      roomNoteTitle: "How a room works", roomNoteBody: "Each room is stand-up: one mic, Bernie Mac, or the club sets. Open a room to jump back to the matching videos.",
+      roomNoteTitle: "How a room works", roomNoteBody: "Each room is stand-up: one mic or the club sets. Open a room to jump back to the matching videos.",
       roomSoundTitle: "Sound in every room", roomSoundBody: "Every set keeps the comedian's original voice. Subtitles stay in English and Chinese.",
       guideTitle: "How to watch", guideLead: "This page is separate from the lineup and the rooms. Follow the steps, then go back to the videos.",
-      guide1Title: "Watch the opening", guide1Body: "The first clip plays before the site. Skip and Enter stay hidden until 10 seconds of real playback.",
+      guide1Title: "Watch the opening", guide1Body: "The first clip plays before the site. Skip stays hidden until 10 seconds of real playback. After Skip, click two stand-up sets, then enter the homepage.",
+      pickTitle: "Pick a few stand-up sets", pickTitleEn: "PICK THE STAND-UP SETS", pickPlay: "Click to play", pickDone: "Clicked", pickEnter: "进入主页 · Enter homepage",
       guide2Title: "Turn sound on", guide2Body: "The opening starts muted so it can autoplay. The sound button always shows Chinese and English.",
       guide3Title: "Pick a set", guide3Body: "Home holds the stand-up wall. A poster opens the player with sound on.",
       guide4Title: "Read both lines", guide4Body: "Every video carries English and Chinese subtitles, burned into the picture.",
@@ -582,19 +618,19 @@
       guide6Title: "Change language", guide6Body: "The top-right menu has 36 languages. The site opens in English. Video subtitles stay English and Chinese.",
       faq1Title: "Why is Skip hidden?", faq1Body: "The opening has to be watched. The timer counts only while the video is actually playing.",
       faq2Title: "Why is the video quiet at first?", faq2Body: "The opening starts muted so it can autoplay. Tap the sound button, then open any stand-up card with sound on.",
-      footer: "Hear one line, then enter tonight.", credit: "Stand-up clips by Maz Jobrani and Walter Latham Comedy, CC BY 3.0. The opening is Bernie Mac, Seattle Is Depressing, trimmed to start on the rain joke. English and Chinese subtitles were added, and the club sets were re-encoded for faster playback.",
+      footer: "Hear one line, then enter tonight.", credit: "Stand-up clips by Maz Jobrani and Walter Latham Comedy, CC BY 3.0. The opening is Shawn Morgan, Clap For Yourself, trimmed from the first joke. English and Chinese subtitles were added, and the club sets were re-encoded for faster playback.",
       close: "Close", count: "{n} sets", playShow: "Play",
-      catAll: "All sets", catSolo: "Solo mic", catBernie: "Bernie Mac", catClub: "Club sets",
-      roomStand: "Solo mic", roomStandDesc: "Maz Jobrani. One person. One mic.", roomLaugh: "Bernie Mac", roomLaughDesc: "Rain, sick days, and the clock.",
+      catAll: "All sets", catSolo: "Solo mic", catClub: "Club sets",
+      roomStand: "Solo mic", roomStandDesc: "Maz Jobrani. One person. One mic.", roomLaugh: "Clap back", roomLaughDesc: "Shawn Morgan asks the room to clap.",
       roomStage: "Club sets", roomStageDesc: "Long stories from the club stage.", roomNight: "Late sets", roomNightDesc: "Jason, Reggie, and the late comics.",
-      roomClub: "Small club", roomClubDesc: "Close seats and Bernie Mac stories.", roomOffice: "Bad Boys", roomOfficeDesc: "Club comics with both subtitles.",
+      roomClub: "Small club", roomClubDesc: "Close seats and Mike Bonner stories.", roomOffice: "Bad Boys", roomOfficeDesc: "Club comics with both subtitles.",
       roomMirror: "One mic", roomMirrorDesc: "The featured comic, then the wall.", roomCrowd: "The crowd", roomCrowdDesc: "The laugh travels across the club."
     };
 
     function pack(map) { return Object.assign({}, EN, map); }
     const I18N = {
       en: EN,
-      "zh-CN": pack({ brand: "夜场脱口秀", navHome: "首页", navShows: "今晚场次", navRooms: "房间", navTop: "二十位", navGuide: "怎么看", navCta: "看今晚", heroTitle: "别划走，笑点马上到。", heroSub: "每场脱口秀都有英语和华语字幕。点开卡片就会出声。", heroCta: "打开今晚场次", heroRooms: "先看房间", featured: "今晚主打", featuredChip: "主打", watchWithSound: "开声观看", homeTitle: "脱口秀场次", homeLead: "每张卡片都是一场脱口秀。每场都有英语和华语字幕。", showsTitle: "今晚场次", showsLead: "今晚场次单独成页。20:00 开门。每个时段都是一场脱口秀，带时间和双语标题。", doorTitle: "开门", doorBody: "先上今晚主打脱口秀。", lateTitle: "俱乐部场次", lateBody: "开场之后，俱乐部场次接着上。", closeTitle: "最后一场", closeBody: "最后一场脱口秀收尾。", roomsTitle: "八个房间", roomsLead: "房间单独成页。点一个房间，就会打开对应的脱口秀。", roomNoteBody: "每个房间都是脱口秀：单口、Bernie Mac，或俱乐部场次。点房间就会回到对应视频。", roomSoundBody: "每场都保留喜剧演员原声。字幕保持英语和华语。", guide3Title: "选一场", guide3Body: "首页是脱口秀墙。点海报就会开声播放。", faq2Title: "为什么一开始没声音？", faq2Body: "开场先静音，才能自动播放。点开声按钮，再点任意脱口秀卡片，就会出声。", guideTitle: "怎么看", guideLead: "这一页和场次、房间分开。看完步骤，再回去点视频。", guide5Title: "用这五个页面", guide5Body: "首页、今晚场次、房间、二十位、怎么看，各是一页。菜单用来换页，不会叠在一起。", topTitle: "脱口秀二十位", topLead: "这是夜场脱口秀自己的名单，不是官方排行。点播放会打开本站已有的授权场次。没有场次的名字只列出，不播放。", topPlay: "播放这场", topListed: "只列出", topOnSite: "本站有场次", topNoSet: "本站暂无场次", close: "关闭", count: "{n} 场", catAll: "全部", catSolo: "单口", catBernie: "Bernie Mac", catClub: "俱乐部", roomStand: "单口", roomStandDesc: "Maz Jobrani。一个人，一支麦。", roomLaugh: "Bernie Mac", roomLaughDesc: "下雨、请假，还有那只钟。", roomStage: "俱乐部场次", roomStageDesc: "俱乐部舞台上的长段子。", roomNight: "夜场", roomNightDesc: "Jason、Reggie 和夜场喜剧演员。", roomClub: "小俱乐部", roomClubDesc: "近座位，Bernie Mac 的故事。", roomOffice: "Bad Boys", roomOfficeDesc: "俱乐部喜剧演员，双语字幕。", roomMirror: "一支麦", roomMirrorDesc: "先看主打，再看整面墙。", roomCrowd: "观众席", roomCrowdDesc: "笑声从俱乐部这一头传到那一头。" }),
+      "zh-CN": pack({ brand: "夜场脱口秀", navHome: "首页", navShows: "今晚场次", navRooms: "房间", navTop: "二十位", navGuide: "怎么看", navCta: "看今晚", heroTitle: "别划走，笑点马上到。", heroSub: "每场脱口秀都有英语和华语字幕。点开卡片就会出声。", heroCta: "打开今晚场次", heroRooms: "先看房间", featured: "今晚主打", featuredChip: "主打", watchWithSound: "开声观看", homeTitle: "脱口秀场次", homeLead: "每张卡片都是一场脱口秀。每场都有英语和华语字幕。", showsTitle: "今晚场次", showsLead: "今晚场次单独成页。20:00 开门。每个时段都是一场脱口秀，带时间和双语标题。", doorTitle: "开门", doorBody: "先上今晚主打脱口秀。", lateTitle: "俱乐部场次", lateBody: "开场之后，俱乐部场次接着上。", closeTitle: "最后一场", closeBody: "最后一场脱口秀收尾。", roomsTitle: "八个房间", roomsLead: "房间单独成页。点一个房间，就会打开对应的脱口秀。", roomNoteBody: "每个房间都是脱口秀：单口或俱乐部场次。点房间就会回到对应视频。", guide1Body: "第一段在进站前播放。看满 10 秒才出现跳过。点跳过之后，先点两场脱口秀，再进入主页。", pickTitle: "先点几场脱口秀", pickTitleEn: "PICK THE STAND-UP SETS", pickPlay: "点击播放", pickDone: "已点过", pickEnter: "进入主页 · Enter homepage", roomSoundBody: "每场都保留喜剧演员原声。字幕保持英语和华语。", guide3Title: "选一场", guide3Body: "首页是脱口秀墙。点海报就会开声播放。", faq2Title: "为什么一开始没声音？", faq2Body: "开场先静音，才能自动播放。点开声按钮，再点任意脱口秀卡片，就会出声。", guideTitle: "怎么看", guideLead: "这一页和场次、房间分开。看完步骤，再回去点视频。", guide5Title: "用这五个页面", guide5Body: "首页、今晚场次、房间、二十位、怎么看，各是一页。菜单用来换页，不会叠在一起。", topTitle: "脱口秀二十位", topLead: "这是夜场脱口秀自己的名单，不是官方排行。点播放会打开本站已有的授权场次。没有场次的名字只列出，不播放。", topPlay: "播放这场", topListed: "只列出", topOnSite: "本站有场次", topNoSet: "本站暂无场次", close: "关闭", count: "{n} 场", catAll: "全部", catSolo: "单口", catClub: "俱乐部", roomStand: "单口", roomStandDesc: "Maz Jobrani。一个人，一支麦。", roomLaugh: "鼓掌", roomLaughDesc: "Shawn Morgan 请全场鼓掌。", roomStage: "俱乐部场次", roomStageDesc: "俱乐部舞台上的长段子。", roomNight: "夜场", roomNightDesc: "Jason、Reggie 和夜场喜剧演员。", roomClub: "小俱乐部", roomClubDesc: "近座位，Mike Bonner 的故事。", roomOffice: "Bad Boys", roomOfficeDesc: "俱乐部喜剧演员，双语字幕。", roomMirror: "一支麦", roomMirrorDesc: "先看主打，再看整面墙。", roomCrowd: "观众席", roomCrowdDesc: "笑声从俱乐部这一头传到那一头。" }),
       "zh-TW": pack({ brand: "夜場脫口秀", navHome: "首頁", navShows: "今晚場次", navRooms: "房間", navTop: "二十位", navGuide: "怎麼看", navCta: "看今晚", heroTitle: "別滑走，笑點馬上到。", heroSub: "每條影片都有英語和華語字幕。點開卡片就會出聲。", heroCta: "打開今晚場次", heroRooms: "先看房間", featured: "今晚主打", featuredChip: "主打", watchWithSound: "開聲觀看", homeTitle: "脫口秀場次", homeLead: "每張卡片都是一場脫口秀。每場都有英語和華語字幕。", showsTitle: "今晚場次", showsLead: "今晚場次單獨成頁。20:00 開門。", roomsTitle: "八個房間", roomsLead: "房間單獨成頁。點一個房間，就會打開對應影片。", guideTitle: "怎麼看", close: "關閉", count: "{n} 條影片", catAll: "全部", catStand: "脫口秀", catLaugh: "笑場", catStage: "舞台", catNight: "深夜" }),
       es: pack({ navHome: "Inicio", navShows: "Esta noche", navRooms: "Salas", navGuide: "Cómo ver", navCta: "Ver esta noche", heroTitle: "No pases de largo. El chiste viene.", heroCta: "Abrir la noche", heroRooms: "Ver salas", homeTitle: "Videos divertidos", showsTitle: "Funciones de esta noche", roomsTitle: "Ocho salas", guideTitle: "Cómo ver", close: "Cerrar", count: "{n} videos", watchWithSound: "Ver con sonido", catAll: "Todos", catStand: "Monólogos", catLaugh: "Risas", catStage: "Escenario", catNight: "Noche" }),
       fr: pack({ navHome: "Accueil", navShows: "Ce soir", navRooms: "Salles", navGuide: "Comment regarder", navCta: "Voir ce soir", heroTitle: "Ne faites pas défiler. La blague arrive.", heroCta: "Ouvrir la soirée", heroRooms: "Voir les salles", homeTitle: "Vidéos drôles", showsTitle: "Programme du soir", roomsTitle: "Huit salles", guideTitle: "Comment regarder", close: "Fermer", count: "{n} vidéos", watchWithSound: "Regarder avec le son", catAll: "Tout", catStand: "Stand-up", catLaugh: "Rires", catStage: "Scène", catNight: "Nuit" }),
@@ -631,7 +667,7 @@
       ta: pack({ navHome: "முகப்பு", navShows: "இன்றிரவு", navRooms: "அறைகள்", navGuide: "எப்படி பார்ப்பது", navCta: "இன்றிரவு பார்", heroTitle: "ஸ்க்ரோல் செய்யாதீர்கள். அடுத்தது நகைச்சுவை.", heroCta: "இன்றைய நிகழ்ச்சியைத் திற", heroRooms: "அறைகளைப் பார்", homeTitle: "வேடிக்கை வீடியோக்கள்", showsTitle: "இன்றிரவு நிகழ்ச்சிகள்", roomsTitle: "எட்டு அறைகள்", guideTitle: "எப்படி பார்ப்பது", close: "மூடு", count: "{n} வீடியோ", watchWithSound: "ஒலியுடன் பார்", catAll: "அனைத்தும்", catStand: "ஸ்டாண்ட்-அப்", catLaugh: "சிரிப்பு", catStage: "மேடை", catNight: "இரவு" })
     };
 
-    const state = { lang: "en", filter: "all", view: "home", opening: null };
+    const state = { lang: "en", filter: "all", view: "home", opening: null, picking: false, picked: {} };
     function $(id) { return document.getElementById(id); }
     function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || EN[key] || key; }
     function fill(key, map) {
@@ -666,11 +702,11 @@
       $("openBar").style.transform = "scaleX(" + progress.toFixed(4) + ")";
       $("openBarWrap").setAttribute("aria-valuenow", String(Math.round(progress * 100)));
       if (opening.unlocked) {
-        $("openRemain").textContent = "可以跳过或进入主页 · Skip or enter the homepage";
+        $("openRemain").textContent = "可以跳过 · Skip";
         $("skipBtn").hidden = false;
         $("skipBtn").classList.remove("hidden");
-        $("enterBtn").hidden = false;
-        $("enterBtn").classList.remove("hidden");
+        $("enterBtn").hidden = true;
+        $("enterBtn").classList.add("hidden");
       } else {
         const secs = Math.ceil(left);
         $("openRemain").textContent = "还需观看 " + secs + " 秒 · Watch " + secs + " more seconds";
@@ -685,7 +721,7 @@
       state.opening.unlocked = true;
       paintOpening();
       placeOpenControls();
-      $("enterBtn").focus();
+      $("skipBtn").focus();
     }
     function tickOpening() {
       const opening = state.opening;
@@ -712,10 +748,28 @@
       const hero = $("heroVideo");
       if (hero && !hero.paused) hero.pause();
     }
-    function enterHome() {
+    function pickedCount() {
+      return Object.keys(state.picked).length;
+    }
+    function paintPicks() {
+      const left = Math.max(0, SITE.pickNeed - pickedCount());
+      const zh = state.lang === "zh-CN" || state.lang === "zh-TW";
+      $("pickRemain").textContent = left
+        ? ("再点 " + left + " 场才能进入主页 · Click " + left + " more set" + (left === 1 ? "" : "s") + " to enter")
+        : "可以进入主页 · You can enter the homepage";
+      $("pickEnter").textContent = t("pickEnter");
+      $("pickEnter").hidden = left > 0;
+      $("pickEnter").classList.toggle("hidden", left > 0);
+      $("pickGrid").innerHTML = PICKS.map(function (pick) {
+        const show = SHOWS.filter(function (item) { return item.id === pick.id; })[0];
+        const name = zh ? pick.nameZh : pick.name;
+        const done = state.picked[pick.id] ? t("pickDone") : t("pickPlay");
+        return '<button type="button" class="pick-card' + (state.picked[pick.id] ? " is-picked" : "") + '" data-pick="' + pick.id + '"><img src="' + show.poster + '" alt=""><span class="block p-4"><span class="block text-sm font-semibold text-[#F0B429]">' + name + '</span><span class="mt-1 block text-xl font-semibold">' + show.title + '</span><span class="mt-1 block text-sm text-[#FFD36A]">' + show.titleZh + '</span><span class="mt-3 inline-flex rounded-full bg-[#F0B429] px-3 py-1 text-sm font-semibold text-[#1A1206]">' + done + "</span></span></button>";
+      }).join("");
+    }
+    function openPicker() {
       const opening = state.opening;
-      if (!opening || !opening.unlocked || opening.done) return;
-      opening.done = true;
+      if (!opening || !opening.unlocked || opening.done || state.picking) return;
       if (opening.timer) cancelAnimationFrame(opening.timer);
       const openingVideo = $("openVideo");
       openingVideo.pause();
@@ -723,10 +777,28 @@
       openingVideo.load();
       const layer = $("preRoll");
       layer.classList.remove("is-open");
+      layer.hidden = true;
+      state.picking = true;
+      const pick = $("pickRoll");
+      pick.hidden = false;
+      pick.classList.add("is-open");
+      lockScroll();
+      paintPicks();
+      window.scrollTo(0, 0);
+    }
+    function enterHome() {
+      const opening = state.opening;
+      if (!opening || !opening.unlocked || opening.done) return;
+      if (!state.picking || pickedCount() < SITE.pickNeed) return;
+      opening.done = true;
+      state.picking = false;
+      if ($("player").classList.contains("is-open")) closePlayer();
+      const pick = $("pickRoll");
+      pick.classList.remove("is-open");
+      pick.hidden = true;
       document.body.classList.add("is-home");
       unlockScroll();
       setView("home");
-      setTimeout(function () { layer.hidden = true; }, 280);
     }
     function placeOpenControls() {
       const video = $("openVideo");
@@ -871,7 +943,7 @@
       video.load();
       $("player").classList.remove("is-open");
       $("player").setAttribute("aria-hidden", "true");
-      if (!state.opening || state.opening.done) unlockScroll();
+      if ((!state.opening || state.opening.done) && !state.picking) unlockScroll();
     }
     function renderLang() {
       const current = LANGS.filter(function (item) { return item.id === state.lang; })[0] || LANGS[0];
@@ -886,14 +958,15 @@
       renderFilters();
       renderRooms();
       renderComics();
+      if (state.picking) paintPicks();
       renderGrid();
       renderLineup();
       paintHero();
     }
     function bind() {
       const video = $("openVideo");
-      $("skipBtn").addEventListener("click", enterHome);
-      $("enterBtn").addEventListener("click", enterHome);
+      $("skipBtn").addEventListener("click", openPicker);
+      $("pickEnter").addEventListener("click", enterHome);
       $("openPlay").addEventListener("click", function () {
         playOpening();
       });
@@ -916,7 +989,7 @@
         }
       });
       document.addEventListener("keydown", function (event) {
-        if (state.opening && !state.opening.done) {
+        if (state.opening && !state.opening.done && !state.picking) {
           if (event.key === "Escape" || event.key === " " || event.key === "k" || event.key === "ArrowRight" || event.key === "ArrowLeft") event.preventDefault();
         } else if (event.key === "Escape" && $("player").classList.contains("is-open")) closePlayer();
       });
@@ -933,6 +1006,15 @@
           state.filter = filterBtn.getAttribute("data-filter");
           renderFilters();
           renderGrid();
+        }
+        const pickBtn = event.target.closest("[data-pick]");
+        if (pickBtn) {
+          const show = SHOWS.filter(function (item) { return item.id === pickBtn.getAttribute("data-pick"); })[0];
+          if (show) {
+            state.picked[show.id] = true;
+            paintPicks();
+            openPlayer(show);
+          }
         }
         const showBtn = event.target.closest("[data-show]");
         if (showBtn) {
