@@ -265,8 +265,25 @@
     }
 
     /* "Open in Safari" window: see-through card over the muted opening clip. */
-    #safariGate { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: auto; padding: 1.25rem; background: rgba(8,4,3,.28); }
+    #safariGate { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-rows: 1fr auto 1fr; justify-items: center; gap: 1.25rem; overflow: auto; padding: clamp(1.25rem, 3vw, 2.5rem); background: radial-gradient(ellipse at 0 0, rgba(255,92,46,.34), transparent 46%), rgba(8,4,3,.28); }
     #safariGate[hidden] { display: none; }
+    /* Club sign, top left: brand and slogan in neon. */
+    .neon-sign { justify-self: start; align-self: start; max-width: min(100%, 27rem); text-align: start; }
+    .neon-brand { display: flex; align-items: center; gap: .7rem; color: #FFF6EA; font-size: 1.2rem; font-weight: 800; text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+    .neon-brand span { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; flex: 0 0 auto; border-radius: .8rem; background: #F0B429; color: #1A1206; box-shadow: 0 0 22px rgba(240,180,41,.55); }
+    .neon-brand svg { width: 1.3rem; height: 1.3rem; }
+    .neon-slogan { margin: .8rem 0 0; color: #FFF1D6; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.08; overflow-wrap: anywhere; text-wrap: balance; text-shadow: 0 0 6px rgba(255,190,90,.9), 0 0 18px #FF5C2E, 0 0 42px rgba(255,92,46,.85); animation: neon 6s linear infinite; }
+    :lang(en) .neon-slogan { text-transform: uppercase; }
+    @media (max-height: 540px) and (min-width: 560px) {
+      #safariGate { grid-template: 1fr / 1fr minmax(0, 24rem); align-items: center; padding: 1rem 1.25rem; }
+      .neon-slogan { font-size: 1.9rem; }
+      .safari-card { padding: 1.2rem 1.3rem; }
+      #safariText { font-size: 1.1rem; }
+      #safariNote { margin-top: .6rem; font-size: .85rem; }
+      #safariOpen { min-height: 3rem; margin-top: .9rem; }
+    }
+    @keyframes neon { 0%, 7%, 11%, 62%, 66%, 100% { opacity: 1; } 9%, 64% { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) { .neon-slogan { animation: none; } }
     .safari-card {
       width: min(100%, 31rem);
       padding: 2rem 1.6rem 1.7rem;
@@ -329,6 +346,10 @@
   </div>
 
   <div id="safariGate" role="dialog" aria-modal="true" aria-labelledby="safariText" aria-describedby="safariNote" hidden>
+    <div class="neon-sign">
+      <div class="neon-brand"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a4 4 0 0 0-4 4v3a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4zm-1 13.9V21h2v-4.1A6 6 0 0 0 18 11h-2a4 4 0 0 1-8 0H6a6 6 0 0 0 5 5.9z"/></svg></span><b data-i18n="brand">Night Mic</b></div>
+      <p class="neon-slogan display" data-i18n="heroTitle">Don't scroll. The joke is next.</p>
+    </div>
     <div class="safari-card">
       <p id="safariText"></p>
       <p id="safariNote"></p>
