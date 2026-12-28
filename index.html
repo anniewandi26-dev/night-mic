@@ -71,6 +71,7 @@
       pointer-events: none;
       transition: opacity .28s ease;
     }
+    .is-direct #preRoll { display: none; }
     #preRoll.is-open { opacity: 1; pointer-events: auto; }
     #openVideo[hidden], #openVideo2[hidden], .wait-ring[hidden] { display: none !important; }
     .wait-ring { position: absolute; z-index: 5; display: grid; place-items: center; pointer-events: none; }
@@ -277,6 +278,12 @@
       body.is-home #site, #preRoll, #player, .player-panel, .poster-img, .btn-press { transition: none !important; }
     }
   </style>
+  <script>
+    // Menu links open "#tonight", "#comics" or "#guide" in a new tab. Visitors who already watched the opening go straight there.
+    window.NM_VIEW = /^#(tonight|comics|guide)(?:\/([\w-]+))?$/.exec(location.hash);
+    try { window.NM_DIRECT = Boolean(window.NM_VIEW) && Date.now() - Number(localStorage.getItem("nm-opening-seen") || 0) < 43200000; } catch (error) { window.NM_DIRECT = false; }
+    if (window.NM_DIRECT) document.documentElement.classList.add("is-direct");
+  </script>
 </head>
 <body class="is-locked">
   <div id="preRoll" class="is-open" role="dialog" aria-modal="true" aria-label="Night Mic">
@@ -324,9 +331,9 @@
         </button>
         <nav class="ms-3 hidden items-center gap-1 lg:flex" aria-label="Main menu">
           <button type="button" class="nav-btn" data-view-btn="home" data-i18n="navHome">Home</button>
-          <button type="button" class="nav-btn" data-view-btn="tonight" data-i18n="navShows">Tonight</button>
-          <button type="button" class="nav-btn" data-view-btn="comics" data-i18n="navTop">Top 20</button>
-          <button type="button" class="nav-btn" data-view-btn="guide" data-i18n="navGuide">How to watch</button>
+          <a class="nav-btn" href="#tonight" target="_blank" rel="noopener" data-view-btn="tonight" data-i18n="navShows">Tonight</a>
+          <a class="nav-btn" href="#comics" target="_blank" rel="noopener" data-view-btn="comics" data-i18n="navTop">Top 20</a>
+          <a class="nav-btn" href="#guide" target="_blank" rel="noopener" data-view-btn="guide" data-i18n="navGuide">How to watch</a>
         </nav>
         <div class="ms-auto flex items-center gap-2">
           <div id="langWrap" class="relative">
@@ -345,9 +352,9 @@
       <div id="mobilePanel" class="absolute inset-x-0 top-full border-b border-white/10 bg-[#1B100C] px-4 py-3 shadow-lg lg:hidden">
         <div class="grid gap-1">
           <button type="button" class="rounded-xl px-3 py-3 text-start text-base font-medium hover:bg-[#2A1812]" data-view-btn="home" data-i18n="navHome">Home</button>
-          <button type="button" class="rounded-xl px-3 py-3 text-start text-base font-medium hover:bg-[#2A1812]" data-view-btn="tonight" data-i18n="navShows">Tonight</button>
-          <button type="button" class="rounded-xl px-3 py-3 text-start text-base font-medium hover:bg-[#2A1812]" data-view-btn="comics" data-i18n="navTop">Top 20</button>
-          <button type="button" class="rounded-xl px-3 py-3 text-start text-base font-medium hover:bg-[#2A1812]" data-view-btn="guide" data-i18n="navGuide">How to watch</button>
+          <a class="rounded-xl px-3 py-3 text-start text-base font-medium hover:bg-[#2A1812]" href="#tonight" target="_blank" rel="noopener" data-view-btn="tonight" data-i18n="navShows">Tonight</a>
+          <a class="rounded-xl px-3 py-3 text-start text-base font-medium hover:bg-[#2A1812]" href="#comics" target="_blank" rel="noopener" data-view-btn="comics" data-i18n="navTop">Top 20</a>
+          <a class="rounded-xl px-3 py-3 text-start text-base font-medium hover:bg-[#2A1812]" href="#guide" target="_blank" rel="noopener" data-view-btn="guide" data-i18n="navGuide">How to watch</a>
         </div>
       </div>
     </header>
@@ -2038,7 +2045,8 @@
 
     function applyStatic() {
       document.querySelectorAll("[data-i18n]").forEach(function (node) { node.textContent = t(node.getAttribute("data-i18n")); });
-      document.title = t("brand") + " · NIGHT MIC";
+      paintTitle();
+      document.querySelectorAll("a[data-view-btn]").forEach(function (link) { link.href = "#" + link.getAttribute("data-view-btn") + "/" + state.lang; });
       document.documentElement.lang = state.lang;
       document.documentElement.dir = RTL[state.lang] ? "rtl" : "ltr";
       $("guidePages").textContent = ["navHome", "navShows", "navTop", "navGuide"].map(t).join(" · ");
@@ -2092,8 +2100,17 @@
       else paintOpening();
       opening.timer = requestAnimationFrame(tickOpening);
     }
+    const VIEW_KEYS = { tonight: "navShows", comics: "navTop", guide: "navGuide" };
+    function paintTitle() {
+      document.title = (VIEW_KEYS[state.view] ? t(VIEW_KEYS[state.view]) + " · " : "") + t("brand") + " · NIGHT MIC";
+    }
+    function syncAddress() {
+      history.replaceState(null, "", location.pathname + location.search + (VIEW_KEYS[state.view] ? "#" + state.view + "/" + state.lang : ""));
+    }
     function setView(name) {
       state.view = name;
+      paintTitle();
+      syncAddress();
       document.querySelectorAll("[data-view]").forEach(function (node) {
         node.classList.toggle("is-active", node.getAttribute("data-view") === name);
       });
@@ -2188,8 +2205,22 @@
       layer.classList.remove("is-open");
       document.body.classList.add("is-home");
       unlockScroll();
-      setView("home");
+      setView(window.NM_VIEW ? window.NM_VIEW[1] : "home");
+      markOpeningSeen();
       setTimeout(function () { layer.hidden = true; }, 280);
+    }
+    function markOpeningSeen() {
+      try { localStorage.setItem("nm-opening-seen", String(Date.now())); } catch (error) {}
+    }
+    function openDirect(name) {
+      state.opening = { phase: 2, unlocked: true, done: true };
+      releaseVideo($("openVideo"));
+      $("preRoll").classList.remove("is-open");
+      $("preRoll").hidden = true;
+      document.body.classList.add("is-home");
+      warmHome();
+      unlockScroll();
+      setView(name);
     }
     function placeOpenControls() {
       const video = openVideo();
@@ -2450,7 +2481,10 @@
       document.addEventListener("click", function (event) {
         const viewBtn = event.target.closest("[data-view-btn]");
         if (viewBtn && document.body.classList.contains("is-home")) {
-          setView(viewBtn.getAttribute("data-view-btn"));
+          // Links open their page in a new tab and leave this one as it is.
+          if (viewBtn.tagName !== "A") setView(viewBtn.getAttribute("data-view-btn"));
+          else if (viewBtn.getAttribute("data-view-btn") === state.view) { event.preventDefault(); window.scrollTo(0, 0); }
+          else markOpeningSeen();
           $("mobilePanel").classList.remove("is-open");
           $("menuBtn").setAttribute("aria-expanded", "false");
         }
@@ -2471,6 +2505,7 @@
           $("langList").classList.remove("is-open");
           $("langBtn").setAttribute("aria-expanded", "false");
           refreshLanguage();
+          if (state.opening && state.opening.done) syncAddress();
         } else if (!event.target.closest("#langWrap")) {
           $("langList").classList.remove("is-open");
           $("langBtn").setAttribute("aria-expanded", "false");
@@ -2486,13 +2521,15 @@
         $("menuBtn").setAttribute("aria-expanded", String(open));
       });
     }
+    if (window.NM_VIEW && LANGS.some(function (item) { return item.id === window.NM_VIEW[2]; })) state.lang = window.NM_VIEW[2];
     renderPhotoCredits();
     refreshLanguage();
     bind();
     setInterval(refreshTonight, 20000);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshTonight(); });
 
-    startOpening();
+    if (window.NM_DIRECT) openDirect(window.NM_VIEW[1]);
+    else startOpening();
   </script>
 </body>
 </html>
