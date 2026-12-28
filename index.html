@@ -263,6 +263,30 @@
       html { scroll-behavior: auto; }
       body.is-home #site, #preRoll, #player, .player-panel, .poster-img, .btn-press { transition: none !important; }
     }
+
+    /* "Open in Safari" window: see-through card over the muted opening clip. */
+    #safariGate { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: auto; padding: 1.25rem; background: rgba(8,4,3,.28); }
+    #safariGate[hidden] { display: none; }
+    .safari-card {
+      width: min(100%, 31rem);
+      padding: 2rem 1.6rem 1.7rem;
+      border: 1px solid rgba(240,180,41,.55);
+      border-radius: 1.75rem;
+      background: rgba(18,8,6,.46);
+      -webkit-backdrop-filter: blur(12px) saturate(1.5);
+      backdrop-filter: blur(12px) saturate(1.5);
+      box-shadow: 0 24px 70px rgba(0,0,0,.5);
+      text-align: center;
+      text-shadow: 0 1px 10px rgba(0,0,0,.75);
+    }
+    #safariText { margin: 0; color: #FFF6EA; font-size: clamp(1.25rem, 4.6vw, 1.6rem); font-weight: 700; line-height: 1.5; }
+    #safariNote { margin: 1rem 0 0; color: #FFD36A; font-size: .95rem; line-height: 1.6; }
+    #safariOpen { width: 100%; min-height: 3.5rem; margin-top: 1.5rem; padding: .8rem 1.25rem; border: 0; border-radius: 999px; background: #F0B429; color: #1A1206; font: inherit; font-size: 1.1rem; font-weight: 800; cursor: pointer; }
+    #safariOpen:hover { background: #FFC94A; }
+    #safariCopied { margin: 1rem 0 0; color: #FFF6EA; font-size: .95rem; line-height: 1.55; }
+    #safariCopied span { display: block; margin-top: .35rem; color: #FFD36A; font-size: .85rem; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+    .needs-safari #openVideo { object-fit: cover; }
+    .needs-safari #openControls, .needs-safari #openSound, .needs-safari #openPlay, .needs-safari #openWait { display: none !important; }
   </style>
   <!-- Built with Tailwind CSS 3.4.17 from the classes in this file. Rebuild after adding new utility classes. -->
   <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:Noto Sans,Noto Sans SC,Segoe UI,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-4{bottom:1rem}.end-0{inset-inline-end:0}.start-4{inset-inline-start:1rem}.top-0{top:0}.top-full{top:100%}.isolate{isolation:isolate}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.z-\[1\]{z-index:1}.z-\[96\]{z-index:96}.mx-auto{margin-left:auto;margin-right:auto}.mb-3{margin-bottom:.75rem}.ms-3{margin-inline-start:.75rem}.ms-auto{margin-inline-start:auto}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-video{aspect-ratio:16/9}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-12{height:3rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-full{height:100%}.w-24{width:6rem}.w-4{width:1rem}.w-48{width:12rem}.w-5{width:1.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-36{min-width:9rem}.min-w-48{min-width:12rem}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-xl{max-width:36rem}.shrink-0{flex-shrink:0}.origin-left{transform-origin:left}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.overflow-hidden,.truncate{overflow:hidden}.truncate{text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[28px\]{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#F0B429\]\/70{border-color:rgba(240,180,41,.7)}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.bg-\[\#120806\]\/95{background-color:rgba(18,8,6,.95)}.bg-\[\#1A0C08\]{--tw-bg-opacity:1;background-color:rgb(26 12 8/var(--tw-bg-opacity,1))}.bg-\[\#1B100C\]{--tw-bg-opacity:1;background-color:rgb(27 16 12/var(--tw-bg-opacity,1))}.bg-\[\#1C1814\]{--tw-bg-opacity:1;background-color:rgb(28 24 20/var(--tw-bg-opacity,1))}.bg-\[\#F0B429\]{--tw-bg-opacity:1;background-color:rgb(240 180 41/var(--tw-bg-opacity,1))}.bg-\[\#FF5C2E\]{--tw-bg-opacity:1;background-color:rgb(255 92 46/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/75{background-color:rgba(0,0,0,.75)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-1\.5{padding:.375rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-10{padding-bottom:2.5rem;padding-top:2.5rem}.py-12{padding-bottom:3rem;padding-top:3rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-2\.5{padding-bottom:.625rem;padding-top:.625rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.pb-10{padding-bottom:2.5rem}.pb-6{padding-bottom:1.5rem}.pt-12{padding-top:3rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.text-start{text-align:start}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[2\.7rem\]{font-size:2.7rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[0\.95\]{line-height:.95}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.16em\]{letter-spacing:.16em}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-\[\#1A1206\]{--tw-text-opacity:1;color:rgb(26 18 6/var(--tw-text-opacity,1))}.text-\[\#CDB7A6\]{--tw-text-opacity:1;color:rgb(205 183 166/var(--tw-text-opacity,1))}.text-\[\#E7D3C2\]{--tw-text-opacity:1;color:rgb(231 211 194/var(--tw-text-opacity,1))}.text-\[\#F0B429\]{--tw-text-opacity:1;color:rgb(240 180 41/var(--tw-text-opacity,1))}.text-\[\#F0E2D4\]{--tw-text-opacity:1;color:rgb(240 226 212/var(--tw-text-opacity,1))}.text-\[\#FFD36A\]{--tw-text-opacity:1;color:rgb(255 211 106/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.decoration-white\/30{text-decoration-color:hsla(0,0%,100%,.3)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring,.ring-1{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-white\/10{--tw-ring-color:hsla(0,0%,100%,.1)}.ring-white\/15{--tw-ring-color:hsla(0,0%,100%,.15)}.ring-white\/20{--tw-ring-color:hsla(0,0%,100%,.2)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:bg-\[\#2A1812\]:hover{--tw-bg-opacity:1;background-color:rgb(42 24 18/var(--tw-bg-opacity,1))}.hover\:bg-\[\#FF7A52\]:hover{--tw-bg-opacity:1;background-color:rgb(255 122 82/var(--tw-bg-opacity,1))}.hover\:text-\[\#F0B429\]:hover{--tw-text-opacity:1;color:rgb(240 180 41/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:block{display:block}.sm\:inline-flex{display:inline-flex}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-3{gap:.75rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pt-16{padding-top:4rem}.sm\:pt-6{padding-top:1.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width:1024px){.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
@@ -301,6 +325,15 @@
           <button id="enterBtn" type="button" class="btn-press pointer-events-auto hidden rounded-full bg-[#F0B429] px-4 py-2.5 text-sm font-bold tracking-wide text-[#1A1206]" hidden>进入 · Enter</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div id="safariGate" role="dialog" aria-modal="true" aria-labelledby="safariText" aria-describedby="safariNote" hidden>
+    <div class="safari-card">
+      <p id="safariText"></p>
+      <p id="safariNote"></p>
+      <button id="safariOpen" type="button" class="btn-press"></button>
+      <p id="safariCopied" role="status" hidden></p>
     </div>
   </div>
 
@@ -2028,6 +2061,152 @@
         desc: row && row[1] ? row[1] : show.desc
       };
     }
+    // "Open in Safari" window: message, note, button, and the line shown after the link is copied.
+    const SAFARI_TEXT = {
+      en: ["Open this page in Safari for smoother controls and richer, more colorful visuals.", "Once this page is open in Safari, the site runs normally and this message stays hidden.", "Open in Safari", "Link copied. Open Safari on your iPhone or Mac and paste it."],
+      "zh-CN": ["使用Safari浏览器打开此页面可以更有效的操作以及更附加彩色观感", "此页面在Safari浏览器中打开后，网站即可正常运行，并且将此信息保持隐藏状态", "使用Safari浏览器打开", "链接已复制。请在 iPhone 或 Mac 上打开 Safari，粘贴后访问。"],
+      "zh-TW": ["使用Safari瀏覽器打開此頁面可以更有效的操作以及更附加彩色觀感", "此頁面在Safari瀏覽器中打開後，網站即可正常運行，並且將此訊息保持隱藏狀態", "使用Safari瀏覽器打開", "連結已複製。請在 iPhone 或 Mac 上打開 Safari，貼上後前往。"],
+      es: ["Abre esta página en Safari para manejarla mejor y verla con más color.", "Cuando la abras en Safari, el sitio funcionará con normalidad y este mensaje quedará oculto.", "Abrir en Safari", "Enlace copiado. Abre Safari en tu iPhone o Mac y pégalo."],
+      fr: ["Ouvrez cette page dans Safari pour une navigation plus fluide et des couleurs plus riches.", "Une fois la page ouverte dans Safari, le site fonctionne normalement et ce message reste masqué.", "Ouvrir dans Safari", "Lien copié. Ouvrez Safari sur votre iPhone ou Mac et collez-le."],
+      de: ["Öffne diese Seite in Safari für eine bessere Bedienung und kräftigere Farben.", "Sobald die Seite in Safari geöffnet ist, läuft sie normal und dieser Hinweis bleibt ausgeblendet.", "In Safari öffnen", "Link kopiert. Öffne Safari auf deinem iPhone oder Mac und füge ihn ein."],
+      ja: ["Safariでこのページを開くと、より快適に操作でき、より鮮やかな色彩で楽しめます。", "Safariで開くとサイトは通常どおり動作し、このメッセージは表示されません。", "Safariで開く", "リンクをコピーしました。iPhoneまたはMacのSafariに貼り付けて開いてください。"],
+      ko: ["Safari에서 이 페이지를 열면 더 편리하게 조작하고 더 풍부한 색감을 즐길 수 있습니다.", "Safari에서 열면 사이트가 정상적으로 작동하며 이 메시지는 표시되지 않습니다.", "Safari에서 열기", "링크를 복사했습니다. iPhone이나 Mac의 Safari에 붙여 넣어 여세요."],
+      pt: ["Abra esta página no Safari para navegar melhor e ver cores mais vivas.", "Depois de aberta no Safari, o site funciona normalmente e esta mensagem fica oculta.", "Abrir no Safari", "Link copiado. Abra o Safari no iPhone ou Mac e cole-o."],
+      it: ["Apri questa pagina in Safari per usarla meglio e con colori più ricchi.", "Una volta aperta in Safari, il sito funziona normalmente e questo messaggio resta nascosto.", "Apri in Safari", "Link copiato. Apri Safari su iPhone o Mac e incollalo."],
+      ru: ["Откройте эту страницу в Safari: управлять удобнее, а цвета ярче.", "После открытия в Safari сайт работает как обычно, а это сообщение остаётся скрытым.", "Открыть в Safari", "Ссылка скопирована. Откройте Safari на iPhone или Mac и вставьте её."],
+      ar: ["افتح هذه الصفحة في Safari لتحكم أسهل وألوان أغنى.", "بعد فتح الصفحة في Safari يعمل الموقع بشكل طبيعي وتبقى هذه الرسالة مخفية.", "الفتح في Safari", "تم نسخ الرابط. افتح Safari على iPhone أو Mac والصقه."],
+      hi: ["बेहतर नियंत्रण और ज़्यादा रंगीन अनुभव के लिए यह पेज Safari में खोलें।", "Safari में खुलने के बाद साइट सामान्य रूप से चलेगी और यह संदेश छिपा रहेगा।", "Safari में खोलें", "लिंक कॉपी हो गया। अपने iPhone या Mac पर Safari खोलकर इसे पेस्ट करें।"],
+      id: ["Buka halaman ini di Safari agar lebih mudah digunakan dan warnanya lebih kaya.", "Setelah dibuka di Safari, situs berjalan normal dan pesan ini tetap tersembunyi.", "Buka di Safari", "Tautan disalin. Buka Safari di iPhone atau Mac, lalu tempelkan."],
+      th: ["เปิดหน้านี้ใน Safari เพื่อใช้งานได้สะดวกขึ้นและเห็นสีสันสดใสยิ่งขึ้น", "เมื่อเปิดใน Safari แล้ว เว็บไซต์จะทำงานตามปกติและข้อความนี้จะถูกซ่อนไว้", "เปิดใน Safari", "คัดลอกลิงก์แล้ว เปิด Safari บน iPhone หรือ Mac แล้ววางลิงก์"],
+      vi: ["Mở trang này bằng Safari để thao tác dễ hơn và xem màu sắc phong phú hơn.", "Khi đã mở bằng Safari, trang web chạy bình thường và thông báo này sẽ được ẩn.", "Mở bằng Safari", "Đã sao chép liên kết. Hãy mở Safari trên iPhone hoặc Mac rồi dán vào."],
+      tr: ["Daha kolay kullanım ve daha canlı renkler için bu sayfayı Safari'de açın.", "Sayfa Safari'de açıldığında site normal çalışır ve bu mesaj gizli kalır.", "Safari'de aç", "Bağlantı kopyalandı. iPhone veya Mac'inizde Safari'yi açıp yapıştırın."],
+      nl: ["Open deze pagina in Safari voor betere bediening en rijkere kleuren.", "Zodra de pagina in Safari is geopend, werkt de site normaal en blijft dit bericht verborgen.", "Openen in Safari", "Link gekopieerd. Open Safari op je iPhone of Mac en plak de link."],
+      pl: ["Otwórz tę stronę w Safari, aby wygodniej z niej korzystać i zobaczyć bogatsze kolory.", "Po otwarciu w Safari strona działa normalnie, a ta wiadomość pozostaje ukryta.", "Otwórz w Safari", "Link skopiowany. Otwórz Safari na iPhonie lub Macu i wklej go."],
+      sv: ["Öppna sidan i Safari för smidigare användning och rikare färger.", "När sidan är öppen i Safari fungerar den som vanligt och det här meddelandet förblir dolt.", "Öppna i Safari", "Länken är kopierad. Öppna Safari på din iPhone eller Mac och klistra in den."],
+      ms: ["Buka halaman ini dalam Safari untuk kawalan yang lebih mudah dan warna yang lebih menarik.", "Selepas dibuka dalam Safari, laman ini berfungsi seperti biasa dan mesej ini kekal tersembunyi.", "Buka dalam Safari", "Pautan disalin. Buka Safari pada iPhone atau Mac anda dan tampalkannya."],
+      fil: ["Buksan ang page na ito sa Safari para mas madaling gamitin at mas makulay.", "Kapag nabuksan na sa Safari, gagana nang normal ang site at mananatiling nakatago ang mensaheng ito.", "Buksan sa Safari", "Nakopya ang link. Buksan ang Safari sa iPhone o Mac mo at i-paste ito."],
+      bn: ["আরও সহজ ব্যবহার ও আরও রঙিন অভিজ্ঞতার জন্য এই পেজটি Safari-তে খুলুন।", "Safari-তে খোলার পর সাইটটি স্বাভাবিকভাবে চলবে এবং এই বার্তা লুকানো থাকবে।", "Safari-তে খুলুন", "লিংক কপি হয়েছে। আপনার iPhone বা Mac-এ Safari খুলে পেস্ট করুন।"],
+      ur: ["بہتر استعمال اور زیادہ رنگین منظر کے لیے یہ صفحہ Safari میں کھولیں۔", "Safari میں کھلنے کے بعد سائٹ معمول کے مطابق چلے گی اور یہ پیغام چھپا رہے گا۔", "Safari میں کھولیں", "لنک کاپی ہو گیا۔ اپنے iPhone یا Mac پر Safari کھول کر پیسٹ کریں۔"],
+      fa: ["برای کار آسان‌تر و رنگ‌های غنی‌تر، این صفحه را در Safari باز کنید.", "پس از باز شدن در Safari، سایت به‌طور عادی کار می‌کند و این پیام پنهان می‌ماند.", "باز کردن در Safari", "پیوند کپی شد. Safari را در iPhone یا Mac باز کنید و آن را جای‌گذاری کنید."],
+      he: ["פתחו את הדף ב-Safari לשימוש נוח יותר ולצבעים עשירים יותר.", "אחרי הפתיחה ב-Safari האתר פועל כרגיל וההודעה הזו נשארת מוסתרת.", "פתיחה ב-Safari", "הקישור הועתק. פתחו את Safari ב-iPhone או ב-Mac והדביקו אותו."],
+      el: ["Ανοίξτε αυτή τη σελίδα στο Safari για ευκολότερη χρήση και πιο πλούσια χρώματα.", "Μόλις ανοίξει στο Safari, ο ιστότοπος λειτουργεί κανονικά και αυτό το μήνυμα μένει κρυφό.", "Άνοιγμα στο Safari", "Ο σύνδεσμος αντιγράφηκε. Ανοίξτε το Safari στο iPhone ή στο Mac και επικολλήστε τον."],
+      cs: ["Otevřete tuto stránku v Safari pro snazší ovládání a bohatší barvy.", "Po otevření v Safari web funguje normálně a tato zpráva zůstane skrytá.", "Otevřít v Safari", "Odkaz zkopírován. Otevřete Safari na iPhonu nebo Macu a vložte ho."],
+      ro: ["Deschide această pagină în Safari pentru o utilizare mai ușoară și culori mai bogate.", "După deschiderea în Safari, site-ul funcționează normal, iar acest mesaj rămâne ascuns.", "Deschide în Safari", "Link copiat. Deschide Safari pe iPhone sau Mac și lipește-l."],
+      hu: ["Nyisd meg ezt az oldalt Safariban a könnyebb kezelésért és a gazdagabb színekért.", "Safariban megnyitva az oldal rendesen működik, és ez az üzenet rejtve marad.", "Megnyitás Safariban", "Link másolva. Nyisd meg a Safarit iPhone-on vagy Macen, és illeszd be."],
+      uk: ["Відкрийте цю сторінку в Safari: керувати зручніше, а кольори яскравіші.", "Після відкриття в Safari сайт працює як звичайно, а це повідомлення залишається прихованим.", "Відкрити в Safari", "Посилання скопійовано. Відкрийте Safari на iPhone або Mac і вставте його."],
+      da: ["Åbn siden i Safari for nemmere betjening og flottere farver.", "Når siden er åbnet i Safari, fungerer den normalt, og denne besked forbliver skjult.", "Åbn i Safari", "Linket er kopieret. Åbn Safari på din iPhone eller Mac, og indsæt det."],
+      fi: ["Avaa tämä sivu Safarissa, niin käyttö on helpompaa ja värit näyttävämmät.", "Kun sivu on avattu Safarissa, sivusto toimii normaalisti ja tämä viesti pysyy piilossa.", "Avaa Safarissa", "Linkki kopioitu. Avaa Safari iPhonessa tai Macissa ja liitä linkki."],
+      nb: ["Åpne siden i Safari for enklere bruk og rikere farger.", "Når siden er åpnet i Safari, fungerer den som normalt, og denne meldingen forblir skjult.", "Åpne i Safari", "Lenken er kopiert. Åpne Safari på iPhone eller Mac og lim den inn."],
+      sw: ["Fungua ukurasa huu kwenye Safari kwa matumizi rahisi na rangi zinazovutia zaidi.", "Ukishafunguka kwenye Safari, tovuti itafanya kazi kawaida na ujumbe huu utabaki umefichwa.", "Fungua kwenye Safari", "Kiungo kimenakiliwa. Fungua Safari kwenye iPhone au Mac yako na ukibandike."],
+      ta: ["எளிதான பயன்பாட்டுக்கும் வண்ணமயமான அனுபவத்துக்கும் இந்தப் பக்கத்தை Safari-இல் திறக்கவும்.", "Safari-இல் திறந்த பிறகு தளம் வழக்கம்போல் இயங்கும், இந்தச் செய்தி மறைந்தே இருக்கும்.", "Safari-இல் திற", "இணைப்பு நகலெடுக்கப்பட்டது. உங்கள் iPhone அல்லது Mac-இல் Safari-ஐத் திறந்து ஒட்டவும்."]
+    };
+
+    // The visitor's country (from their IP) decides the language. Where a country uses several, the browser's own language picks among them.
+    const COUNTRY_LANGS = {
+      CN: "zh-CN", TW: "zh-TW", HK: "zh-TW en", MO: "zh-TW pt", SG: "en zh-CN ms ta", MY: "ms zh-CN en ta", BN: "ms en", ID: "id", TH: "th", VN: "vi", PH: "fil en",
+      JP: "ja", KR: "ko", IN: "hi en ta bn ur", LK: "ta en", BD: "bn", PK: "ur en", IR: "fa", AF: "fa", IL: "he ar", TR: "tr", CY: "el tr", GR: "el",
+      ES: "es", MX: "es", AR: "es", CO: "es", CL: "es", PE: "es", VE: "es", EC: "es", GT: "es", CU: "es", BO: "es", DO: "es", HN: "es", PY: "es", SV: "es", NI: "es", CR: "es", PA: "es", UY: "es", PR: "es en", GQ: "es",
+      FR: "fr", BE: "nl fr de", LU: "fr de", MC: "fr", CH: "de fr it", CA: "en fr", SN: "fr", CI: "fr", CM: "fr en", CD: "fr sw", ML: "fr", BF: "fr", NE: "fr", TG: "fr", BJ: "fr", GA: "fr", CG: "fr", GN: "fr", MG: "fr", HT: "fr", RE: "fr",
+      DE: "de", AT: "de", LI: "de", IT: "it", SM: "it", VA: "it", PT: "pt", BR: "pt", AO: "pt", MZ: "pt", CV: "pt", NL: "nl", SR: "nl", PL: "pl", CZ: "cs", RO: "ro", MD: "ro ru", HU: "hu",
+      RU: "ru", BY: "ru", KZ: "ru", KG: "ru", UA: "uk ru", SE: "sv", DK: "da", NO: "nb", FI: "fi sv", KE: "sw en", TZ: "sw en", UG: "en sw",
+      SA: "ar", AE: "ar en", EG: "ar", QA: "ar en", KW: "ar", BH: "ar", OM: "ar", JO: "ar", LB: "ar fr", IQ: "ar", SY: "ar", YE: "ar", PS: "ar", LY: "ar", SD: "ar", DZ: "ar fr", MA: "ar fr", TN: "ar fr", MR: "ar fr"
+    };
+    function saved(key, value) {
+      try { return value === undefined ? localStorage.getItem(key) : localStorage.setItem(key, value); } catch (error) { return null; }
+    }
+    function isLang(id) { return LANGS.some(function (item) { return item.id === id; }); }
+    function browserLangs() {
+      return (navigator.languages || [navigator.language || "en"]).map(function (tag) {
+        if (/^zh\b/i.test(tag)) return /hant|tw|hk|mo/i.test(tag) ? "zh-TW" : "zh-CN";
+        const base = tag.split("-")[0].toLowerCase();
+        return { no: "nb", nn: "nb", tl: "fil", iw: "he", "in": "id" }[base] || base;
+      }).filter(isLang);
+    }
+    function langForCountry(country) {
+      const options = (COUNTRY_LANGS[country] || "en").split(" ");
+      return browserLangs().filter(function (id) { return options.indexOf(id) >= 0; })[0] || options[0];
+    }
+    function fetchText(url) {
+      const stop = new AbortController();
+      const timer = setTimeout(function () { stop.abort(); }, 4000);
+      return fetch(url, { signal: stop.signal, credentials: "omit", referrerPolicy: "no-referrer" }).then(function (reply) {
+        if (!reply.ok) throw new Error("status " + reply.status);
+        return reply.text();
+      }).finally(function () { clearTimeout(timer); });
+    }
+    function findCountry() {
+      return fetchText("https://get.geojs.io/v1/ip/country.json").then(function (text) { return JSON.parse(text).country; })
+        .catch(function () { return fetchText("https://www.cloudflare.com/cdn-cgi/trace").then(function (text) { return (/^loc=(\w\w)$/m.exec(text) || [])[1]; }); });
+    }
+    // Order: language in the link, language the visitor picked, then their IP. The last known country avoids a flash of the wrong language.
+    function chooseLanguage() {
+      const fromLink = window.NM_VIEW && window.NM_VIEW[2];
+      const picked = isLang(fromLink) ? fromLink : saved("nm-lang");
+      if (isLang(picked)) { state.lang = picked; return; }
+      const known = saved("nm-country");
+      state.lang = known ? langForCountry(known) : browserLangs()[0] || "en";
+      findCountry().then(function (country) {
+        if (!/^[A-Z]{2}$/.test(country || "")) return;
+        saved("nm-country", country);
+        const lang = langForCountry(country);
+        if (state.langPicked || lang === state.lang) return;
+        state.lang = lang;
+        refreshLanguage();
+        if (state.opening && state.opening.done) syncAddress();
+      }).catch(function () {});
+    }
+
+    const UA = navigator.userAgent;
+    const ON_IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+    function isSafari() {
+      if (!/iPhone|iPad|iPod|Macintosh/.test(UA) || navigator.brave) return false;
+      if (navigator.standalone) return true;
+      // Other iPhone browsers and in-app pages either name themselves or leave out "Version/".
+      if (/Chrom(e|ium)|CriOS|FxiOS|Firefox|Edg(iOS|A|\/)|OPiOS|OPT\/|OPR\/|OPX\/|DuckDuckGo|Ddg\/|GSA\/|YaBrowser|UCBrowser|UCWEB|Quark|Baidu|baiduboxapp|MQQBrowser|QQ\/|MicroMessenger|Weibo|AlipayClient|DingTalk|Lark|Feishu|FBA[NV]|FB_IAB|Instagram|Threads|Barcelona|Line\/|musical_ly|Bytedance|BytedanceWebview|TikTok|trill|Aweme|xhsdiscover|Twitter|Snapchat|Pinterest|LinkedInApp|WhatsApp|Telegram|KAKAOTALK|NAVER|Zalo|Vivaldi|SamsungBrowser/i.test(UA)) return false;
+      return /Version\/[\d.]+.*Safari\//.test(UA);
+    }
+    // "x-safari-https://…" (or "x-safari-http://…") asks iOS to hand the page to Safari. Some apps block it.
+    function sendToSafari() { location.href = "x-safari-" + location.href; }
+    function copyLink() {
+      const box = document.createElement("textarea");
+      box.value = location.href;
+      box.setAttribute("readonly", "");
+      box.style.cssText = "position:fixed;top:0;opacity:0";
+      $("safariGate").append(box);
+      box.select();
+      box.setSelectionRange(0, box.value.length);
+      try { document.execCommand("copy"); } catch (error) {}
+      box.remove();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).catch(function () {});
+    }
+    function paintSafariGate() {
+      const text = SAFARI_TEXT[state.lang] || SAFARI_TEXT.en;
+      $("safariText").textContent = text[0];
+      $("safariNote").textContent = text[1];
+      $("safariOpen").textContent = text[2];
+      const link = document.createElement("span");
+      link.dir = "ltr";
+      link.textContent = location.href;
+      $("safariCopied").replaceChildren(text[3], link);
+    }
+    function showSafariGate() {
+      const video = $("openVideo");
+      document.documentElement.classList.remove("is-direct");
+      document.documentElement.classList.add("needs-safari");
+      video.muted = true;
+      video.loop = true;
+      const play = video.play();
+      if (play && play.catch) play.catch(function () {});
+      $("safariGate").hidden = false;
+      $("safariOpen").focus({ preventScroll: true });
+      $("safariOpen").addEventListener("click", function () {
+        copyLink();
+        if (ON_IOS) sendToSafari();
+        setTimeout(function () { if (!document.hidden) $("safariCopied").hidden = false; }, ON_IOS ? 1500 : 0);
+      });
+      if (ON_IOS) setTimeout(sendToSafari, 400);
+    }
+
     function lockScroll() { document.body.classList.add("is-locked"); }
     function unlockScroll() { document.body.classList.remove("is-locked"); }
 
@@ -2438,6 +2617,7 @@
     }
     function refreshLanguage() {
       applyStatic();
+      paintSafariGate();
       renderLang();
       if (state.warm) renderPages();
     }
@@ -2497,6 +2677,8 @@
         const langBtn = event.target.closest("[data-lang]");
         if (langBtn) {
           state.lang = langBtn.getAttribute("data-lang");
+          state.langPicked = true;
+          saved("nm-lang", state.lang);
           $("langList").classList.remove("is-open");
           $("langBtn").setAttribute("aria-expanded", "false");
           refreshLanguage();
@@ -2516,14 +2698,15 @@
         $("menuBtn").setAttribute("aria-expanded", String(open));
       });
     }
-    if (window.NM_VIEW && LANGS.some(function (item) { return item.id === window.NM_VIEW[2]; })) state.lang = window.NM_VIEW[2];
+    chooseLanguage();
     renderPhotoCredits();
     refreshLanguage();
     bind();
     setInterval(refreshTonight, 20000);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshTonight(); });
 
-    if (window.NM_DIRECT) openDirect(window.NM_VIEW[1]);
+    if (!isSafari()) showSafariGate();
+    else if (window.NM_DIRECT) openDirect(window.NM_VIEW[1]);
     else startOpening();
   </script>
 </body>
