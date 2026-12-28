@@ -164,7 +164,7 @@
       box-shadow: 0 24px 60px rgba(0,0,0,.35);
     }
 
-    .filter-btn, .nav-btn {
+    .nav-btn {
       flex: 0 0 auto;
       border: 0;
       border-radius: 999px;
@@ -176,12 +176,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .filter-btn {
-      background: #1B100C;
-      color: #FFF6EA;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
-    }
-    .filter-btn.is-on, .nav-btn.is-on { background: #F0B429; color: #1A1206; box-shadow: none; }
+    .nav-btn.is-on { background: #F0B429; color: #1A1206; box-shadow: none; }
     .nav-btn:hover { color: #F0B429; }
     .nav-btn.is-on:hover { color: #1A1206; }
 
@@ -371,7 +366,6 @@
             <h2 class="mt-1 text-4xl tracking-tight text-white sm:text-5xl" data-i18n="homeTitle">Stand-up sets</h2>
             <p class="mt-3 text-base leading-relaxed text-[#E7D3C2]" data-i18n="homeLead">Every card is a stand-up set. Each one is captioned in English and Chinese.</p>
           </div>
-          <div id="filters" class="no-scrollbar mt-6 flex gap-2 overflow-x-auto" role="toolbar" aria-label="Filter sets"></div>
           <p id="resultCount" class="mt-4 text-sm text-[#CDB7A6]" aria-live="polite"></p>
           <div id="grid" class="mt-4"></div>
         </div>
@@ -530,7 +524,6 @@
     ]);
 
     const CATS = [
-      { id: "all", key: "catAll" },
       { id: "solo", key: "catSolo" },
       { id: "club", key: "catClub" },
       { id: "yt", label: "YouTube" }
@@ -616,7 +609,7 @@
       faq2Title: "Why is the video quiet at first?", faq2Body: "The opening starts muted so it can autoplay. Tap the sound button, then open any stand-up card with sound on.",
       footer: "Hear one line, then enter tonight.", credit: "Stand-up clips by Maz Jobrani and Walter Latham Comedy, CC BY 3.0. The first opening is Shawn Morgan, Clap For Yourself. After Skip, Mike Bonner plays Female Bodybuilder. English and Chinese subtitles were added, and the club sets were re-encoded for faster playback.",
       close: "Close", count: "{n} sets", playShow: "Play",
-      filterLabel: "Filter sets", catAll: "All sets", catSolo: "Solo mic", catClub: "Club sets",
+      catSolo: "Solo mic", catClub: "Club sets",
       ytDesc: "{name} on stage. From {channel} on YouTube.", ytNote: "YouTube sets open with English captions. For Chinese, open the gear, then Subtitles, then Auto-translate.", ytCredit: "Other sets play in YouTube's own player, from official channels. Portraits from Wikimedia Commons, cropped:",
       liveNow: "On now", upNext: "Up next", tonightDone: "Tonight's lineup is over. A new one starts at midnight."
     };
@@ -643,8 +636,8 @@
         faq1Title: "为什么一开始没有跳过？", faq1Body: "开场必须看完规定时间。只有视频真正在播放时，计时才会走。",
         faq2Title: "为什么一开始没声音？", faq2Body: "开场先静音，才能自动播放。点开声按钮，再点任意脱口秀卡片，就会出声。",
         footer: "先听一句，再进今晚。", credit: "脱口秀片段来自 Maz Jobrani 和 Walter Latham Comedy，许可为 CC BY 3.0。第一段开场是 Shawn Morgan 的 Clap For Yourself。点跳过后播放 Mike Bonner 的 Female Bodybuilder。已加上英语和华语字幕，俱乐部场次也重新压缩，方便更快打开。",
-        close: "关闭", count: "{n} 场", playShow: "播放", filterLabel: "筛选场次",
-        catAll: "全部场次", catSolo: "单口", catClub: "俱乐部",
+        close: "关闭", count: "{n} 场", playShow: "播放",
+        catSolo: "单口", catClub: "俱乐部",
         ytDesc: "{name} 的现场。来自 YouTube 频道 {channel}。", ytNote: "YouTube 场次会自动打开英语字幕。要看中文，请点齿轮，再点字幕，选自动翻译。", ytCredit: "其他场次用 YouTube 官方播放器播放，来自官方频道。人物照片来自 Wikimedia Commons，经过裁剪：",
         liveNow: "正在上演", upNext: "下一场", tonightDone: "今晚的节目已经结束，午夜换新节目单。"
       },
@@ -668,8 +661,8 @@
         faq1Title: "為什麼一開始沒有跳過？", faq1Body: "開場必須看完規定時間。只有影片真正在播放時，計時才會走。",
         faq2Title: "為什麼一開始沒聲音？", faq2Body: "開場先靜音，才能自動播放。點開聲按鈕，再點任意脫口秀卡片，就會出聲。",
         footer: "先聽一句，再進今晚。", credit: "脫口秀片段來自 Maz Jobrani 和 Walter Latham Comedy，授權為 CC BY 3.0。第一段開場是 Shawn Morgan 的 Clap For Yourself。點跳過後播放 Mike Bonner 的 Female Bodybuilder。已加上英語和華語字幕，俱樂部場次也重新壓縮，方便更快打開。",
-        close: "關閉", count: "{n} 場", playShow: "播放", filterLabel: "篩選場次",
-        catAll: "全部場次", catSolo: "單口", catClub: "俱樂部",
+        close: "關閉", count: "{n} 場", playShow: "播放",
+        catSolo: "單口", catClub: "俱樂部",
         ytDesc: "{name} 的現場。來自 YouTube 頻道 {channel}。", ytNote: "YouTube 場次會自動打開英語字幕。要看中文，請點齒輪，再點字幕，選自動翻譯。", ytCredit: "其他場次用 YouTube 官方播放器播放，來自官方頻道。人物照片來自 Wikimedia Commons，經過裁剪：",
         liveNow: "正在上演", upNext: "下一場", tonightDone: "今晚的節目已經結束，午夜換新節目單。"
       },
@@ -693,8 +686,8 @@
         faq1Title: "¿Por qué Skip está oculto?", faq1Body: "Hay que ver la apertura. El tiempo solo cuenta mientras el video se está reproduciendo de verdad.",
         faq2Title: "¿Por qué el video empieza sin sonido?", faq2Body: "La apertura empieza en silencio para poder reproducirse sola. Toca el botón de sonido y luego abre cualquier tarjeta de monólogo con sonido.",
         footer: "Escucha una línea y entra a esta noche.", credit: "Clips de monólogo de Maz Jobrani y Walter Latham Comedy, CC BY 3.0. La primera apertura es Shawn Morgan, Clap For Yourself. Después de Skip, Mike Bonner presenta Female Bodybuilder. Se añadieron subtítulos en inglés y chino, y los shows de club se recodificaron para cargar más rápido.",
-        close: "Cerrar", count: "{n} shows", playShow: "Reproducir", filterLabel: "Filtrar shows",
-        catAll: "Todos los shows", catSolo: "Micrófono solo", catClub: "Shows de club",
+        close: "Cerrar", count: "{n} shows", playShow: "Reproducir",
+        catSolo: "Micrófono solo", catClub: "Shows de club",
         ytDesc: "{name} en el escenario. Del canal {channel} en YouTube.", ytNote: "Los monólogos de YouTube se abren con subtítulos en inglés. Para chino, abre el engranaje, luego Subtítulos y Traducir automáticamente.", ytCredit: "Los demás monólogos usan el reproductor de YouTube, desde canales oficiales. Retratos de Wikimedia Commons, recortados:",
         liveNow: "En escena", upNext: "A continuación", tonightDone: "La cartelera de esta noche terminó. A medianoche empieza otra."
       },
@@ -718,8 +711,8 @@
         faq1Title: "Pourquoi Skip est-il caché ?", faq1Body: "L'ouverture doit être regardée. Le minuteur ne compte que lorsque la vidéo est vraiment en lecture.",
         faq2Title: "Pourquoi la vidéo est-elle muette au début ?", faq2Body: "L'ouverture commence en sourdine pour pouvoir se lancer seule. Touchez le bouton du son, puis ouvrez n'importe quelle carte avec le son.",
         footer: "Écoutez une phrase, puis entrez dans la soirée.", credit: "Extraits de stand-up de Maz Jobrani et Walter Latham Comedy, CC BY 3.0. La première ouverture est Shawn Morgan, Clap For Yourself. Après Skip, Mike Bonner joue Female Bodybuilder. Des sous-titres anglais et chinois ont été ajoutés, et les spectacles de club ont été réencodés pour un chargement plus rapide.",
-        close: "Fermer", count: "{n} spectacles", playShow: "Lire", filterLabel: "Filtrer les spectacles",
-        catAll: "Tous les spectacles", catSolo: "Micro seul", catClub: "Spectacles de club",
+        close: "Fermer", count: "{n} spectacles", playShow: "Lire",
+        catSolo: "Micro seul", catClub: "Spectacles de club",
         ytDesc: "{name} sur scène. Chaîne YouTube {channel}.", ytNote: "Les spectacles YouTube s'ouvrent avec des sous-titres anglais. Pour le chinois, ouvrez la roue dentée, puis Sous-titres, puis Traduire automatiquement.", ytCredit: "Les autres spectacles passent par le lecteur YouTube, depuis des chaînes officielles. Portraits de Wikimedia Commons, recadrés :",
         liveNow: "En ce moment", upNext: "À suivre", tonightDone: "Le programme de ce soir est terminé. Un nouveau commence à minuit."
       },
@@ -743,8 +736,8 @@
         faq1Title: "Warum ist Skip verborgen?", faq1Body: "Der Auftakt muss angesehen werden. Die Uhr läuft nur, solange das Video wirklich spielt.",
         faq2Title: "Warum ist das Video zuerst still?", faq2Body: "Der Auftakt startet stumm, damit er automatisch laufen kann. Tippe auf die Ton-Taste und öffne dann eine beliebige Stand-up-Karte mit Ton.",
         footer: "Hör einen Satz, dann geh in den Abend.", credit: "Stand-up-Clips von Maz Jobrani und Walter Latham Comedy, CC BY 3.0. Der erste Auftakt ist Shawn Morgan, Clap For Yourself. Nach Skip spielt Mike Bonner Female Bodybuilder. Englische und chinesische Untertitel wurden ergänzt, und die Club-Auftritte wurden für schnelleres Laden neu kodiert.",
-        close: "Schließen", count: "{n} Nummern", playShow: "Abspielen", filterLabel: "Nummern filtern",
-        catAll: "Alle Nummern", catSolo: "Solo-Mikrofon", catClub: "Club-Auftritte",
+        close: "Schließen", count: "{n} Nummern", playShow: "Abspielen",
+        catSolo: "Solo-Mikrofon", catClub: "Club-Auftritte",
         ytDesc: "{name} auf der Bühne. Vom YouTube-Kanal {channel}.", ytNote: "YouTube-Nummern starten mit englischen Untertiteln. Für Chinesisch: Zahnrad, dann Untertitel, dann Automatisch übersetzen.", ytCredit: "Weitere Nummern laufen im YouTube-Player, von offiziellen Kanälen. Porträts von Wikimedia Commons, zugeschnitten:",
         liveNow: "Läuft gerade", upNext: "Als Nächstes", tonightDone: "Das heutige Programm ist vorbei. Um Mitternacht beginnt ein neues."
       },
@@ -768,8 +761,8 @@
         faq1Title: "なぜ最初はスキップが出ないのか", faq1Body: "オープニングは見る必要があります。タイマーは動画が実際に再生されている間だけ進みます。",
         faq2Title: "なぜ最初は音が出ないのか", faq2Body: "オープニングは自動再生のため、最初は消音です。音声ボタンを押してから、スタンドアップのカードを開くと音が出ます。",
         footer: "一言聞いてから、今夜に入る。", credit: "スタンドアップ映像は Maz Jobrani と Walter Latham Comedy、CC BY 3.0。最初のオープニングは Shawn Morgan の Clap For Yourself。スキップのあと、Mike Bonner の Female Bodybuilder が流れます。英語と中国語の字幕を追加し、クラブ公演は早く開けるよう再エンコードしました。",
-        close: "閉じる", count: "{n} 本", playShow: "再生", filterLabel: "公演を絞り込む",
-        catAll: "すべての公演", catSolo: "一人マイク", catClub: "クラブ公演",
+        close: "閉じる", count: "{n} 本", playShow: "再生",
+        catSolo: "一人マイク", catClub: "クラブ公演",
         ytDesc: "{name}のステージ。YouTubeの{channel}より。", ytNote: "YouTubeの公演は英語字幕で始まります。中国語は歯車、字幕、自動翻訳の順に選んでください。", ytCredit: "その他の公演は公式チャンネルからYouTubeのプレーヤーで再生します。人物写真はWikimedia Commonsより、トリミング済み：",
         liveNow: "上演中", upNext: "次の公演", tonightDone: "今夜の公演は終了しました。午前0時に新しい番組表になります。"
       },
@@ -793,8 +786,8 @@
         faq1Title: "왜 처음에는 건너뛰기가 없나요?", faq1Body: "오프닝은 정해진 시간 동안 봐야 합니다. 타이머는 영상이 실제로 재생될 때만 움직입니다.",
         faq2Title: "왜 처음에는 소리가 없나요?", faq2Body: "오프닝은 자동 재생을 위해 처음에는 무음입니다. 소리 버튼을 누른 뒤 아무 스탠드업 카드나 열면 소리가 납니다.",
         footer: "한 줄을 들은 뒤 오늘 밤으로 들어가세요.", credit: "스탠드업 영상은 Maz Jobrani와 Walter Latham Comedy, CC BY 3.0입니다. 첫 오프닝은 Shawn Morgan의 Clap For Yourself입니다. 건너뛴 뒤 Mike Bonner의 Female Bodybuilder가 재생됩니다. 영어와 중국어 자막을 넣었고, 클럽 공연은 더 빨리 열리도록 다시 인코딩했습니다.",
-        close: "닫기", count: "{n}편", playShow: "재생", filterLabel: "공연 거르기",
-        catAll: "모든 공연", catSolo: "솔로 마이크", catClub: "클럽 공연",
+        close: "닫기", count: "{n}편", playShow: "재생",
+        catSolo: "솔로 마이크", catClub: "클럽 공연",
         ytDesc: "{name}의 무대. YouTube {channel} 채널.", ytNote: "YouTube 공연은 영어 자막으로 시작합니다. 중국어는 톱니바퀴, 자막, 자동 번역 순으로 고르세요.", ytCredit: "다른 공연은 공식 채널에서 YouTube 플레이어로 재생됩니다. 인물 사진은 Wikimedia Commons, 잘라서 사용:",
         liveNow: "공연 중", upNext: "다음 순서", tonightDone: "오늘 밤 공연이 끝났습니다. 자정에 새 편성이 시작됩니다."
       },
@@ -818,8 +811,8 @@
         faq1Title: "Por que o Skip fica escondido?", faq1Body: "A abertura precisa ser assistida. O tempo só conta enquanto o vídeo está realmente tocando.",
         faq2Title: "Por que o vídeo começa sem som?", faq2Body: "A abertura começa muda para poder tocar sozinha. Toque o botão de som e depois abra qualquer cartão de stand-up com som.",
         footer: "Ouça uma linha e entre na noite.", credit: "Clipes de stand-up de Maz Jobrani e Walter Latham Comedy, CC BY 3.0. A primeira abertura é Shawn Morgan, Clap For Yourself. Depois de Skip, Mike Bonner apresenta Female Bodybuilder. Legendas em inglês e chinês foram adicionadas, e os shows de clube foram recodificados para abrir mais rápido.",
-        close: "Fechar", count: "{n} shows", playShow: "Reproduzir", filterLabel: "Filtrar shows",
-        catAll: "Todos os shows", catSolo: "Microfone solo", catClub: "Shows de clube",
+        close: "Fechar", count: "{n} shows", playShow: "Reproduzir",
+        catSolo: "Microfone solo", catClub: "Shows de clube",
         ytDesc: "{name} no palco. Do canal {channel} no YouTube.", ytNote: "Os shows do YouTube abrem com legendas em inglês. Para chinês, abra a engrenagem, depois Legendas e Traduzir automaticamente.", ytCredit: "Os outros shows usam o player do YouTube, de canais oficiais. Retratos do Wikimedia Commons, recortados:",
         liveNow: "No palco agora", upNext: "A seguir", tonightDone: "A programação de hoje acabou. Uma nova começa à meia-noite."
       },
@@ -843,8 +836,8 @@
         faq1Title: "Perché Skip è nascosto?", faq1Body: "L'apertura va guardata. Il timer conta solo mentre il video è davvero in riproduzione.",
         faq2Title: "Perché il video parte senza audio?", faq2Body: "L'apertura parte muta per potersi avviare da sola. Tocca il pulsante audio, poi apri una qualsiasi scheda con audio.",
         footer: "Ascolta una battuta, poi entra nella sera.", credit: "Clip di stand-up di Maz Jobrani e Walter Latham Comedy, CC BY 3.0. La prima apertura è Shawn Morgan, Clap For Yourself. Dopo Skip, Mike Bonner presenta Female Bodybuilder. Sono stati aggiunti sottotitoli in inglese e cinese, e gli spettacoli di club sono stati ricodificati per aprirsi più in fretta.",
-        close: "Chiudi", count: "{n} spettacoli", playShow: "Riproduci", filterLabel: "Filtra gli spettacoli",
-        catAll: "Tutti gli spettacoli", catSolo: "Microfono solo", catClub: "Spettacoli di club",
+        close: "Chiudi", count: "{n} spettacoli", playShow: "Riproduci",
+        catSolo: "Microfono solo", catClub: "Spettacoli di club",
         ytDesc: "{name} sul palco. Dal canale YouTube {channel}.", ytNote: "Gli spettacoli YouTube si aprono con sottotitoli in inglese. Per il cinese apri l'ingranaggio, poi Sottotitoli, poi Traduzione automatica.", ytCredit: "Gli altri spettacoli usano il player di YouTube, da canali ufficiali. Ritratti da Wikimedia Commons, ritagliati:",
         liveNow: "In scena ora", upNext: "Tra poco", tonightDone: "Il programma di stasera è finito. A mezzanotte ne inizia uno nuovo."
       },
@@ -868,8 +861,8 @@
         faq1Title: "Почему пропуск сначала скрыт?", faq1Body: "Открытие нужно посмотреть. Таймер идёт только пока видео действительно воспроизводится.",
         faq2Title: "Почему сначала нет звука?", faq2Body: "Открытие начинается без звука, чтобы оно могло запуститься само. Нажмите кнопку звука, затем откройте любую карточку стендапа.",
         footer: "Услышьте одну фразу и войдите в вечер.", credit: "Клипы стендапа от Maz Jobrani и Walter Latham Comedy, CC BY 3.0. Первое открытие — Shawn Morgan, Clap For Yourself. После пропуска играет Mike Bonner, Female Bodybuilder. Добавлены английские и китайские субтитры, клубные выступления перекодированы для более быстрой загрузки.",
-        close: "Закрыть", count: "{n} выступлений", playShow: "Смотреть", filterLabel: "Фильтр выступлений",
-        catAll: "Все выступления", catSolo: "Один микрофон", catClub: "Клубные выступления",
+        close: "Закрыть", count: "{n} выступлений", playShow: "Смотреть",
+        catSolo: "Один микрофон", catClub: "Клубные выступления",
         ytDesc: "{name} на сцене. YouTube-канал {channel}.", ytNote: "Выступления с YouTube открываются с английскими субтитрами. Для китайского: шестерёнка, затем Субтитры, затем Перевести.", ytCredit: "Остальные выступления идут в плеере YouTube с официальных каналов. Портреты с Wikimedia Commons, обрезаны:",
         liveNow: "Сейчас на сцене", upNext: "Далее", tonightDone: "Программа на сегодня закончилась. Новая начнётся в полночь."
       },
@@ -893,8 +886,8 @@
         faq1Title: "لماذا التخطي مخفي؟", faq1Body: "يجب مشاهدة الافتتاح. العداد يعمل فقط أثناء تشغيل الفيديو فعلياً.",
         faq2Title: "لماذا الفيديو صامت في البداية؟", faq2Body: "يبدأ الافتتاح صامتاً حتى يعمل تلقائياً. اضغط زر الصوت ثم افتح أي بطاقة ستاند أب مع الصوت.",
         footer: "اسمع جملة ثم ادخل إلى الليلة.", credit: "مقاطع ستاند أب من Maz Jobrani و Walter Latham Comedy بترخيص CC BY 3.0. الافتتاح الأول هو Shawn Morgan في Clap For Yourself. بعد التخطي يعرض Mike Bonner فقرة Female Bodybuilder. أُضيفت ترجمة إنجليزية وصينية، وأُعيد ترميز عروض النادي لتفتح أسرع.",
-        close: "إغلاق", count: "{n} عروض", playShow: "تشغيل", filterLabel: "تصفية العروض",
-        catAll: "كل العروض", catSolo: "ميكروفون منفرد", catClub: "عروض النادي",
+        close: "إغلاق", count: "{n} عروض", playShow: "تشغيل",
+        catSolo: "ميكروفون منفرد", catClub: "عروض النادي",
         ytDesc: "{name} على المسرح. من قناة {channel} على YouTube.", ytNote: "تبدأ عروض YouTube بترجمة إنجليزية. للصينية افتح الترس ثم الترجمة ثم الترجمة التلقائية.", ytCredit: "العروض الأخرى تعمل في مشغل YouTube من قنوات رسمية. الصور من Wikimedia Commons بعد القص:",
         liveNow: "على المسرح الآن", upNext: "التالي", tonightDone: "انتهى برنامج الليلة. يبدأ برنامج جديد عند منتصف الليل."
       },
@@ -918,8 +911,8 @@
         faq1Title: "स्किप पहले क्यों छिपा है?", faq1Body: "ओपनिंग देखनी ज़रूरी है। घड़ी तभी चलती है जब वीडियो सच में चल रहा हो।",
         faq2Title: "वीडियो पहले बिना आवाज़ क्यों है?", faq2Body: "ओपनिंग अपने आप चलने के लिए पहले बिना आवाज़ शुरू होती है। आवाज़ बटन दबाओ, फिर कोई भी स्टैंड-अप कार्ड आवाज़ के साथ खोलो।",
         footer: "एक पंक्ति सुनो, फिर आज रात में आओ।", credit: "स्टैंड-अप क्लिप Maz Jobrani और Walter Latham Comedy की हैं, CC BY 3.0। पहली ओपनिंग Shawn Morgan की Clap For Yourself है। स्किप के बाद Mike Bonner का Female Bodybuilder चलता है। अंग्रेज़ी और चीनी उपशीर्षक जोड़े गए हैं, और क्लब शो तेज़ खुलने के लिए फिर से एन्कोड किए गए हैं।",
-        close: "बंद करें", count: "{n} शो", playShow: "चलाएँ", filterLabel: "शो छाँटें",
-        catAll: "सभी शो", catSolo: "अकेला माइक", catClub: "क्लब शो",
+        close: "बंद करें", count: "{n} शो", playShow: "चलाएँ",
+        catSolo: "अकेला माइक", catClub: "क्लब शो",
         ytDesc: "मंच पर {name}। YouTube चैनल {channel} से।", ytNote: "YouTube शो अंग्रेज़ी उपशीर्षक के साथ खुलते हैं। चीनी के लिए गियर, फिर उपशीर्षक, फिर ऑटो-ट्रांसलेट चुनो।", ytCredit: "बाकी शो आधिकारिक चैनलों से YouTube प्लेयर में चलते हैं। तस्वीरें Wikimedia Commons से, काटी गई:",
         liveNow: "अभी मंच पर", upNext: "अगला", tonightDone: "आज रात के शो खत्म। नई सूची आधी रात को आएगी।"
       },
@@ -943,8 +936,8 @@
         faq1Title: "Mengapa Lewati tersembunyi?", faq1Body: "Pembuka harus ditonton. Penghitung hanya berjalan saat video benar-benar diputar.",
         faq2Title: "Mengapa video awalnya tanpa suara?", faq2Body: "Pembuka mulai tanpa suara agar bisa diputar otomatis. Ketuk tombol suara, lalu buka kartu stand-up mana pun dengan suara.",
         footer: "Dengar satu kalimat, lalu masuk ke malam ini.", credit: "Klip stand-up oleh Maz Jobrani dan Walter Latham Comedy, CC BY 3.0. Pembuka pertama adalah Shawn Morgan, Clap For Yourself. Setelah Lewati, Mike Bonner membawakan Female Bodybuilder. Teks bahasa Inggris dan Mandarin ditambahkan, dan acara klub dikodekan ulang agar lebih cepat dibuka.",
-        close: "Tutup", count: "{n} acara", playShow: "Putar", filterLabel: "Saring acara",
-        catAll: "Semua acara", catSolo: "Mikrofon solo", catClub: "Acara klub",
+        close: "Tutup", count: "{n} acara", playShow: "Putar",
+        catSolo: "Mikrofon solo", catClub: "Acara klub",
         ytDesc: "{name} di panggung. Dari kanal YouTube {channel}.", ytNote: "Stand-up YouTube dibuka dengan teks Inggris. Untuk Mandarin, buka ikon gerigi, lalu Subtitel, lalu Terjemahan otomatis.", ytCredit: "Stand-up lain diputar di pemutar YouTube dari kanal resmi. Foto dari Wikimedia Commons, dipotong:",
         liveNow: "Sedang tampil", upNext: "Berikutnya", tonightDone: "Acara malam ini selesai. Susunan baru mulai tengah malam."
       },
@@ -968,8 +961,8 @@
         faq1Title: "ทำไมปุ่มข้ามถึงซ่อนอยู่", faq1Body: "ต้องดูคลิปเปิดให้ครบ ตัวจับเวลาเดินเฉพาะตอนวิดีโอกำลังเล่นจริง",
         faq2Title: "ทำไมตอนแรกไม่มีเสียง", faq2Body: "คลิปเปิดเริ่มแบบปิดเสียงเพื่อให้เล่นอัตโนมัติ กดปุ่มเสียง แล้วเปิดการ์ดสแตนด์อัพใดก็ได้พร้อมเสียง",
         footer: "ฟังหนึ่งประโยค แล้วเข้าสู่คืนนี้", credit: "คลิปสแตนด์อัพจาก Maz Jobrani และ Walter Latham Comedy ภายใต้ CC BY 3.0 คลิปเปิดแรกคือ Shawn Morgan ชุด Clap For Yourself หลังกดข้าม Mike Bonner จะเล่น Female Bodybuilder มีการใส่คำบรรยายภาษาอังกฤษและจีน และเข้ารหัสรอบคลับใหม่ให้เปิดเร็วขึ้น",
-        close: "ปิด", count: "{n} ชุด", playShow: "เล่น", filterLabel: "กรองชุด",
-        catAll: "ทุกชุด", catSolo: "ไมค์เดี่ยว", catClub: "รอบคลับ",
+        close: "ปิด", count: "{n} ชุด", playShow: "เล่น",
+        catSolo: "ไมค์เดี่ยว", catClub: "รอบคลับ",
         ytDesc: "{name} บนเวที จากช่อง {channel} ใน YouTube", ytNote: "ชุดจาก YouTube เปิดพร้อมคำบรรยายอังกฤษ ถ้าต้องการภาษาจีน กดรูปเฟือง เลือกคำบรรยาย แล้วเลือกแปลอัตโนมัติ", ytCredit: "ชุดอื่นเล่นผ่านเครื่องเล่น YouTube จากช่องทางการ รูปบุคคลจาก Wikimedia Commons ครอบตัดแล้ว:",
         liveNow: "กำลังแสดง", upNext: "ถัดไป", tonightDone: "รายการคืนนี้จบแล้ว รายการใหม่เริ่มเที่ยงคืน"
       },
@@ -993,8 +986,8 @@
         faq1Title: "Vì sao nút bỏ qua bị ẩn?", faq1Body: "Phải xem đoạn mở đầu. Đồng hồ chỉ chạy khi video đang thực sự phát.",
         faq2Title: "Vì sao lúc đầu video không có tiếng?", faq2Body: "Đoạn mở đầu bắt đầu tắt tiếng để tự phát. Bấm nút tiếng, rồi mở bất kỳ thẻ hài nào để có tiếng.",
         footer: "Nghe một câu, rồi vào tối nay.", credit: "Đoạn hài của Maz Jobrani và Walter Latham Comedy, giấy phép CC BY 3.0. Đoạn mở đầu đầu tiên là Shawn Morgan, Clap For Yourself. Sau khi bỏ qua, Mike Bonner diễn Female Bodybuilder. Đã thêm phụ đề tiếng Anh và tiếng Trung, và các suất câu lạc bộ được mã hóa lại để mở nhanh hơn.",
-        close: "Đóng", count: "{n} suất", playShow: "Phát", filterLabel: "Lọc suất",
-        catAll: "Tất cả suất", catSolo: "Micro đơn", catClub: "Suất câu lạc bộ",
+        close: "Đóng", count: "{n} suất", playShow: "Phát",
+        catSolo: "Micro đơn", catClub: "Suất câu lạc bộ",
         ytDesc: "{name} trên sân khấu. Từ kênh YouTube {channel}.", ytNote: "Tiết mục YouTube mở kèm phụ đề tiếng Anh. Muốn xem tiếng Trung, bấm bánh răng, chọn Phụ đề, rồi Dịch tự động.", ytCredit: "Các tiết mục khác phát bằng trình phát YouTube, từ kênh chính thức. Ảnh chân dung từ Wikimedia Commons, đã cắt:",
         liveNow: "Đang diễn", upNext: "Tiếp theo", tonightDone: "Lịch tối nay đã hết. Lịch mới bắt đầu lúc nửa đêm."
       },
@@ -1018,8 +1011,8 @@
         faq1Title: "Atla neden gizli?", faq1Body: "Açılış izlenmelidir. Süre yalnızca video gerçekten oynarken ilerler.",
         faq2Title: "Video neden önce sessiz?", faq2Body: "Açılış kendi kendine oynayabilsin diye sessiz başlar. Ses düğmesine dokun, sonra herhangi bir stand-up kartını sesle aç.",
         footer: "Bir cümle duy, sonra bu geceye gir.", credit: "Stand-up klipleri Maz Jobrani ve Walter Latham Comedy'ye aittir, CC BY 3.0. İlk açılış Shawn Morgan, Clap For Yourself. Atla'dan sonra Mike Bonner, Female Bodybuilder oynar. İngilizce ve Çince altyazı eklendi, kulüp gösterileri daha hızlı açılsın diye yeniden kodlandı.",
-        close: "Kapat", count: "{n} gösteri", playShow: "Oynat", filterLabel: "Gösterileri süz",
-        catAll: "Tüm gösteriler", catSolo: "Tek mikrofon", catClub: "Kulüp gösterileri",
+        close: "Kapat", count: "{n} gösteri", playShow: "Oynat",
+        catSolo: "Tek mikrofon", catClub: "Kulüp gösterileri",
         ytDesc: "{name} sahnede. YouTube kanalı: {channel}.", ytNote: "YouTube gösterileri İngilizce altyazıyla açılır. Çince için dişliyi, sonra Altyazılar'ı, sonra Otomatik çevir'i seç.", ytCredit: "Diğer gösteriler resmi kanallardan YouTube oynatıcısında oynar. Portreler Wikimedia Commons'tan, kırpılmış:",
         liveNow: "Şu an sahnede", upNext: "Sıradaki", tonightDone: "Bu gecenin programı bitti. Yenisi gece yarısı başlıyor."
       },
@@ -1043,8 +1036,8 @@
         faq1Title: "Waarom is Overslaan verborgen?", faq1Body: "De opening moet bekeken worden. De tijd loopt alleen zolang de video echt speelt.",
         faq2Title: "Waarom is de video eerst stil?", faq2Body: "De opening start gedempt zodat hij vanzelf kan spelen. Tik op de geluidsknop en open daarna een stand-upkaart met geluid.",
         footer: "Hoor één zin en ga daarna vanavond naar binnen.", credit: "Stand-upclips van Maz Jobrani en Walter Latham Comedy, CC BY 3.0. De eerste opening is Shawn Morgan, Clap For Yourself. Na Overslaan speelt Mike Bonner Female Bodybuilder. Engelse en Chinese ondertitels zijn toegevoegd, en de clubshows zijn opnieuw gecodeerd zodat ze sneller openen.",
-        close: "Sluiten", count: "{n} shows", playShow: "Afspelen", filterLabel: "Shows filteren",
-        catAll: "Alle shows", catSolo: "Solo-microfoon", catClub: "Clubshows",
+        close: "Sluiten", count: "{n} shows", playShow: "Afspelen",
+        catSolo: "Solo-microfoon", catClub: "Clubshows",
         ytDesc: "{name} op het podium. Van YouTube-kanaal {channel}.", ytNote: "YouTube-shows openen met Engelse ondertitels. Voor Chinees: tandwiel, dan Ondertiteling, dan Automatisch vertalen.", ytCredit: "Andere shows spelen in de YouTube-speler, van officiële kanalen. Portretten van Wikimedia Commons, bijgesneden:",
         liveNow: "Nu bezig", upNext: "Hierna", tonightDone: "Het programma van vanavond is afgelopen. Om middernacht begint een nieuw."
       },
@@ -1068,8 +1061,8 @@
         faq1Title: "Dlaczego Pomiń jest ukryte?", faq1Body: "Otwarcie trzeba obejrzeć. Czas liczy się tylko wtedy, gdy film naprawdę gra.",
         faq2Title: "Dlaczego film na początku jest cichy?", faq2Body: "Otwarcie startuje bez dźwięku, żeby mogło ruszyć samo. Dotknij przycisku dźwięku, potem otwórz dowolną kartę stand-upu z dźwiękiem.",
         footer: "Usłysz jedno zdanie i wejdź w wieczór.", credit: "Klipy stand-upu Maz Jobrani i Walter Latham Comedy, CC BY 3.0. Pierwsze otwarcie to Shawn Morgan, Clap For Yourself. Po Pomiń gra Mike Bonner, Female Bodybuilder. Dodano napisy angielskie i chińskie, a występy klubowe przekodowano, żeby otwierały się szybciej.",
-        close: "Zamknij", count: "{n} występów", playShow: "Odtwórz", filterLabel: "Filtruj występy",
-        catAll: "Wszystkie występy", catSolo: "Jeden mikrofon", catClub: "Występy klubowe",
+        close: "Zamknij", count: "{n} występów", playShow: "Odtwórz",
+        catSolo: "Jeden mikrofon", catClub: "Występy klubowe",
         ytDesc: "{name} na scenie. Z kanału {channel} w YouTube.", ytNote: "Występy z YouTube otwierają się z angielskimi napisami. Chiński: koło zębate, potem Napisy, potem Przetłumacz automatycznie.", ytCredit: "Pozostałe występy działają w odtwarzaczu YouTube, z oficjalnych kanałów. Portrety z Wikimedia Commons, przycięte:",
         liveNow: "Teraz na scenie", upNext: "Następny", tonightDone: "Dzisiejszy program się skończył. Nowy zaczyna się o północy."
       },
@@ -1093,8 +1086,8 @@
         faq1Title: "Varför är Hoppa över dold?", faq1Body: "Öppningen måste ses. Tiden räknas bara medan videon faktiskt spelas.",
         faq2Title: "Varför är videon tyst först?", faq2Body: "Öppningen startar tyst så att den kan spelas automatiskt. Tryck på ljudknappen och öppna sedan vilket ståuppkort som helst med ljud.",
         footer: "Hör en mening och gå sedan in i kvällen.", credit: "Ståuppklipp av Maz Jobrani och Walter Latham Comedy, CC BY 3.0. Den första öppningen är Shawn Morgan, Clap For Yourself. Efter Hoppa över spelar Mike Bonner Female Bodybuilder. Engelsk och kinesisk text har lagts till, och klubbnumren har kodats om så att de öppnas snabbare.",
-        close: "Stäng", count: "{n} nummer", playShow: "Spela", filterLabel: "Filtrera nummer",
-        catAll: "Alla nummer", catSolo: "Solo-mikrofon", catClub: "Klubbnummer",
+        close: "Stäng", count: "{n} nummer", playShow: "Spela",
+        catSolo: "Solo-mikrofon", catClub: "Klubbnummer",
         ytDesc: "{name} på scen. Från YouTube-kanalen {channel}.", ytNote: "YouTube-nummer öppnas med engelsk text. För kinesiska: kugghjulet, sedan Undertexter, sedan Översätt automatiskt.", ytCredit: "Övriga nummer spelas i YouTubes spelare från officiella kanaler. Porträtt från Wikimedia Commons, beskurna:",
         liveNow: "På scen nu", upNext: "Härnäst", tonightDone: "Kvällens program är slut. Ett nytt börjar vid midnatt."
       },
@@ -1118,8 +1111,8 @@
         faq1Title: "Mengapa Langkau tersembunyi?", faq1Body: "Pembukaan mesti ditonton. Masa hanya berjalan apabila video benar-benar dimainkan.",
         faq2Title: "Mengapa video mula-mula senyap?", faq2Body: "Pembukaan bermula tanpa bunyi supaya boleh dimainkan sendiri. Ketik butang bunyi, kemudian buka mana-mana kad stand-up dengan bunyi.",
         footer: "Dengar satu ayat, kemudian masuk ke malam ini.", credit: "Klip stand-up oleh Maz Jobrani dan Walter Latham Comedy, CC BY 3.0. Pembukaan pertama ialah Shawn Morgan, Clap For Yourself. Selepas Langkau, Mike Bonner mempersembahkan Female Bodybuilder. Sari kata bahasa Inggeris dan Cina ditambah, dan persembahan kelab dikod semula supaya lebih cepat dibuka.",
-        close: "Tutup", count: "{n} persembahan", playShow: "Main", filterLabel: "Tapis persembahan",
-        catAll: "Semua persembahan", catSolo: "Mikrofon solo", catClub: "Persembahan kelab",
+        close: "Tutup", count: "{n} persembahan", playShow: "Main",
+        catSolo: "Mikrofon solo", catClub: "Persembahan kelab",
         ytDesc: "{name} di pentas. Daripada saluran YouTube {channel}.", ytNote: "Set YouTube dibuka dengan sari kata Inggeris. Untuk bahasa Cina, buka ikon gear, kemudian Sari kata, kemudian Terjemah automatik.", ytCredit: "Set lain dimainkan dalam pemain YouTube daripada saluran rasmi. Potret daripada Wikimedia Commons, dipotong:",
         liveNow: "Sedang beraksi", upNext: "Seterusnya", tonightDone: "Senarai malam ini sudah tamat. Yang baharu bermula tengah malam."
       },
@@ -1143,8 +1136,8 @@
         faq1Title: "Bakit nakatago ang Skip?", faq1Body: "Kailangang panoorin ang opening. Tumatakbo lang ang oras habang talagang tumutugtog ang video.",
         faq2Title: "Bakit tahimik muna ang video?", faq2Body: "Nagsisimula ang opening nang tahimik para kusang tumugtog. Pindutin ang sound button, tapos buksan ang kahit anong stand-up card nang may tunog.",
         footer: "Makinig sa isang linya, tapos pumasok sa gabing ito.", credit: "Mga stand-up clip nina Maz Jobrani at Walter Latham Comedy, CC BY 3.0. Ang unang opening ay si Shawn Morgan, Clap For Yourself. Pagkatapos ng Skip, ipapalabas ni Mike Bonner ang Female Bodybuilder. Dinagdagan ng subtitle na Ingles at Chinese, at muling na-encode ang mga palabas sa club para mas mabilis bumukas.",
-        close: "Isara", count: "{n} palabas", playShow: "I-play", filterLabel: "Salain ang palabas",
-        catAll: "Lahat ng palabas", catSolo: "Solo mic", catClub: "Palabas sa club",
+        close: "Isara", count: "{n} palabas", playShow: "I-play",
+        catSolo: "Solo mic", catClub: "Palabas sa club",
         ytDesc: "{name} sa entablado. Mula sa {channel} sa YouTube.", ytNote: "Bumubukas ang mga YouTube set na may caption na Ingles. Para sa Chinese, buksan ang gear, tapos Subtitles, tapos Auto-translate.", ytCredit: "Ang ibang set ay nasa YouTube player, mula sa opisyal na channel. Mga larawan mula sa Wikimedia Commons, ni-crop:",
         liveNow: "Nasa entablado ngayon", upNext: "Susunod", tonightDone: "Tapos na ang lineup ngayong gabi. May bago sa hatinggabi."
       },
@@ -1168,8 +1161,8 @@
         faq1Title: "স্কিপ আগে কেন লুকানো?", faq1Body: "ওপেনিং দেখতেই হবে। ভিডিও সত্যি চললে তবেই সময় গোনে।",
         faq2Title: "ভিডিও প্রথমে কেন নিঃশব্দ?", faq2Body: "নিজে থেকে চলার জন্য ওপেনিং প্রথমে নিঃশব্দ থাকে। শব্দ বাটন চাপুন, তারপর যেকোনো স্ট্যান্ড-আপ কার্ড শব্দসহ খুলুন।",
         footer: "একটি লাইন শুনুন, তারপর আজ রাতে ঢুকুন।", credit: "স্ট্যান্ড-আপ ক্লিপ Maz Jobrani ও Walter Latham Comedy-এর, CC BY 3.0। প্রথম ওপেনিং Shawn Morgan-এর Clap For Yourself। স্কিপের পর Mike Bonner-এর Female Bodybuilder চলে। ইংরেজি ও চীনা সাবটাইটেল যোগ করা হয়েছে, আর ক্লাব শো দ্রুত খোলার জন্য আবার এনকোড করা হয়েছে।",
-        close: "বন্ধ", count: "{n}টি শো", playShow: "চালান", filterLabel: "শো বাছুন",
-        catAll: "সব শো", catSolo: "একা মাইক", catClub: "ক্লাব শো",
+        close: "বন্ধ", count: "{n}টি শো", playShow: "চালান",
+        catSolo: "একা মাইক", catClub: "ক্লাব শো",
         ytDesc: "মঞ্চে {name}। YouTube চ্যানেল {channel} থেকে।", ytNote: "YouTube শো ইংরেজি সাবটাইটেলসহ খোলে। চীনার জন্য গিয়ার, তারপর সাবটাইটেল, তারপর অটো-ট্রান্সলেট বেছে নিন।", ytCredit: "অন্য শোগুলো অফিসিয়াল চ্যানেল থেকে YouTube প্লেয়ারে চলে। ছবি Wikimedia Commons থেকে, ক্রপ করা:",
         liveNow: "এখন মঞ্চে", upNext: "এরপর", tonightDone: "আজ রাতের তালিকা শেষ। মাঝরাতে নতুনটি শুরু।"
       },
@@ -1193,8 +1186,8 @@
         faq1Title: "اسکرپ پہلے کیوں چھپا ہے؟", faq1Body: "اوپننگ دیکھنی ضروری ہے۔ گھڑی تبھی چلتی ہے جب ویڈیو واقعی چل رہی ہو۔",
         faq2Title: "ویڈیو پہلے بغیر آواز کیوں ہے؟", faq2Body: "خود چلنے کے لیے اوپننگ پہلے بغیر آواز شروع ہوتی ہے۔ آواز کا بٹن دبائیں، پھر کوئی بھی اسٹینڈ اپ کارڈ آواز کے ساتھ کھولیں۔",
         footer: "ایک سطر سنیں، پھر آج رات میں آئیں۔", credit: "اسٹینڈ اپ کلپس Maz Jobrani اور Walter Latham Comedy کے ہیں، CC BY 3.0۔ پہلی اوپننگ Shawn Morgan کی Clap For Yourself ہے۔ اسکرپ کے بعد Mike Bonner کا Female Bodybuilder چلتا ہے۔ انگریزی اور چینی سب ٹائٹل شامل کیے گئے ہیں، اور کلب شو تیز کھلنے کے لیے دوبارہ انکوڈ کیے گئے ہیں۔",
-        close: "بند کریں", count: "{n} شو", playShow: "چلائیں", filterLabel: "شو چھانٹیں",
-        catAll: "تمام شو", catSolo: "اکیلا مائیک", catClub: "کلب شو",
+        close: "بند کریں", count: "{n} شو", playShow: "چلائیں",
+        catSolo: "اکیلا مائیک", catClub: "کلب شو",
         ytDesc: "{name} اسٹیج پر۔ YouTube چینل {channel} سے۔", ytNote: "YouTube شوز انگریزی سب ٹائٹل کے ساتھ کھلتے ہیں۔ چینی کے لیے گیئر، پھر سب ٹائٹل، پھر خودکار ترجمہ چنیں۔", ytCredit: "باقی شوز سرکاری چینلز سے YouTube پلیئر میں چلتے ہیں۔ تصاویر Wikimedia Commons سے، تراشی ہوئی:",
         liveNow: "ابھی اسٹیج پر", upNext: "اگلا", tonightDone: "آج رات کی فہرست ختم ہوئی۔ نئی آدھی رات کو شروع ہوگی۔"
       },
@@ -1218,8 +1211,8 @@
         faq1Title: "چرا رد کردن اول پنهان است؟", faq1Body: "افتتاحیه باید دیده شود. زمان فقط وقتی جلو می‌رود که ویدیو واقعاً در حال پخش باشد.",
         faq2Title: "چرا ویدیو اول بی‌صداست؟", faq2Body: "افتتاحیه اول بی‌صداست تا خودش پخش شود. دکمه صدا را بزن، بعد هر کارت استندآپ را با صدا باز کن.",
         footer: "یک جمله بشنو، بعد وارد امشب شو.", credit: "کلیپ‌های استندآپ از Maz Jobrani و Walter Latham Comedy با مجوز CC BY 3.0. افتتاحیه اول Shawn Morgan با Clap For Yourself است. بعد از رد کردن، Mike Bonner اجرای Female Bodybuilder را پخش می‌کند. زیرنویس انگلیسی و چینی اضافه شد و اجراهای کلاب برای باز شدن سریع‌تر دوباره کدگذاری شدند.",
-        close: "بستن", count: "{n} اجرا", playShow: "پخش", filterLabel: "فیلتر اجراها",
-        catAll: "همه اجراها", catSolo: "میکروفون تنها", catClub: "اجراهای کلاب",
+        close: "بستن", count: "{n} اجرا", playShow: "پخش",
+        catSolo: "میکروفون تنها", catClub: "اجراهای کلاب",
         ytDesc: "{name} روی صحنه. از کانال {channel} در YouTube.", ytNote: "اجراهای YouTube با زیرنویس انگلیسی باز می‌شوند. برای چینی چرخ‌دنده، بعد زیرنویس، بعد ترجمهٔ خودکار را بزن.", ytCredit: "اجراهای دیگر در پخش‌کنندهٔ YouTube و از کانال‌های رسمی پخش می‌شوند. عکس‌ها از Wikimedia Commons، برش‌خورده:",
         liveNow: "روی صحنه", upNext: "بعدی", tonightDone: "برنامهٔ امشب تمام شد. برنامهٔ تازه نیمه‌شب شروع می‌شود."
       },
@@ -1243,8 +1236,8 @@
         faq1Title: "למה הדילוג מוסתר?", faq1Body: "צריך לצפות בפתיחה. השעון רץ רק כשהסרטון באמת מתנגן.",
         faq2Title: "למה הסרטון שקט בהתחלה?", faq2Body: "הפתיחה מתחילה בלי קול כדי שתוכל לרוץ לבד. לוחצים על כפתור הסאונד ואז פותחים כל כרטיס סטנדאפ עם סאונד.",
         footer: "שומעים משפט אחד ואז נכנסים לערב.", credit: "קטעי סטנדאפ של Maz Jobrani ושל Walter Latham Comedy, CC BY 3.0. הפתיחה הראשונה היא Shawn Morgan, Clap For Yourself. אחרי דילוג Mike Bonner מציג את Female Bodybuilder. נוספו כתוביות באנגלית ובסינית, והופעות המועדון קודדו מחדש כדי להיפתח מהר יותר.",
-        close: "סגירה", count: "{n} הופעות", playShow: "הפעלה", filterLabel: "סינון הופעות",
-        catAll: "כל ההופעות", catSolo: "מיקרופון יחיד", catClub: "הופעות מועדון",
+        close: "סגירה", count: "{n} הופעות", playShow: "הפעלה",
+        catSolo: "מיקרופון יחיד", catClub: "הופעות מועדון",
         ytDesc: "{name} על הבמה. מערוץ {channel} ב-YouTube.", ytNote: "הופעות YouTube נפתחות עם כתוביות באנגלית. לסינית: גלגל השיניים, כתוביות, ואז תרגום אוטומטי.", ytCredit: "שאר ההופעות מתנגנות בנגן של YouTube, מערוצים רשמיים. דיוקנאות מ-Wikimedia Commons, לאחר חיתוך:",
         liveNow: "עכשיו על הבמה", upNext: "הבא בתור", tonightDone: "הליינאפ של הערב נגמר. חדש מתחיל בחצות."
       },
@@ -1268,8 +1261,8 @@
         faq1Title: "Γιατί η παράλειψη είναι κρυφή;", faq1Body: "Η έναρξη πρέπει να προβληθεί. Ο χρόνος μετρά μόνο όσο το βίντεο παίζει πραγματικά.",
         faq2Title: "Γιατί το βίντεο είναι πρώτα χωρίς ήχο;", faq2Body: "Η έναρξη ξεκινά χωρίς ήχο για να παίξει μόνη της. Πάτα το κουμπί ήχου και μετά άνοιξε οποιαδήποτε κάρτα stand-up με ήχο.",
         footer: "Άκου μια ατάκα και μετά μπες στη βραδιά.", credit: "Κλιπ stand-up από τους Maz Jobrani και Walter Latham Comedy, CC BY 3.0. Η πρώτη έναρξη είναι ο Shawn Morgan, Clap For Yourself. Μετά την παράλειψη ο Mike Bonner παίζει το Female Bodybuilder. Προστέθηκαν αγγλικοί και κινεζικοί υπότιτλοι, και οι παραστάσεις κλαμπ κωδικοποιήθηκαν ξανά για να ανοίγουν πιο γρήγορα.",
-        close: "Κλείσιμο", count: "{n} παραστάσεις", playShow: "Αναπαραγωγή", filterLabel: "Φίλτρο παραστάσεων",
-        catAll: "Όλες οι παραστάσεις", catSolo: "Μόνο μικρόφωνο", catClub: "Παραστάσεις κλαμπ",
+        close: "Κλείσιμο", count: "{n} παραστάσεις", playShow: "Αναπαραγωγή",
+        catSolo: "Μόνο μικρόφωνο", catClub: "Παραστάσεις κλαμπ",
         ytDesc: "{name} στη σκηνή. Από το κανάλι {channel} στο YouTube.", ytNote: "Τα σετ του YouTube ανοίγουν με αγγλικούς υπότιτλους. Για κινεζικά: γρανάζι, μετά Υπότιτλοι, μετά Αυτόματη μετάφραση.", ytCredit: "Τα υπόλοιπα σετ παίζουν στο πρόγραμμα του YouTube, από επίσημα κανάλια. Πορτρέτα από το Wikimedia Commons, περικομμένα:",
         liveNow: "Τώρα στη σκηνή", upNext: "Επόμενο", tonightDone: "Το αποψινό πρόγραμμα τελείωσε. Νέο ξεκινά τα μεσάνυχτα."
       },
@@ -1293,8 +1286,8 @@
         faq1Title: "Proč je přeskočit skryté?", faq1Body: "Úvod je potřeba zhlédnout. Čas běží jen tehdy, když video opravdu hraje.",
         faq2Title: "Proč je video nejdřív bez zvuku?", faq2Body: "Úvod začíná bez zvuku, aby se mohl spustit sám. Klepni na tlačítko zvuku a pak otevři libovolnou kartu stand-upu se zvukem.",
         footer: "Uslyš jednu větu a pak vejdi do večera.", credit: "Stand-up klipy od Maz Jobrani a Walter Latham Comedy, CC BY 3.0. První úvod je Shawn Morgan, Clap For Yourself. Po přeskočení hraje Mike Bonner Female Bodybuilder. Přibyly anglické a čínské titulky a klubová vystoupení byla znovu zakódována, aby se otevírala rychleji.",
-        close: "Zavřít", count: "{n} vystoupení", playShow: "Přehrát", filterLabel: "Filtrovat vystoupení",
-        catAll: "Všechna vystoupení", catSolo: "Jeden mikrofon", catClub: "Klubová vystoupení",
+        close: "Zavřít", count: "{n} vystoupení", playShow: "Přehrát",
+        catSolo: "Jeden mikrofon", catClub: "Klubová vystoupení",
         ytDesc: "{name} na pódiu. Z kanálu {channel} na YouTube.", ytNote: "Vystoupení z YouTube se otevřou s anglickými titulky. Čínštinu zapneš přes ozubené kolo, Titulky a Přeložit automaticky.", ytCredit: "Ostatní vystoupení běží v přehrávači YouTube z oficiálních kanálů. Portréty z Wikimedia Commons, oříznuté:",
         liveNow: "Právě na scéně", upNext: "Další", tonightDone: "Dnešní program skončil. Nový začne o půlnoci."
       },
@@ -1318,8 +1311,8 @@
         faq1Title: "De ce este Sari ascuns?", faq1Body: "Deschiderea trebuie privită. Timpul curge doar cât videoclipul chiar rulează.",
         faq2Title: "De ce videoclipul e mut la început?", faq2Body: "Deschiderea începe fără sunet ca să poată porni singură. Apasă butonul de sunet, apoi deschide orice card de stand-up cu sunet.",
         footer: "Ascultă o replică, apoi intră în seară.", credit: "Clipuri de stand-up de la Maz Jobrani și Walter Latham Comedy, CC BY 3.0. Prima deschidere este Shawn Morgan, Clap For Yourself. După Sari, Mike Bonner joacă Female Bodybuilder. Au fost adăugate subtitrări în engleză și chineză, iar spectacolele de club au fost recodate ca să se deschidă mai repede.",
-        close: "Închide", count: "{n} spectacole", playShow: "Redă", filterLabel: "Filtrează spectacolele",
-        catAll: "Toate spectacolele", catSolo: "Microfon solo", catClub: "Spectacole de club",
+        close: "Închide", count: "{n} spectacole", playShow: "Redă",
+        catSolo: "Microfon solo", catClub: "Spectacole de club",
         ytDesc: "{name} pe scenă. De pe canalul YouTube {channel}.", ytNote: "Spectacolele YouTube se deschid cu subtitrări în engleză. Pentru chineză: rotița, apoi Subtitrări, apoi Traducere automată.", ytCredit: "Celelalte spectacole rulează în playerul YouTube, de pe canale oficiale. Portrete de la Wikimedia Commons, decupate:",
         liveNow: "Acum pe scenă", upNext: "Urmează", tonightDone: "Programul din seara asta s-a încheiat. Unul nou începe la miezul nopții."
       },
@@ -1343,8 +1336,8 @@
         faq1Title: "Miért rejtett a kihagyás?", faq1Body: "A nyitányt végig kell nézni. Az idő csak akkor számol, amikor a videó tényleg megy.",
         faq2Title: "Miért néma először a videó?", faq2Body: "A nyitány némán indul, hogy magától elindulhasson. Nyomd meg a hanggombot, aztán nyiss meg bármelyik stand-up kártyát hanggal.",
         footer: "Hallgass meg egy mondatot, aztán lépj be a ma estébe.", credit: "Stand-up klipek Maz Jobranitól és a Walter Latham Comedy-től, CC BY 3.0. Az első nyitány Shawn Morgan, Clap For Yourself. A kihagyás után Mike Bonner a Female Bodybuilder számot adja. Angol és kínai felirat került rá, a klubszámokat pedig újra kódoltuk, hogy gyorsabban nyíljanak.",
-        close: "Bezárás", count: "{n} szám", playShow: "Lejátszás", filterLabel: "Számok szűrése",
-        catAll: "Minden szám", catSolo: "Egy mikrofon", catClub: "Klubszámok",
+        close: "Bezárás", count: "{n} szám", playShow: "Lejátszás",
+        catSolo: "Egy mikrofon", catClub: "Klubszámok",
         ytDesc: "{name} a színpadon. A YouTube {channel} csatornájáról.", ytNote: "A YouTube-fellépések angol felirattal indulnak. Kínaihoz: fogaskerék, Feliratok, majd Automatikus fordítás.", ytCredit: "A többi fellépés a YouTube lejátszójában fut, hivatalos csatornákról. Portrék a Wikimedia Commonsról, körbevágva:",
         liveNow: "Most színpadon", upNext: "Következik", tonightDone: "A mai műsor véget ért. Éjfélkor új kezdődik."
       },
@@ -1368,8 +1361,8 @@
         faq1Title: "Чому пропуск спочатку схований?", faq1Body: "Відкриття треба подивитися. Таймер іде лише поки відео справді відтворюється.",
         faq2Title: "Чому спочатку немає звуку?", faq2Body: "Відкриття починається без звуку, щоб воно могло запуститися саме. Натисніть кнопку звуку, потім відкрийте будь-яку картку стендапу.",
         footer: "Почуйте одну фразу і заходьте у вечір.", credit: "Кліпи стендапу від Maz Jobrani і Walter Latham Comedy, CC BY 3.0. Перше відкриття — Shawn Morgan, Clap For Yourself. Після пропуску грає Mike Bonner, Female Bodybuilder. Додано англійські та китайські субтитри, клубні виступи перекодовано для швидшого відкриття.",
-        close: "Закрити", count: "{n} виступів", playShow: "Дивитися", filterLabel: "Фільтр виступів",
-        catAll: "Усі виступи", catSolo: "Один мікрофон", catClub: "Клубні виступи",
+        close: "Закрити", count: "{n} виступів", playShow: "Дивитися",
+        catSolo: "Один мікрофон", catClub: "Клубні виступи",
         ytDesc: "{name} на сцені. YouTube-канал {channel}.", ytNote: "Виступи з YouTube відкриваються з англійськими субтитрами. Для китайської: шестерня, далі Субтитри, далі Автопереклад.", ytCredit: "Інші виступи йдуть у плеєрі YouTube з офіційних каналів. Портрети з Wikimedia Commons, обрізані:",
         liveNow: "Зараз на сцені", upNext: "Далі", tonightDone: "Сьогоднішня програма завершилася. Нова почнеться опівночі."
       },
@@ -1393,8 +1386,8 @@
         faq1Title: "Hvorfor er Spring over skjult?", faq1Body: "Åbningen skal ses. Tiden tæller kun, mens videoen faktisk kører.",
         faq2Title: "Hvorfor er videoen først uden lyd?", faq2Body: "Åbningen starter uden lyd, så den kan køre af sig selv. Tryk på lydknappen, og åbn derefter et vilkårligt standupkort med lyd.",
         footer: "Hør én linje, og gå så ind i aftenen.", credit: "Standupklip af Maz Jobrani og Walter Latham Comedy, CC BY 3.0. Den første åbning er Shawn Morgan, Clap For Yourself. Efter Spring over spiller Mike Bonner Female Bodybuilder. Engelske og kinesiske undertekster er tilføjet, og klubshowene er kodet om, så de åbner hurtigere.",
-        close: "Luk", count: "{n} shows", playShow: "Afspil", filterLabel: "Filtrer shows",
-        catAll: "Alle shows", catSolo: "Solo-mikrofon", catClub: "Klubshows",
+        close: "Luk", count: "{n} shows", playShow: "Afspil",
+        catSolo: "Solo-mikrofon", catClub: "Klubshows",
         ytDesc: "{name} på scenen. Fra YouTube-kanalen {channel}.", ytNote: "YouTube-shows åbner med engelske undertekster. For kinesisk: tandhjulet, så Undertekster, så Oversæt automatisk.", ytCredit: "Andre shows spiller i YouTubes afspiller fra officielle kanaler. Portrætter fra Wikimedia Commons, beskåret:",
         liveNow: "På scenen nu", upNext: "Næste", tonightDone: "Aftenens program er slut. Et nyt starter ved midnat."
       },
@@ -1418,8 +1411,8 @@
         faq1Title: "Miksi ohitus on piilossa?", faq1Body: "Avaus pitää katsoa. Aika kuluu vain, kun video oikeasti pyörii.",
         faq2Title: "Miksi video on ensin äänetön?", faq2Body: "Avaus alkaa mykistettynä, jotta se voi käynnistyä itsestään. Napauta äänipainiketta ja avaa sitten mikä tahansa stand up -kortti äänen kanssa.",
         footer: "Kuule yksi lause ja astu sitten iltaan.", credit: "Stand up -klipit Maz Jobranilta ja Walter Latham Comedylta, CC BY 3.0. Ensimmäinen avaus on Shawn Morgan, Clap For Yourself. Ohituksen jälkeen Mike Bonner esittää Female Bodybuilderin. Englannin- ja kiinankieliset tekstitykset lisättiin, ja klubiesitykset koodattiin uudelleen, jotta ne aukeavat nopeammin.",
-        close: "Sulje", count: "{n} esitystä", playShow: "Toista", filterLabel: "Suodata esitykset",
-        catAll: "Kaikki esitykset", catSolo: "Yksi mikrofoni", catClub: "Klubiesitykset",
+        close: "Sulje", count: "{n} esitystä", playShow: "Toista",
+        catSolo: "Yksi mikrofoni", catClub: "Klubiesitykset",
         ytDesc: "{name} lavalla. YouTube-kanavalta {channel}.", ytNote: "YouTube-keikat aukeavat englanninkielisin tekstityksin. Kiina: ratas, Tekstitykset ja Käännä automaattisesti.", ytCredit: "Muut keikat toistuvat YouTuben soittimessa virallisilta kanavilta. Muotokuvat Wikimedia Commonsista, rajattu:",
         liveNow: "Nyt lavalla", upNext: "Seuraavaksi", tonightDone: "Tämän illan ohjelma on ohi. Uusi alkaa keskiyöllä."
       },
@@ -1443,8 +1436,8 @@
         faq1Title: "Hvorfor er Hopp over skjult?", faq1Body: "Åpningen må ses. Tiden teller bare mens videoen faktisk spilles.",
         faq2Title: "Hvorfor er videoen først uten lyd?", faq2Body: "Åpningen starter uten lyd, slik at den kan spille av seg selv. Trykk på lydknappen, og åpne så et hvilket som helst stand-upkort med lyd.",
         footer: "Hør én linje, og gå så inn i kvelden.", credit: "Stand-upklipp av Maz Jobrani og Walter Latham Comedy, CC BY 3.0. Den første åpningen er Shawn Morgan, Clap For Yourself. Etter Hopp over spiller Mike Bonner Female Bodybuilder. Engelske og kinesiske undertekster er lagt til, og klubbshowene er kodet om slik at de åpner raskere.",
-        close: "Lukk", count: "{n} show", playShow: "Spill av", filterLabel: "Filtrer show",
-        catAll: "Alle show", catSolo: "Solo-mikrofon", catClub: "Klubbshow",
+        close: "Lukk", count: "{n} show", playShow: "Spill av",
+        catSolo: "Solo-mikrofon", catClub: "Klubbshow",
         ytDesc: "{name} på scenen. Fra YouTube-kanalen {channel}.", ytNote: "YouTube-show åpnes med engelske undertekster. For kinesisk: tannhjulet, så Undertekster, så Oversett automatisk.", ytCredit: "Andre show spilles i YouTubes spiller fra offisielle kanaler. Portretter fra Wikimedia Commons, beskåret:",
         liveNow: "På scenen nå", upNext: "Neste", tonightDone: "Kveldens program er slutt. Et nytt starter ved midnatt."
       },
@@ -1468,8 +1461,8 @@
         faq1Title: "Kwa nini Ruka imefichwa?", faq1Body: "Ufunguzi lazima utazamwe. Muda unahesabu tu video inapocheza kweli.",
         faq2Title: "Kwa nini video haina sauti mwanzoni?", faq2Body: "Ufunguzi unaanza kimya ili uweze kucheza wenyewe. Gusa kitufe cha sauti, kisha fungua kadi yoyote ya stand-up kwa sauti.",
         footer: "Sikia mstari mmoja, kisha ingia usiku huu.", credit: "Klipu za stand-up za Maz Jobrani na Walter Latham Comedy, CC BY 3.0. Ufunguzi wa kwanza ni Shawn Morgan, Clap For Yourself. Baada ya Ruka, Mike Bonner anacheza Female Bodybuilder. Manukuu ya Kiingereza na Kichina yameongezwa, na maonyesho ya klabu yamesimbwa upya ili yafunguke haraka.",
-        close: "Funga", count: "Maonyesho {n}", playShow: "Cheza", filterLabel: "Chuja maonyesho",
-        catAll: "Maonyesho yote", catSolo: "Kipaza sauti peke", catClub: "Maonyesho ya klabu",
+        close: "Funga", count: "Maonyesho {n}", playShow: "Cheza",
+        catSolo: "Kipaza sauti peke", catClub: "Maonyesho ya klabu",
         ytDesc: "{name} jukwaani. Kutoka chaneli ya YouTube {channel}.", ytNote: "Maonyesho ya YouTube hufunguka na manukuu ya Kiingereza. Kwa Kichina, fungua gia, kisha Manukuu, kisha Tafsiri kiotomatiki.", ytCredit: "Maonyesho mengine hucheza kwenye kichezaji cha YouTube, kutoka chaneli rasmi. Picha kutoka Wikimedia Commons, zimepunguzwa:",
         liveNow: "Jukwaani sasa", upNext: "Inayofuata", tonightDone: "Orodha ya usiku huu imeisha. Mpya inaanza usiku wa manane."
       },
@@ -1493,8 +1486,8 @@
         faq1Title: "தவிர் ஏன் மறைந்திருக்கிறது?", faq1Body: "தொடக்கத்தைப் பார்க்க வேண்டும். காணொளி உண்மையில் இயங்கும்போது மட்டுமே நேரம் நகரும்.",
         faq2Title: "காணொளி முதலில் ஏன் ஒலியின்றி உள்ளது?", faq2Body: "தானாக இயங்க தொடக்கம் முதலில் ஒலியின்றித் தொடங்கும். ஒலி பொத்தானைத் தட்டி, பிறகு எந்த ஸ்டாண்ட்-அப் அட்டையையும் ஒலியுடன் திற.",
         footer: "ஒரு வரியைக் கேட்டு, பிறகு இன்றிரவுக்குள் வா.", credit: "ஸ்டாண்ட்-அப் காணொளிகள் Maz Jobrani மற்றும் Walter Latham Comedy, CC BY 3.0. முதல் தொடக்கம் Shawn Morgan, Clap For Yourself. தவிர்த்த பிறகு Mike Bonner Female Bodybuilder-ஐ நிகழ்த்துகிறார். ஆங்கிலமும் சீனமும் துணைத்தலைப்புகள் சேர்க்கப்பட்டன, கிளப் நிகழ்ச்சிகள் வேகமாகத் திறக்க மீண்டும் குறியாக்கம் செய்யப்பட்டன.",
-        close: "மூடு", count: "{n} நிகழ்ச்சிகள்", playShow: "இயக்கு", filterLabel: "நிகழ்ச்சிகளை வடிகட்டு",
-        catAll: "எல்லா நிகழ்ச்சிகளும்", catSolo: "தனி மைக்", catClub: "கிளப் நிகழ்ச்சிகள்",
+        close: "மூடு", count: "{n} நிகழ்ச்சிகள்", playShow: "இயக்கு",
+        catSolo: "தனி மைக்", catClub: "கிளப் நிகழ்ச்சிகள்",
         ytDesc: "மேடையில் {name}. YouTube சேனல் {channel}.", ytNote: "YouTube நிகழ்ச்சிகள் ஆங்கில துணைத்தலைப்புடன் திறக்கும். சீனத்துக்கு கியர், பிறகு துணைத்தலைப்பு, பிறகு தானியங்கு மொழிபெயர்ப்பைத் தேர்ந்தெடு.", ytCredit: "மற்ற நிகழ்ச்சிகள் அதிகாரப்பூர்வ சேனல்களிலிருந்து YouTube இயக்கியில் இயங்கும். படங்கள் Wikimedia Commons, வெட்டப்பட்டவை:",
         liveNow: "இப்போது மேடையில்", upNext: "அடுத்து", tonightDone: "இன்றிரவு பட்டியல் முடிந்தது. புதியது நள்ளிரவில் தொடங்கும்."
       }
@@ -1993,7 +1986,7 @@
       }
     };
 
-    const state = { lang: "en", filter: "all", view: "home", opening: null };
+    const state = { lang: "en", view: "home", opening: null };
     function $(id) { return document.getElementById(id); }
     function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || EN[key] || key; }
     function fill(key, map) {
@@ -2028,7 +2021,6 @@
       document.title = t("brand") + " · NIGHT MIC";
       document.documentElement.lang = state.lang;
       document.documentElement.dir = RTL[state.lang] ? "rtl" : "ltr";
-      if ($("filters")) $("filters").setAttribute("aria-label", t("filterLabel"));
       $("guidePages").textContent = ["navHome", "navShows", "navTop", "navGuide"].map(t).join(" · ");
 
     }
@@ -2236,25 +2228,14 @@
       }, 1200);
       tickOpening();
     }
-    function visibleShows() {
-      return SHOWS.filter(function (show) { return state.filter === "all" || show.cat === state.filter; });
-    }
     function cardHtml(show) {
       const copy = showCopy(show);
       const sub = state.lang === "zh-CN" || state.lang === "zh-TW" ? show.title : show.titleZh;
       return '<article class="poster"><button type="button" class="poster-hit group" data-show="' + show.id + '" aria-label="' + t("playShow") + " " + copy.title + '"><img class="poster-img" src="' + show.poster + '" alt="" loading="lazy" decoding="async"><span class="chip chip-time">' + catLabel(show.cat) + '</span><span class="chip chip-heat">' + show.duration + '</span><span class="poster-copy"><span class="poster-kicker">' + (show.name || show.title) + '</span><span class="poster-title serif">' + copy.title + '</span><span class="poster-en">' + sub + '</span><span class="poster-desc">' + copy.desc + '</span><span class="watch-row"><span class="play-dot"><svg viewBox="0 0 24 24" class="h-4 w-4"><path fill="currentColor" d="M8 5.2v13.6L19.2 12 8 5.2z"/></svg></span><span>' + t("watchWithSound") + "</span></span></span></button></article>";
     }
-    function renderFilters() {
-      $("filters").innerHTML = CATS.map(function (cat) {
-        const on = cat.id === state.filter;
-        return '<button type="button" class="filter-btn' + (on ? " is-on" : "") + '" data-filter="' + cat.id + '" aria-pressed="' + on + '">' + catLabel(cat.id) + 
-"</button>";
-      }).join("");
-    }
     function renderGrid() {
-      const list = visibleShows();
-      $("resultCount").textContent = fill("count", { n: list.length });
-      $("grid").innerHTML = list.map(cardHtml).join("");
+      $("resultCount").textContent = fill("count", { n: SHOWS.length });
+      $("grid").innerHTML = SHOWS.map(cardHtml).join("");
     }
     // Tonight: the visitor's local date picks the lineup, so it changes at midnight without a new upload.
     const SLOT_COUNT = 12, SLOT_START = 20 * 60, SLOT_MINUTES = 15;
@@ -2405,7 +2386,6 @@
     function refreshLanguage() {
       applyStatic();
       renderLang();
-      renderFilters();
       if (state.warm) renderPages();
     }
     function bind() {
@@ -2453,12 +2433,6 @@
           setView(viewBtn.getAttribute("data-view-btn"));
           $("mobilePanel").classList.remove("is-open");
           $("menuBtn").setAttribute("aria-expanded", "false");
-        }
-        const filterBtn = event.target.closest("[data-filter]");
-        if (filterBtn) {
-          state.filter = filterBtn.getAttribute("data-filter");
-          renderFilters();
-          renderGrid();
         }
         const showBtn = event.target.closest("[data-show]");
         if (showBtn) {
