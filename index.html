@@ -72,7 +72,12 @@
       transition: opacity .28s ease;
     }
     #preRoll.is-open { opacity: 1; pointer-events: auto; }
-    #openVideo {
+    #openVideo[hidden], #openVideo2[hidden], .wait-ring[hidden] { display: none !important; }
+    .wait-ring { position: absolute; z-index: 5; display: grid; place-items: center; pointer-events: none; }
+    .wait-ring::after { content: ""; width: 3rem; height: 3rem; border-radius: 999px; border: 4px solid rgba(255,255,255,.25); border-top-color: #F0B429; animation: wait-spin .9s linear infinite; }
+    @keyframes wait-spin { to { transform: rotate(360deg); } }
+    #playerYt { background-position: center; background-size: cover; }
+    #openVideo, #openVideo2 {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -260,7 +265,9 @@
 </head>
 <body class="is-locked">
   <div id="preRoll" class="is-open" role="dialog" aria-modal="true" aria-label="Night Mic">
-    <video id="openVideo" playsinline webkit-playsinline muted autoplay preload="auto" poster="./images/opening.jpg?v=15" src="./videos/opening.mp4?v=15"></video>
+    <video id="openVideo" playsinline webkit-playsinline muted autoplay preload="auto" poster="./images/opening.jpg?v=15" src="./videos/opening.mp4?v=16"></video>
+    <video id="openVideo2" playsinline webkit-playsinline preload="none" hidden></video>
+    <div id="openWait" class="wait-ring inset-0" hidden></div>
     <div class="open-shade" aria-hidden="true"></div>
     <div class="absolute inset-x-0 top-0 z-10 flex items-start justify-end gap-3 px-4 pt-4 text-white sm:px-6 sm:pt-6">
       <div class="flex shrink-0 flex-col items-end gap-2">
@@ -349,7 +356,7 @@
               <p id="heroTitleZh" class="mt-1 text-lg text-[#FFD36A]">移民妈妈不好惹</p>
               <p id="heroDesc" class="mt-3 max-w-2xl text-sm leading-relaxed text-[#F0E2D4] sm:text-base">Maz Jobrani tells the Costco showdown. Chinese and English stay on screen.</p>
               <button id="heroPlay" type="button" class="group relative mt-5 block aspect-video w-full overflow-hidden rounded-2xl bg-[#1C1814] text-start">
-                <video id="heroVideo" class="poster-img" muted loop playsinline preload="none" poster="./images/show-maz.jpg"></video>
+                <video id="heroVideo" class="poster-img" muted loop playsinline preload="none"></video>
                 <span class="poster-shade" aria-hidden="true"></span>
                 <span class="chip chip-time" data-i18n="featuredChip">Featured</span>
                 <span id="heroTime" class="chip chip-heat">03:05</span>
@@ -449,6 +456,7 @@
     <div class="player-panel relative w-full max-w-3xl overflow-hidden rounded-[28px] border border-[#F0B429]/70 bg-[#1B100C] shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
       <video id="playerVideo" class="aspect-video w-full bg-black object-contain" controls playsinline preload="metadata"></video>
       <div id="playerYt" class="aspect-video w-full bg-black" hidden></div>
+      <div id="playerWait" class="wait-ring inset-x-0 top-0 aspect-video" hidden></div>
 
       <div class="flex items-start justify-between gap-4 p-5">
         <div class="min-w-0">
@@ -469,7 +477,7 @@
   </div>
 
   <script>
-    const SITE = { skipAfterSeconds: 10, secondSkipAfterSeconds: 8, openingSrc: "./videos/opening.mp4?v=15", openingPoster: "./images/opening.jpg?v=15", secondSrc: "./videos/show-8.mp4?v=13", secondPoster: "./images/show-8.jpg" };
+    const SITE = { skipAfterSeconds: 10, secondSkipAfterSeconds: 8, openingSrc: "./videos/opening.mp4?v=16", openingPoster: "./images/opening.jpg?v=15", secondSrc: "./videos/opening-2.mp4?v=1", secondPoster: "./images/show-8.jpg" };
 
     // YouTube sets stay on YouTube: they are embedded from official channels, never re-hosted.
     const YT_SETS = [
@@ -502,12 +510,13 @@
       ["blpLWKleiZA", "Gabriel Iglesias", "Gabriel Iglesias", "10:51", "Purchasing A Firearm", "买枪记", "sddefault"]
     ];
     const YT_SHOWS = YT_SETS.map(function (row, index) {
-      return { id: "y" + (index + 1), cat: "yt", yt: row[0], ytIndex: index, name: row[1], channel: row[2], duration: row[3], title: row[4], titleZh: row[5], poster: "https://i.ytimg.com/vi/" + row[0] + "/" + (row[6] || "maxresdefault") + ".jpg" };
+      return { id: "y" + (index + 1), cat: "yt", yt: row[0], ytIndex: index, name: row[1], channel: row[2], duration: row[3], title: row[4], titleZh: row[5], poster: "https://i.ytimg.com/vi/" + row[0] + "/sddefault.jpg", posterLarge: "https://i.ytimg.com/vi/" + row[0] + "/" + (row[6] || "maxresdefault") + ".jpg" };
+
     });
 
     const SHOWS = YT_SHOWS.concat([
 
-      { id: "s1", cat: "solo", title: "Immigrant Moms Are Tough", titleZh: "移民妈妈不好惹", desc: "Maz Jobrani tells the Costco showdown.", lineZh: "我妈说：这就是我的国家。谁先骂，谁就是。", lineEn: "My mom said, this is my country. She who says it, is it.", duration: "03:05", src: "./videos/show-maz.mp4?v=9", poster: "./images/show-maz.jpg" },
+      { id: "s1", cat: "solo", title: "Immigrant Moms Are Tough", titleZh: "移民妈妈不好惹", desc: "Maz Jobrani tells the Costco showdown.", lineZh: "我妈说：这就是我的国家。谁先骂，谁就是。", lineEn: "My mom said, this is my country. She who says it, is it.", duration: "03:05", src: "./videos/show-maz.mp4?v=10", poster: "./images/show-maz.jpg" },
       { id: "s4", cat: "club", title: "Why Can't I Find A Man", titleZh: "找不到男人的戏", desc: "Drew Fraser roasts stage-play titles, then the bit gets worse.", lineZh: "我们有的是：《主啊，我为什么找不到男人？》", lineEn: "What we get? Lord, why can't I find a man?", duration: "05:16", src: "./videos/show-4.mp4?v=13", poster: "./images/show-4.jpg" },
       { id: "s5", cat: "club", title: "They Think I'm A Cop", titleZh: "他们以为我是警察", desc: "Jason Andors walks home safe by acting like a cop.", lineZh: "他们不惹我。因为他们以为我是警察。", lineEn: "They don't mess with me. They think I'm a cop.", duration: "04:24", src: "./videos/show-5.mp4?v=13", poster: "./images/show-5.jpg" },
       { id: "s6", cat: "club", title: "No Hot Sauce", titleZh: "没有辣酱", desc: "Reggie Reg's wrong order brings out a Denzel impression.", lineZh: "我没拿到辣酱，也没拿到微辣酱。", lineEn: "I didn't get hot sauce, and I didn't get mild sauce.", duration: "04:16", src: "./videos/show-6.mp4?v=13", poster: "./images/show-6.jpg" },
@@ -2052,18 +2061,20 @@
     function unlockSkip() {
       if (!state.opening || state.opening.unlocked) return;
       state.opening.unlocked = true;
+      if (state.opening.phase === 1) preloadSecond();
+      else warmHome();
       paintOpening();
       placeOpenControls();
       $("skipBtn").focus();
     }
     function tickOpening() {
       const opening = state.opening;
-      const video = $("openVideo");
+      const video = openVideo();
       if (!opening || opening.done) return;
       const now = performance.now();
       const delta = Math.min(0.35, (now - opening.lastTick) / 1000);
       opening.lastTick = now;
-      if (!video.paused && !video.ended && video.readyState >= 2) opening.watched += delta;
+      if (!video.paused && !video.ended && video.readyState >= 3) opening.watched += delta;
       else if (opening.fallback) opening.watched += delta;
       if (opening.watched >= (opening.need || SITE.skipAfterSeconds)) unlockSkip();
       else paintOpening();
@@ -2081,19 +2092,60 @@
       const hero = $("heroVideo");
       if (hero && !hero.paused) hero.pause();
     }
+    function openVideo() { return $(state.opening && state.opening.phase === 2 ? "openVideo2" : "openVideo"); }
+    function releaseVideo(video) {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    }
+    function preloadSecond() {
+      const next = $("openVideo2");
+      if (next.getAttribute("src")) return;
+      next.poster = SITE.secondPoster;
+      next.preload = "auto";
+      next.src = SITE.secondSrc;
+      next.load();
+    }
+    // The first clip gets the whole connection until it is safely ahead; only then does the second one start loading.
+    function preloadWhenAhead() {
+      const video = $("openVideo");
+      if (!state.opening || state.opening.phase !== 1 || !video.buffered.length) return;
+      const end = video.buffered.end(video.buffered.length - 1);
+      if (end - video.currentTime > 6 || (video.duration && end > video.duration - 1)) preloadSecond();
+    }
+    // Homepage pictures wait until the opening is nearly done, so they never compete with it.
+    function warmHome() {
+      if (state.warm) return;
+      state.warm = true;
+      ["https://www.youtube.com", "https://i.ytimg.com"].forEach(function (href) {
+        const link = document.createElement("link");
+        link.rel = "preconnect";
+        link.href = href;
+        document.head.append(link);
+      });
+      renderPages();
+    }
+    function showBuffering(video, ring, isCurrent) {
+      function set(on) { if (isCurrent()) ring.hidden = !on; }
+      ["loadstart", "waiting"].forEach(function (name) { video.addEventListener(name, function () { set(Boolean(video.getAttribute("src"))); }); });
+      ["playing", "canplay", "pause", "error", "emptied"].forEach(function (name) { video.addEventListener(name, function () { set(false); }); });
+    }
     function startSecondOpening() {
       const opening = state.opening;
       if (!opening || opening.phase !== 1 || !opening.unlocked || opening.done) return;
       if (opening.timer) cancelAnimationFrame(opening.timer);
-      const video = $("openVideo");
-      video.pause();
-      video.src = SITE.secondSrc;
-      video.poster = SITE.secondPoster;
+      preloadSecond();
+      opening.phase = 2;
+      const first = $("openVideo");
+      const video = $("openVideo2");
+      video.hidden = false;
+      first.hidden = true;
+      releaseVideo(first);
+      $("openWait").hidden = video.readyState >= 3;
       video.muted = false;
       video.volume = 1;
       video.loop = false;
       video.controls = false;
-      opening.phase = 2;
       opening.need = SITE.secondSkipAfterSeconds;
       opening.watched = 0;
       opening.unlocked = false;
@@ -2117,10 +2169,9 @@
       if (!opening || opening.phase !== 2 || !opening.unlocked || opening.done) return;
       opening.done = true;
       if (opening.timer) cancelAnimationFrame(opening.timer);
-      const openingVideo = $("openVideo");
-      openingVideo.pause();
-      openingVideo.removeAttribute("src");
-      openingVideo.load();
+      releaseVideo($("openVideo2"));
+      $("openWait").hidden = true;
+      warmHome();
       const layer = $("preRoll");
       layer.classList.remove("is-open");
       document.body.classList.add("is-home");
@@ -2129,7 +2180,7 @@
       setTimeout(function () { layer.hidden = true; }, 280);
     }
     function placeOpenControls() {
-      const video = $("openVideo");
+      const video = openVideo();
       const controls = $("openControls");
       if (!video || !controls) return;
       const rect = video.getBoundingClientRect();
@@ -2153,14 +2204,14 @@
       button.classList.toggle("hidden", !show);
     }
     function playOpening() {
-      const video = $("openVideo");
+      const video = openVideo();
       const play = video.play();
       if (play && play.then) {
         play.then(function () { showPlayButton(false); }).catch(function () { showPlayButton(true); });
       } else if (video.paused) showPlayButton(true);
     }
     function keepOpeningPlaying() {
-      const video = $("openVideo");
+      const video = openVideo();
       if (!state.opening || state.opening.done || video.ended || !video.paused) return;
       playOpening();
     }
@@ -2178,11 +2229,8 @@
       showPlayButton(false);
       paintOpening();
       placeOpenControls();
-      video.addEventListener("loadedmetadata", placeOpenControls);
-      video.addEventListener("playing", function () { showPlayButton(false); });
       window.addEventListener("resize", placeOpenControls);
       playOpening();
-      video.addEventListener("error", function () { showPlayButton(true); });
       setTimeout(function () {
         if (state.opening && !state.opening.done && video.paused) showPlayButton(true);
       }, 1200);
@@ -2259,7 +2307,7 @@
     }
     function refreshTonight() {
       const now = new Date();
-      if (state.tonightStamp !== dayKey(now) + ":" + slotState(now)) renderTonight();
+      if (state.warm && state.tonightStamp !== dayKey(now) + ":" + slotState(now)) renderTonight();
     }
     function renderComics() {
       const zh = state.lang === "zh-CN" || state.lang === "zh-TW";
@@ -2281,7 +2329,7 @@
     }
     function paintHero(show) {
       state.heroShow = show;
-      $("heroVideo").poster = show.poster;
+      $("heroVideo").poster = show.posterLarge || show.poster;
       $("heroTime").textContent = show.duration;
 
       $("heroTitle").textContent = showCopy(show).title;
@@ -2301,6 +2349,8 @@
       video.hidden = isYt;
       $("playerYt").hidden = !isYt;
       $("playerCaption").hidden = isYt;
+      $("playerWait").hidden = true;
+      $("playerYt").style.backgroundImage = isYt ? 'url("' + show.poster + '")' : "";
       $("playerNote").hidden = !isYt;
       $("playerNote").textContent = isYt ? t("ytNote") : "";
       $("playerLink").hidden = !isYt;
@@ -2322,7 +2372,7 @@
         return;
       }
       video.poster = show.poster;
-      video.preload = "metadata";
+      video.preload = "auto";
       video.src = show.src;
       video.muted = false;
       video.volume = 1;
@@ -2336,8 +2386,7 @@
       video.removeAttribute("src");
       video.load();
       $("playerYt").replaceChildren();
-      $("player")
-.classList.remove("is-open");
+      $("player").classList.remove("is-open");
       $("player").setAttribute("aria-hidden", "true");
       if (!state.opening || state.opening.done) unlockScroll();
     }
@@ -2348,45 +2397,56 @@
         return '<li><button type="button" class="flex w-full rounded-xl px-3 py-2 text-start text-sm hover:bg-[#2A1812]" data-lang="' + item.id + '">' + item.name + "</button></li>";
       }).join("");
     }
-    function refreshLanguage() {
-      applyStatic();
-      renderLang();
-      renderFilters();
+    function renderPages() {
       renderComics();
       renderGrid();
       renderTonight();
     }
+    function refreshLanguage() {
+      applyStatic();
+      renderLang();
+      renderFilters();
+      if (state.warm) renderPages();
+    }
     function bind() {
-      const video = $("openVideo");
       $("skipBtn").addEventListener("click", skipOpening);
       $("openPlay").addEventListener("click", function () {
         playOpening();
       });
       $("openSound").addEventListener("click", function () {
+        const video = openVideo();
         video.muted = !video.muted;
         if (!video.muted) video.volume = 1;
         setSoundUi(video.muted);
         const play = video.play();
         if (play && play.catch) play.catch(function () { showPlayButton(true); });
       });
-      video.addEventListener("pause", keepOpeningPlaying);
-      video.addEventListener("waiting", keepOpeningPlaying);
-      video.addEventListener("stalled", keepOpeningPlaying);
-      video.addEventListener("timeupdate", function () {
-        if (state.opening && !state.opening.unlocked) state.opening.lockTime = video.currentTime;
+      ["progress", "timeupdate", "canplaythrough"].forEach(function (name) { $("openVideo").addEventListener(name, preloadWhenAhead); });
+      [$("openVideo"), $("openVideo2")].forEach(function (video) {
+        function isCurrent() { return Boolean(state.opening) && !state.opening.done && video === openVideo(); }
+        showBuffering(video, $("openWait"), isCurrent);
+        ["pause", "waiting", "stalled"].forEach(function (name) {
+          video.addEventListener(name, function () { if (isCurrent()) keepOpeningPlaying(); });
+        });
+        video.addEventListener("loadedmetadata", function () { if (isCurrent()) placeOpenControls(); });
+        video.addEventListener("playing", function () { if (isCurrent()) showPlayButton(false); });
+        video.addEventListener("error", function () { if (isCurrent() && video.getAttribute("src")) showPlayButton(true); });
+        video.addEventListener("timeupdate", function () {
+          if (isCurrent() && !state.opening.unlocked) state.opening.lockTime = video.currentTime;
+        });
+        video.addEventListener("seeking", function () {
+          if (isCurrent() && !state.opening.unlocked && typeof state.opening.lockTime === "number") {
+            if (Math.abs(video.currentTime - state.opening.lockTime) > 0.35) video.currentTime = state.opening.lockTime;
+          }
+        });
       });
-      video.addEventListener("seeking", function () {
-        if (state.opening && !state.opening.unlocked && typeof state.opening.lockTime === "number") {
-          if (Math.abs(video.currentTime - state.opening.lockTime) > 0.35) video.currentTime = state.opening.lockTime;
-        }
-      });
+      showBuffering($("playerVideo"), $("playerWait"), function () { return !$("playerVideo").hidden; });
       document.addEventListener("keydown", function (event) {
         if (state.opening && !state.opening.done) {
           if (event.key === "Escape" || event.key === " " || event.key === "k" || event.key === "ArrowRight" || event.key === "ArrowLeft") event.preventDefault();
         } else if (event.key === "Escape" && $("player").classList.contains("is-open")) closePlayer();
       });
-      $("heroPlay").addEventListener("click", function () { openPlayer(state.heroShow);
- });
+      $("heroPlay").addEventListener("click", function () { openPlayer(state.heroShow); });
       document.addEventListener("click", function (event) {
         const viewBtn = event.target.closest("[data-view-btn]");
         if (viewBtn && document.body.classList.contains("is-home")) {
