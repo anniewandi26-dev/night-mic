@@ -283,6 +283,15 @@
       #safariOpen { min-height: 3rem; margin-top: .9rem; }
     }
     @keyframes neon { 0%, 7%, 11%, 62%, 66%, 100% { opacity: 1; } 9%, 64% { opacity: .55; } }
+    /* Smaller on the opening, so it stays above the picture on phones and clear of the sound button. */
+    .open-sign { flex: 1 1 0; min-width: 0; max-width: 27rem; margin-inline-end: auto; pointer-events: none; }
+    .needs-safari .open-sign { display: none; }
+    @media (max-width: 639px), (max-height: 540px) {
+      .open-sign .neon-brand { gap: .5rem; font-size: 1rem; }
+      .open-sign .neon-brand span { width: 2rem; height: 2rem; border-radius: .6rem; }
+      .open-sign .neon-brand svg { width: 1rem; height: 1rem; }
+      .open-sign .neon-slogan { margin-top: .5rem; font-size: 1.6rem; }
+    }
     @media (prefers-reduced-motion: reduce) { .neon-slogan { animation: none; } }
     .safari-card {
       width: min(100%, 31rem);
@@ -321,6 +330,10 @@
     <div id="openWait" class="wait-ring inset-0" hidden></div>
     <div class="open-shade" aria-hidden="true"></div>
     <div class="absolute inset-x-0 top-0 z-10 flex items-start justify-end gap-3 px-4 pt-4 text-white sm:px-6 sm:pt-6">
+      <div class="neon-sign open-sign">
+        <div class="neon-brand"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a4 4 0 0 0-4 4v3a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4zm-1 13.9V21h2v-4.1A6 6 0 0 0 18 11h-2a4 4 0 0 1-8 0H6a6 6 0 0 0 5 5.9z"/></svg></span><b data-i18n="brand">Night Mic</b></div>
+        <p class="neon-slogan display" data-i18n="heroTitle">Don't scroll. The joke is next.</p>
+      </div>
       <div class="flex shrink-0 flex-col items-end gap-2">
         <button id="openSound" type="button" class="sound-cta btn-press shrink-0" aria-label="点击开声 / Tap for sound">
           <span id="soundLabel">点击开声</span>
