@@ -2101,61 +2101,15 @@
       ta: ["எளிதான பயன்பாட்டுக்கும் வண்ணமயமான அனுபவத்துக்கும் இந்தப் பக்கத்தை Safari-இல் திறக்கவும்.", "Safari-இல் திறந்த பிறகு தளம் வழக்கம்போல் இயங்கும், இந்தச் செய்தி மறைந்தே இருக்கும்.", "Safari-இல் திற", "இணைப்பு நகலெடுக்கப்பட்டது. உங்கள் iPhone அல்லது Mac-இல் Safari-ஐத் திறந்து ஒட்டவும்."]
     };
 
-    // The visitor's country (from their IP) decides the language. Where a country uses several, the browser's own language picks among them.
-    const COUNTRY_LANGS = {
-      CN: "zh-CN", TW: "zh-TW", HK: "zh-TW en", MO: "zh-TW pt", SG: "en zh-CN ms ta", MY: "ms zh-CN en ta", BN: "ms en", ID: "id", TH: "th", VN: "vi", PH: "fil en",
-      JP: "ja", KR: "ko", IN: "hi en ta bn ur", LK: "ta en", BD: "bn", PK: "ur en", IR: "fa", AF: "fa", IL: "he ar", TR: "tr", CY: "el tr", GR: "el",
-      ES: "es", MX: "es", AR: "es", CO: "es", CL: "es", PE: "es", VE: "es", EC: "es", GT: "es", CU: "es", BO: "es", DO: "es", HN: "es", PY: "es", SV: "es", NI: "es", CR: "es", PA: "es", UY: "es", PR: "es en", GQ: "es",
-      FR: "fr", BE: "nl fr de", LU: "fr de", MC: "fr", CH: "de fr it", CA: "en fr", SN: "fr", CI: "fr", CM: "fr en", CD: "fr sw", ML: "fr", BF: "fr", NE: "fr", TG: "fr", BJ: "fr", GA: "fr", CG: "fr", GN: "fr", MG: "fr", HT: "fr", RE: "fr",
-      DE: "de", AT: "de", LI: "de", IT: "it", SM: "it", VA: "it", PT: "pt", BR: "pt", AO: "pt", MZ: "pt", CV: "pt", NL: "nl", SR: "nl", PL: "pl", CZ: "cs", RO: "ro", MD: "ro ru", HU: "hu",
-      RU: "ru", BY: "ru", KZ: "ru", KG: "ru", UA: "uk ru", SE: "sv", DK: "da", NO: "nb", FI: "fi sv", KE: "sw en", TZ: "sw en", UG: "en sw",
-      SA: "ar", AE: "ar en", EG: "ar", QA: "ar en", KW: "ar", BH: "ar", OM: "ar", JO: "ar", LB: "ar fr", IQ: "ar", SY: "ar", YE: "ar", PS: "ar", LY: "ar", SD: "ar", DZ: "ar fr", MA: "ar fr", TN: "ar fr", MR: "ar fr"
-    };
     function saved(key, value) {
       try { return value === undefined ? localStorage.getItem(key) : localStorage.setItem(key, value); } catch (error) { return null; }
     }
     function isLang(id) { return LANGS.some(function (item) { return item.id === id; }); }
-    function browserLangs() {
-      return (navigator.languages || [navigator.language || "en"]).map(function (tag) {
-        if (/^zh\b/i.test(tag)) return /hant|tw|hk|mo/i.test(tag) ? "zh-TW" : "zh-CN";
-        const base = tag.split("-")[0].toLowerCase();
-        return { no: "nb", nn: "nb", tl: "fil", iw: "he", "in": "id" }[base] || base;
-      }).filter(isLang);
-    }
-    function langForCountry(country) {
-      const options = (COUNTRY_LANGS[country] || "en").split(" ");
-      return browserLangs().filter(function (id) { return options.indexOf(id) >= 0; })[0] || options[0];
-    }
-    function fetchText(url) {
-      const stop = new AbortController();
-      const timer = setTimeout(function () { stop.abort(); }, 4000);
-      return fetch(url, { signal: stop.signal, credentials: "omit", referrerPolicy: "no-referrer" }).then(function (reply) {
-        if (!reply.ok) throw new Error("status " + reply.status);
-        return reply.text();
-      }).finally(function () { clearTimeout(timer); });
-    }
-    function findCountry() {
-      return fetchText("https://get.geojs.io/v1/ip/country.json").then(function (text) { return JSON.parse(text).country; })
-        .catch(function () { return fetchText("https://www.cloudflare.com/cdn-cgi/trace").then(function (text) { return (/^loc=(\w\w)$/m.exec(text) || [])[1]; }); });
-    }
-    // Order: language in the link, language the visitor picked, then their IP. The last known country avoids a flash of the wrong language.
+    // English for everyone, unless this visitor has switched the language themselves.
     function chooseLanguage() {
-      const fromLink = window.NM_VIEW && window.NM_VIEW[2];
-      const picked = isLang(fromLink) ? fromLink : saved("nm-lang");
-      if (isLang(picked)) { state.lang = picked; return; }
-      const known = saved("nm-country");
-      state.lang = known ? langForCountry(known) : browserLangs()[0] || "en";
-      findCountry().then(function (country) {
-        if (!/^[A-Z]{2}$/.test(country || "")) return;
-        saved("nm-country", country);
-        const lang = langForCountry(country);
-        if (state.langPicked || lang === state.lang) return;
-        state.lang = lang;
-        refreshLanguage();
-        if (state.opening && state.opening.done) syncAddress();
-      }).catch(function () {});
+      const picked = saved("nm-lang");
+      state.lang = isLang(picked) ? picked : "en";
     }
-
     const UA = navigator.userAgent;
     const ON_IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
     function isSafari() {
@@ -2213,7 +2167,7 @@
     function applyStatic() {
       document.querySelectorAll("[data-i18n]").forEach(function (node) { node.textContent = t(node.getAttribute("data-i18n")); });
       paintTitle();
-      document.querySelectorAll("a[data-view-btn]").forEach(function (link) { link.href = "#" + link.getAttribute("data-view-btn") + "/" + state.lang; });
+      document.querySelectorAll("a[data-view-btn]").forEach(function (link) { link.href = "#" + link.getAttribute("data-view-btn"); });
       document.documentElement.lang = state.lang;
       document.documentElement.dir = RTL[state.lang] ? "rtl" : "ltr";
       $("guidePages").textContent = ["navHome", "navShows", "navTop", "navGuide"].map(t).join(" · ");
@@ -2275,7 +2229,7 @@
       document.title = (VIEW_KEYS[state.view] ? t(VIEW_KEYS[state.view]) + " · " : "") + t("brand") + " · NIGHT MIC";
     }
     function syncAddress() {
-      history.replaceState(null, "", location.pathname + location.search + (VIEW_KEYS[state.view] ? "#" + state.view + "/" + state.lang : ""));
+      history.replaceState(null, "", location.pathname + location.search + (VIEW_KEYS[state.view] ? "#" + state.view : ""));
     }
     function setView(name) {
       state.view = name;
@@ -2677,12 +2631,10 @@
         const langBtn = event.target.closest("[data-lang]");
         if (langBtn) {
           state.lang = langBtn.getAttribute("data-lang");
-          state.langPicked = true;
           saved("nm-lang", state.lang);
           $("langList").classList.remove("is-open");
           $("langBtn").setAttribute("aria-expanded", "false");
           refreshLanguage();
-          if (state.opening && state.opening.done) syncAddress();
         } else if (!event.target.closest("#langWrap")) {
           $("langList").classList.remove("is-open");
           $("langBtn").setAttribute("aria-expanded", "false");
